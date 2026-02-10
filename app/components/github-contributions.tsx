@@ -1,14 +1,30 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, useMemo } from "react";
+import { motion } from "motion/react";
 import { IconGitHub } from "./icons";
 
+// ── Constants ──────────────────────────────────────────────────────────────────
+
 const GITHUB_USERNAME = "sparkpzch";
+
+const CONTRIBUTION_COLORS = {
+  light: ["#ebedf0", "#9be9a8", "#40c463", "#30a14e", "#216e39"],
+  dark: ["#161b22", "#0e4429", "#006d32", "#26a641", "#39d353"],
+} as const;
+
+const CELL_SIZE = 11;
+const CELL_GAP = 2;
+const CELL_STEP = CELL_SIZE + CELL_GAP;
+
+const LEVELS = [0, 1, 2, 3, 4] as const;
+
+// ── Types ──────────────────────────────────────────────────────────────────────
 
 interface ContributionDay {
   date: string;
   count: number;
-  level: number; // 0-4
+  level: number;
 }
 
 interface GitHubData {
@@ -26,23 +42,23 @@ interface GitHubData {
   };
 }
 
-function getContributionColor(level: number, isDark: boolean): string {
-  if (isDark) {
-    const colors = ["#161b22", "#0e4429", "#006d32", "#26a641", "#39d353"];
-    return colors[level] ?? colors[0];
-  }
-  const colors = ["#ebedf0", "#9be9a8", "#40c463", "#30a14e", "#216e39"];
-  return colors[level] ?? colors[0];
+interface StatCardProps {
+  label: string;
+  value: string | number;
+  index: number;
 }
 
-function ContributionGrid({ days }: { days: ContributionDay[] }) {
+// ── Hooks ──────────────────────────────────────────────────────────────────────
+
+function useIsDarkMode() {
   const [isDark, setIsDark] = useState(false);
 
   useEffect(() => {
-    const checkDark = () =>
+    const check = () =>
       setIsDark(document.documentElement.classList.contains("dark"));
-    checkDark();
-    const observer = new MutationObserver(checkDark);
+    check();
+
+    const observer = new MutationObserver(check);
     observer.observe(document.documentElement, {
       attributes: true,
       attributeFilter: ["class"],
@@ -50,38 +66,97 @@ function ContributionGrid({ days }: { days: ContributionDay[] }) {
     return () => observer.disconnect();
   }, []);
 
-  // Group days into weeks (columns)
-  const weeks: ContributionDay[][] = [];
-  let currentWeek: ContributionDay[] = [];
+  return isDark;
+}
 
-  // Pad the first week so it starts on Sunday
+function useGitHubData() {
+  const [data, setData] = useState<GitHubData | null>(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(false);
+
+  useEffect(() => {
+    let cancelled = false;
+
+    async function fetchData() {
+      try {
+        const res = await fetch("/api/github");
+        if (!res.ok) throw new Error("API error");
+        const json: GitHubData = await res.json();
+        if (!cancelled) setData(json);
+      } catch {
+        if (!cancelled) setError(true);
+      } finally {
+        if (!cancelled) setLoading(false);
+      }
+    }
+
+    fetchData();
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  return { data, loading, error };
+}
+
+// ── Helpers ────────────────────────────────────────────────────────────────────
+
+function getColor(level: number, isDark: boolean) {
+  const palette = isDark ? CONTRIBUTION_COLORS.dark : CONTRIBUTION_COLORS.light;
+  return palette[level] ?? palette[0];
+}
+
+function buildWeeks(days: ContributionDay[]) {
+  const weeks: ContributionDay[][] = [];
+  let week: ContributionDay[] = [];
+
   if (days.length > 0) {
-    const firstDay = new Date(days[0].date).getDay();
-    for (let i = 0; i < firstDay; i++) {
-      currentWeek.push({ date: "", count: 0, level: -1 });
+    const padCount = new Date(days[0].date).getDay();
+    for (let i = 0; i < padCount; i++) {
+      week.push({ date: "", count: 0, level: -1 });
     }
   }
 
   for (const day of days) {
-    currentWeek.push(day);
-    if (currentWeek.length === 7) {
-      weeks.push(currentWeek);
-      currentWeek = [];
+    week.push(day);
+    if (week.length === 7) {
+      weeks.push(week);
+      week = [];
     }
   }
-  if (currentWeek.length > 0) {
-    weeks.push(currentWeek);
-  }
 
-  const cellSize = 11;
-  const cellGap = 2;
-  const step = cellSize + cellGap;
+  if (week.length > 0) weeks.push(week);
+  return weeks;
+}
+
+// ── Animation Variants ─────────────────────────────────────────────────────────
+
+const fadeInUp = {
+  hidden: { opacity: 0, y: 20 },
+  visible: { opacity: 1, y: 0 },
+};
+
+const staggerContainer = {
+  hidden: {},
+  visible: { transition: { staggerChildren: 0.08 } },
+};
+
+const scaleIn = {
+  hidden: { opacity: 0, scale: 0.9 },
+  visible: { opacity: 1, scale: 1 },
+};
+
+// ── Components ─────────────────────────────────────────────────────────────────
+
+function ContributionGrid({ days }: { days: ContributionDay[] }) {
+  const isDark = useIsDarkMode();
+  const weeks = useMemo(() => buildWeeks(days), [days]);
 
   return (
     <div className="overflow-x-auto pb-2">
       <svg
-        width={weeks.length * step + 2}
-        height={7 * step + 2}
+        width={weeks.length * CELL_STEP + 2}
+        height={7 * CELL_STEP + 2}
         className="block"
       >
         {weeks.map((week, wi) =>
@@ -90,13 +165,13 @@ function ContributionGrid({ days }: { days: ContributionDay[] }) {
             return (
               <rect
                 key={`${wi}-${di}`}
-                x={wi * step + 1}
-                y={di * step + 1}
-                width={cellSize}
-                height={cellSize}
+                x={wi * CELL_STEP + 1}
+                y={di * CELL_STEP + 1}
+                width={CELL_SIZE}
+                height={CELL_SIZE}
                 rx={2}
                 ry={2}
-                fill={getContributionColor(day.level, isDark)}
+                fill={getColor(day.level, isDark)}
               >
                 <title>
                   {day.date}: {day.count} contribution
@@ -107,14 +182,14 @@ function ContributionGrid({ days }: { days: ContributionDay[] }) {
           }),
         )}
       </svg>
-      {/* Legend */}
+
       <div className="mt-2 flex items-center justify-end gap-1 text-xs text-muted">
         <span>Less</span>
-        {[0, 1, 2, 3, 4].map((level) => (
+        {LEVELS.map((level) => (
           <span
             key={level}
             className="inline-block h-2.75 w-2.75 rounded-sm"
-            style={{ backgroundColor: getContributionColor(level, isDark) }}
+            style={{ backgroundColor: getColor(level, isDark) }}
           />
         ))}
         <span>More</span>
@@ -123,63 +198,79 @@ function ContributionGrid({ days }: { days: ContributionDay[] }) {
   );
 }
 
-function StatCard({ label, value }: { label: string; value: string | number }) {
+function StatCard({ label, value, index }: StatCardProps) {
   return (
-    <div className="flex flex-col items-center rounded-xl border border-border bg-card-bg px-4 py-3 hover-lift">
+    <motion.div
+      variants={scaleIn}
+      transition={{ duration: 0.4, delay: index * 0.08 }}
+      whileHover={{ y: -4, transition: { duration: 0.2 } }}
+      className="flex flex-col items-center rounded-xl border border-border bg-card-bg px-4 py-3"
+    >
       <span className="text-2xl font-bold text-accent">{value}</span>
       <span className="mt-1 text-xs text-muted">{label}</span>
-    </div>
+    </motion.div>
   );
 }
 
+function ErrorState() {
+  return (
+    <motion.div
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      className="rounded-2xl border border-border bg-card-bg px-6 py-8 text-center text-muted"
+    >
+      <IconGitHub size={32} className="mx-auto mb-3 opacity-40" />
+      <p>Unable to load GitHub data</p>
+    </motion.div>
+  );
+}
+
+function LoadingState() {
+  return (
+    <motion.div
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      className="rounded-2xl border border-border bg-card-bg px-6 py-8"
+    >
+      <div className="flex items-center gap-3">
+        <div className="h-6 w-6 animate-spin rounded-full border-2 border-accent border-t-transparent" />
+        <span className="text-muted">Loading GitHub data...</span>
+      </div>
+    </motion.div>
+  );
+}
+
+// ── Main Export ─────────────────────────────────────────────────────────────────
+
 export function GitHubContributions() {
-  const [data, setData] = useState<GitHubData | null>(null);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(false);
+  const { data, loading, error } = useGitHubData();
 
-  useEffect(() => {
-    async function fetchGitHub() {
-      try {
-        const res = await fetch("/api/github");
-        if (!res.ok) throw new Error("API error");
-        const json: GitHubData = await res.json();
-        setData(json);
-      } catch {
-        setError(true);
-      } finally {
-        setLoading(false);
-      }
-    }
-
-    fetchGitHub();
-  }, []);
-
-  if (error) {
-    return (
-      <div className="rounded-2xl border border-border bg-card-bg px-6 py-8 text-center text-muted">
-        <IconGitHub size={32} className="mx-auto mb-3 opacity-40" />
-        <p>Unable to load GitHub data</p>
-      </div>
-    );
-  }
-
-  if (loading || !data) {
-    return (
-      <div className="rounded-2xl border border-border bg-card-bg px-6 py-8">
-        <div className="flex items-center gap-3">
-          <div className="h-6 w-6 animate-spin rounded-full border-2 border-accent border-t-transparent" />
-          <span className="text-muted">Loading GitHub data...</span>
-        </div>
-      </div>
-    );
-  }
+  if (error) return <ErrorState />;
+  if (loading || !data) return <LoadingState />;
 
   const memberSince = new Date(data.user.created_at).getFullYear().toString();
 
+  const stats = [
+    { label: "Total Repos", value: data.user.total_repos },
+    { label: "Followers", value: data.user.followers },
+    { label: "Following", value: data.user.following },
+    { label: "Member Since", value: memberSince },
+  ];
+
   return (
-    <div className="space-y-6">
+    <motion.div
+      initial="hidden"
+      whileInView="visible"
+      viewport={{ once: true, margin: "-60px" }}
+      variants={staggerContainer}
+      className="space-y-6"
+    >
       {/* Header */}
-      <div className="flex items-center justify-between">
+      <motion.div
+        variants={fadeInUp}
+        transition={{ duration: 0.5 }}
+        className="flex items-center justify-between"
+      >
         <h3 className="text-2xl font-normal tracking-tight">GitHub Activity</h3>
         <a
           href={`https://github.com/${GITHUB_USERNAME}`}
@@ -189,18 +280,24 @@ export function GitHubContributions() {
         >
           <IconGitHub size={16} />@{GITHUB_USERNAME}
         </a>
-      </div>
+      </motion.div>
 
-      {/* Stats Grid */}
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-        <StatCard label="Total Repos" value={data.user.total_repos} />
-        <StatCard label="Followers" value={data.user.followers} />
-        <StatCard label="Following" value={data.user.following} />
-        <StatCard label="Member Since" value={memberSince} />
-      </div>
+      {/* Stats */}
+      <motion.div
+        variants={staggerContainer}
+        className="grid grid-cols-2 gap-3 sm:grid-cols-4"
+      >
+        {stats.map((stat, i) => (
+          <StatCard key={stat.label} index={i} {...stat} />
+        ))}
+      </motion.div>
 
       {/* Contribution Graph */}
-      <div className="rounded-2xl border border-border bg-card-bg px-4 py-4">
+      <motion.div
+        variants={fadeInUp}
+        transition={{ duration: 0.5 }}
+        className="rounded-2xl border border-border bg-card-bg px-4 py-4"
+      >
         <div className="mb-3 flex items-center justify-between">
           <p className="text-sm font-medium">
             <span className="text-foreground">{data.contributions.total}</span>{" "}
@@ -208,7 +305,7 @@ export function GitHubContributions() {
           </p>
         </div>
         <ContributionGrid days={data.contributions.days} />
-      </div>
-    </div>
+      </motion.div>
+    </motion.div>
   );
 }

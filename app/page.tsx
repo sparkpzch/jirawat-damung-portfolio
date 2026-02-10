@@ -281,7 +281,7 @@ export default function Home() {
       {/* ───── Hero / Intro ───── */}
       <section
         id="hero"
-        className="flex min-h-[calc(100vh-64px)] flex-col items-center justify-center px-6 py-24 text-center hero-stagger"
+        className="flex min-h-[calc(100vh-64px)] flex-col items-center justify-center px-6 py-24 text-center"
       >
         <div className="relative mb-8 h-32 w-32 overflow-hidden rounded-full animate-float">
           <Image
@@ -410,8 +410,11 @@ export default function Home() {
                 learn new things to improve my skills
               </p>
             </AnimateOnScroll>
-            <AnimateOnScroll animation="slide-right">
-              <div className="relative h-100 w-full max-w-92.5 shrink-0 overflow-hidden rounded-2xl lg:w-92.5">
+            <AnimateOnScroll
+              animation="slide-right"
+              className="w-full max-w-92.5"
+            >
+              <div className="relative aspect-[37/40] w-full overflow-hidden rounded-2xl">
                 <Image
                   src="/images/profile-picture.png"
                   alt="Jirawat Damung"

@@ -5,7 +5,7 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 interface AnimateOnScrollProps {
   children: ReactNode;
   className?: string;
-  animation?: "fade-up" | "fade-in" | "slide-left" | "slide-right" | "scale-in";
+  animation?: "fade-up" | "slide-left" | "slide-right";
   delay?: number;
   duration?: number;
   threshold?: number;
@@ -52,40 +52,5 @@ export function AnimateOnScroll({
     >
       {children}
     </div>
-  );
-}
-
-/* Staggered children — wraps each child with a delay */
-export function StaggerChildren({
-  children,
-  className = "",
-  animation = "fade-up" as AnimateOnScrollProps["animation"],
-  stagger = 100,
-  baseDelay = 0,
-  duration = 500,
-}: {
-  children: ReactNode;
-  className?: string;
-  animation?: AnimateOnScrollProps["animation"];
-  stagger?: number;
-  baseDelay?: number;
-  duration?: number;
-}) {
-  const items = Array.isArray(children) ? children : [children];
-
-  return (
-    <>
-      {items.map((child, i) => (
-        <AnimateOnScroll
-          key={i}
-          className={className}
-          animation={animation}
-          delay={baseDelay + i * stagger}
-          duration={duration}
-        >
-          {child}
-        </AnimateOnScroll>
-      ))}
-    </>
   );
 }
