@@ -1,15 +1,21 @@
 import Image from "next/image";
-import { Icon, IconGitHub, IconArrowUpRight } from "./components/icons";
+import {
+  Icon,
+  IconGitHub,
+  IconArrowUpRight,
+  IconArrowDown,
+} from "./components/icons";
 import { AnimateOnScroll } from "./components/animate-on-scroll";
 import { ScrollProgress } from "./components/scroll-progress";
 import { DarkModeToggle } from "./components/dark-mode-toggle";
 import { GitHubContributions } from "./components/github-contributions";
+import { SmoothScrollLink } from "./components/smooth-scroll-link";
 
 const navLinks = [
-  { label: "About", href: "#about" },
-  { label: "Skills", href: "#skills" },
-  { label: "Projects", href: "#projects" },
-  { label: "Contact", href: "#contact" },
+  { label: "About", targetId: "about" },
+  { label: "Skills", targetId: "skills" },
+  { label: "Projects", targetId: "projects" },
+  { label: "Contact", targetId: "contact" },
 ];
 
 const socialLinks = [
@@ -22,6 +28,11 @@ const socialLinks = [
     label: "LinkedIn",
     href: "https://www.linkedin.com/in/jirawat-damung-023791343/",
     icon: "linkedin",
+  },
+  {
+    label: "Email",
+    href: "mailto:jirawatdamung@gmail.com",
+    icon: "email",
   },
 ];
 
@@ -247,21 +258,21 @@ export default function Home() {
 
       {/* ───── Navigation ───── */}
       <nav className="sticky top-0 z-50 flex items-center justify-between border-b border-border bg-background/80 px-6 py-4 backdrop-blur-md lg:px-20">
-        <a
-          href="#"
+        <SmoothScrollLink
+          targetId="top"
           className="text-xl font-semibold tracking-tight text-foreground"
         >
           Jirawat Damung
-        </a>
+        </SmoothScrollLink>
         <div className="hidden items-center gap-8 md:flex">
           {navLinks.map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
+            <SmoothScrollLink
+              key={link.targetId}
+              targetId={link.targetId}
               className="text-base font-medium text-foreground/80 transition-colors hover:text-foreground"
             >
               {link.label}
-            </a>
+            </SmoothScrollLink>
           ))}
           <DarkModeToggle />
         </div>
@@ -305,18 +316,18 @@ export default function Home() {
         </div>
 
         <div className="mt-10 flex items-center gap-4">
-          <a
-            href="#projects"
+          <SmoothScrollLink
+            targetId="projects"
             className="rounded-lg bg-accent px-6 py-2.5 text-sm font-medium text-white transition-colors hover:bg-accent/90"
           >
             View My Work
-          </a>
-          <a
-            href="#contact"
+          </SmoothScrollLink>
+          <SmoothScrollLink
+            targetId="contact"
             className="rounded-lg border border-border px-6 py-2.5 text-sm font-medium transition-colors hover:bg-foreground/5"
           >
-            Get In Touch
-          </a>
+            Contact
+          </SmoothScrollLink>
         </div>
 
         <div className="mt-10 flex items-center gap-6">
@@ -324,8 +335,10 @@ export default function Home() {
             <a
               key={link.label}
               href={link.href}
-              target="_blank"
-              rel="noopener noreferrer"
+              {...(!link.href.startsWith("mailto:") && {
+                target: "_blank",
+                rel: "noopener noreferrer",
+              })}
               aria-label={link.label}
               className="transition-all duration-300 hover:opacity-70 hover:scale-110"
             >
@@ -333,6 +346,15 @@ export default function Home() {
             </a>
           ))}
         </div>
+
+        {/* Down Arrow */}
+        <SmoothScrollLink
+          targetId="about"
+          aria-label="Scroll down"
+          className="mt-12 animate-bounce text-muted transition-colors hover:text-accent"
+        >
+          <IconArrowDown size={32} />
+        </SmoothScrollLink>
       </section>
 
       {/* ───── About ───── */}

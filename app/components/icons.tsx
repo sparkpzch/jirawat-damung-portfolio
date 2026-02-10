@@ -9,6 +9,7 @@ import {
   MdArrowOutward,
   MdLightMode,
   MdDarkMode,
+  MdKeyboardArrowDown,
 } from "react-icons/md";
 
 interface IconProps {
@@ -60,6 +61,10 @@ export function IconMoon({ size = 24, className }: IconProps) {
   return <MdDarkMode size={size} className={className} />;
 }
 
+export function IconArrowDown({ size = 24, className }: IconProps) {
+  return <MdKeyboardArrowDown size={size} className={className} />;
+}
+
 /* ── Icon lookup by name ── */
 const iconMap: Record<string, React.ComponentType<IconProps>> = {
   github: IconGitHub,
@@ -71,6 +76,7 @@ const iconMap: Record<string, React.ComponentType<IconProps>> = {
   learning: IconLearning,
   teamwork: IconTeamwork,
   "arrow-up-right": IconArrowUpRight,
+  "arrow-down": IconArrowDown,
 };
 
 export function Icon({
