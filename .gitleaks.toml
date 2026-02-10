@@ -1,0 +1,21 @@
+title = "Gitleaks Configuration"
+
+# Extend the default gitleaks config
+[extend]
+useDefault = true
+
+# Custom allowlist — paths that are safe to skip
+[allowlist]
+paths = [
+  '''.env\.example''',
+  '''\.github/workflows/.*\.yml''',
+  '''\.trivyignore''',
+  '''README\.md''',
+]
+
+# Allow known safe patterns (e.g. placeholder values)
+regexes = [
+  '''GITHUB_TOKEN=\$\{\{.*\}\}''',        # GitHub Actions expression
+  '''GITHUB_TOKEN=$''',                     # empty value in .env.example
+  '''secrets\.(GITHUB_TOKEN|GH_PAT_TOKEN)''',  # workflow secret refs
+]

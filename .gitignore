@@ -32,10 +32,19 @@ yarn-error.log*
 
 # env files (can opt-in for committing if needed)
 .env*
+!.env.example
 
 # vercel
 .vercel
 
 # typescript
 *.tsbuildinfo
+
+# security scan reports
+report_html.html
+zap-report/
+trivy-*.sarif
+
+# docker
+.dockerignore
 next-env.d.ts

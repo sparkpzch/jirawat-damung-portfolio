@@ -1,0 +1,5 @@
+# Trivy Ignore File
+# List CVEs to ignore (one per line) with optional comment
+
+# Example:
+# CVE-2023-XXXXX  # False positive in dev dependency
