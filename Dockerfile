@@ -1,8 +1,10 @@
 # ── Stage 1: Dependencies ──
 FROM node:20-alpine AS deps
 WORKDIR /app
-COPY package.json package-lock.json* ./
-RUN npm ci --ignore-scripts
+COPY package.json yarn.lock ./
+RUN corepack enable \
+    && corepack prepare yarn@1.22.22 --activate \
+    && yarn install --frozen-lockfile --ignore-scripts
 
 # ── Stage 2: Build ──
 FROM node:20-alpine AS builder
@@ -13,7 +15,7 @@ COPY . .
 ENV NEXT_TELEMETRY_DISABLED=1
 ENV NODE_ENV=production
 
-RUN npm run build
+RUN yarn build
 
 # ── Stage 3: Production ──
 FROM node:20-alpine AS runner
