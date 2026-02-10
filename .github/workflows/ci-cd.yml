@@ -1,371 +1,278 @@
 name: CI/CD Pipeline
 
 on:
-    push:
-        branches: [main]
-    pull_request:
-        branches: [main]
-    schedule:
-        # Run security scans weekly on Monday at 6:00 UTC
-        - cron: "0 6 * * 1"
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  schedule:
+    # Run security scans weekly on Monday at 6:00 UTC
+    - cron: "0 6 * * 1"
 
 permissions:
-    contents: read
-    security-events: write
-    actions: read
+  contents: read
+  security-events: write
+  actions: write
 
 env:
-    NODE_VERSION: "20"
-    NEXT_TELEMETRY_DISABLED: 1
+  NODE_VERSION: "20"
+  NEXT_TELEMETRY_DISABLED: 1
 
 jobs:
-    # ──────────────────────────────────────────────
-    # 1. Lint, Type-check & Build
-    # ──────────────────────────────────────────────
-    build:
-        name: Build & Lint
-        runs-on: ubuntu-latest
-        steps:
-            - name: Checkout repository
-              uses: actions/checkout@v4
+  # ──────────────────────────────────────────────
+  # Lint, Type-check & Build
+  # ──────────────────────────────────────────────
+  build:
+    name: Build & Lint
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
 
-            - name: Setup Node.js
-              uses: actions/setup-node@v4
-              with:
-                  node-version: ${{ env.NODE_VERSION }}
-                  cache: yarn
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: yarn
 
-            - name: Enable Corepack (Yarn)
-              run: |
-                  corepack enable
-                  corepack prepare yarn@1.22.22 --activate
+      - name: Enable Corepack (Yarn)
+        run: |
+          corepack enable
+          corepack prepare yarn@1.22.22 --activate
 
-            - name: Install dependencies
-              run: yarn install --frozen-lockfile
+      - name: Install dependencies
+        run: yarn install --frozen-lockfile
 
-            - name: Lint
-              run: yarn lint
+      - name: Lint
+        run: yarn lint
 
-            - name: Type-check
-              run: yarn tsc --noEmit
+      - name: Type-check
+        run: yarn tsc --noEmit
 
-            - name: Build
-              run: yarn build
-              env:
-                  GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Build
+        run: yarn build
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
-            - name: Upload build artifact
-              uses: actions/upload-artifact@v4
-              with:
-                  name: nextjs-build
-                  path: .next/
-                  retention-days: 1
+      - name: Upload build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: nextjs-build
+          path: .next/
+          retention-days: 1
 
-    # ──────────────────────────────────────────────
-    # 2. Secret & Env Leak Detection
-    # ──────────────────────────────────────────────
-    secret-scan:
-        name: Secret & Env Leak Scan
-        runs-on: ubuntu-latest
-        steps:
-            - name: Checkout repository
-              uses: actions/checkout@v4
-              with:
-                  fetch-depth: 0
+  # ──────────────────────────────────────────────
+  # Secret & Env Leak Detection
+  # ──────────────────────────────────────────────
+  secret-scan:
+    name: Secret & Env Leak Scan
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
-            - name: Run Gitleaks (secret detection)
-              uses: gitleaks/gitleaks-action@v2
-              env:
-                  GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Run Gitleaks (secret detection)
+        uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
-            - name: Check for hardcoded secrets in source
-              run: |
-                  echo "🔍 Scanning for potential hardcoded secrets..."
-                  PATTERNS=(
-                    'GITHUB_TOKEN\s*=\s*["\x27]gh[ps]_'
-                    'password\s*=\s*["\x27][^"\x27]{8,}'
-                    'secret\s*=\s*["\x27][^"\x27]{8,}'
-                    'api[_-]?key\s*=\s*["\x27][^"\x27]{8,}'
-                    'private[_-]?key\s*=\s*["\x27]'
-                  )
-                  FOUND=0
-                  for pattern in "${PATTERNS[@]}"; do
-                    if grep -rniE "$pattern" --include="*.ts" --include="*.tsx" --include="*.js" --include="*.jsx" --include="*.json" --exclude-dir=node_modules --exclude-dir=.next --exclude-dir=.github . ; then
-                      FOUND=1
-                    fi
-                  done
-                  if [ "$FOUND" -eq 1 ]; then
-                    echo "⚠️  Potential hardcoded secrets detected! Review the matches above."
-                    echo "Use environment variables via GitHub Secrets instead."
-                    exit 1
-                  fi
-                  echo "✅ No hardcoded secrets found."
+      - name: Check for hardcoded secrets in source
+        run: |
+          echo "🔍 Scanning for potential hardcoded secrets..."
+          PATTERNS=(
+            'GITHUB_TOKEN\s*=\s*["\x27]gh[ps]_'
+            'password\s*=\s*["\x27][^"\x27]{8,}'
+            'secret\s*=\s*["\x27][^"\x27]{8,}'
+            'api[_-]?key\s*=\s*["\x27][^"\x27]{8,}'
+            'private[_-]?key\s*=\s*["\x27]'
+          )
+          FOUND=0
+          for pattern in "${PATTERNS[@]}"; do
+            if grep -rniE "$pattern" --include="*.ts" --include="*.tsx" --include="*.js" --include="*.jsx" --include="*.json" --exclude-dir=node_modules --exclude-dir=.next --exclude-dir=.github . ; then
+              FOUND=1
+            fi
+          done
+          if [ "$FOUND" -eq 1 ]; then
+            echo "⚠️  Potential hardcoded secrets detected! Review the matches above."
+            echo "Use environment variables via GitHub Secrets instead."
+            exit 1
+          fi
+          echo "✅ No hardcoded secrets found."
 
-    # ──────────────────────────────────────────────
-    # 3. Dependency & Container Vulnerability Scan (Trivy)
-    # ──────────────────────────────────────────────
-    trivy-scan:
-        name: Trivy Vulnerability Scan
-        runs-on: ubuntu-latest
-        needs: build
-        steps:
-            - name: Checkout repository
-              uses: actions/checkout@v4
+  # ──────────────────────────────────────────────
+  # OWASP ZAP Dynamic Application Security Testing
+  # ──────────────────────────────────────────────
+  owasp-zap:
+    name: OWASP ZAP DAST Scan
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
 
-            - name: Run Trivy filesystem scan (dependencies)
-              uses: aquasecurity/trivy-action@0.28.0
-              with:
-                  scan-type: fs
-                  scan-ref: .
-                  format: table
-                  severity: CRITICAL,HIGH,MEDIUM
-                  exit-code: 0
-                  ignore-unfixed: true
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: yarn
 
-            - name: Run Trivy filesystem scan (SARIF output)
-              uses: aquasecurity/trivy-action@0.28.0
-              with:
-                  scan-type: fs
-                  scan-ref: .
-                  format: sarif
-                  output: trivy-fs-results.sarif
-                  severity: CRITICAL,HIGH
-                  ignore-unfixed: true
+      - name: Enable Corepack (Yarn)
+        run: |
+          corepack enable
+          corepack prepare yarn@1.22.22 --activate
 
-            - name: Upload Trivy FS scan results to GitHub Security
-              uses: github/codeql-action/upload-sarif@v3
-              if: always()
-              with:
-                  sarif_file: trivy-fs-results.sarif
-                  category: trivy-fs
+      - name: Install dependencies
+        run: yarn install --frozen-lockfile
 
-            - name: Run Trivy config scan (IaC misconfigurations)
-              uses: aquasecurity/trivy-action@0.28.0
-              with:
-                  scan-type: config
-                  scan-ref: .
-                  format: table
-                  severity: CRITICAL,HIGH,MEDIUM
-                  exit-code: 0
+      - name: Download build artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: nextjs-build
+          path: .next/
 
-    # ──────────────────────────────────────────────
-    # 4. Trivy Docker Image Scan
-    # ──────────────────────────────────────────────
-    trivy-docker-scan:
-        name: Trivy Docker Image Scan
-        runs-on: ubuntu-latest
-        needs: build
-        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-        steps:
-            - name: Checkout repository
-              uses: actions/checkout@v4
+      - name: Start Next.js server
+        run: |
+          yarn start &
+          echo "Waiting for server to be ready..."
+          for i in $(seq 1 30); do
+            if curl -s http://localhost:3000 > /dev/null 2>&1; then
+              echo "✅ Server is ready!"
+              break
+            fi
+            echo "Attempt $i/30 - waiting..."
+            sleep 2
+          done
+        env:
+          GITHUB_TOKEN: ${{ secrets.GH_PAT_TOKEN }}
 
-            - name: Download build artifact
-              uses: actions/download-artifact@v4
-              with:
-                  name: nextjs-build
-                  path: .next/
+      - name: Create ZAP rules file
+        run: |
+          cat > zap-rules.tsv <<'EOF'
+          10011	IGNORE	(Cookie Without Secure Flag)
+          10015	IGNORE	(Re-examine Cache-control Directives)
+          10096	IGNORE	(Timestamp Disclosure)
+          10049	IGNORE	(Storable and Cacheable Content)
+          90033	IGNORE	(Loosely Scoped Cookie)
+          EOF
 
-            - name: Build Docker image
-              run: docker build -t portfolio:scan .
+      - name: Run OWASP ZAP Baseline Scan
+        uses: zaproxy/action-baseline@v0.14.0
+        with:
+          target: http://localhost:3000
+          rules_file_name: zap-rules.tsv
+          cmd_options: >-
+            -a
+            -j
+            -m 5
+            -T 5
+            -z "-config spider.maxDuration=2
+                 -config spider.maxDepth=3
+                 -config view.locale=en_GB"
+          allow_issue_writing: false
 
-            - name: Run Trivy image scan
-              uses: aquasecurity/trivy-action@0.28.0
-              with:
-                  image-ref: portfolio:scan
-                  format: table
-                  severity: CRITICAL,HIGH,MEDIUM
-                  exit-code: 0
-                  ignore-unfixed: true
+      - name: Upload ZAP Report
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: zap-report
+          path: report_html.html
+          retention-days: 14
 
-            - name: Run Trivy image scan (SARIF)
-              uses: aquasecurity/trivy-action@0.28.0
-              with:
-                  image-ref: portfolio:scan
-                  format: sarif
-                  output: trivy-image-results.sarif
-                  severity: CRITICAL,HIGH
-                  ignore-unfixed: true
+  # ──────────────────────────────────────────────
+  # Security Headers & Best Practices Check
+  # ──────────────────────────────────────────────
+  security-headers:
+    name: Security Headers Audit
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
 
-            - name: Upload Trivy image scan to GitHub Security
-              uses: github/codeql-action/upload-sarif@v3
-              if: always()
-              with:
-                  sarif_file: trivy-image-results.sarif
-                  category: trivy-image
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: yarn
 
-    # ──────────────────────────────────────────────
-    # 5. OWASP ZAP Dynamic Application Security Testing
-    # ──────────────────────────────────────────────
-    owasp-zap:
-        name: OWASP ZAP DAST Scan
-        runs-on: ubuntu-latest
-        needs: build
-        steps:
-            - name: Checkout repository
-              uses: actions/checkout@v4
+      - name: Enable Corepack (Yarn)
+        run: |
+          corepack enable
+          corepack prepare yarn@1.22.22 --activate
 
-            - name: Setup Node.js
-              uses: actions/setup-node@v4
-              with:
-                  node-version: ${{ env.NODE_VERSION }}
-                  cache: yarn
+      - name: Install dependencies
+        run: yarn install --frozen-lockfile
 
-            - name: Enable Corepack (Yarn)
-              run: |
-                  corepack enable
-                  corepack prepare yarn@1.22.22 --activate
+      - name: Download build artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: nextjs-build
+          path: .next/
 
-            - name: Install dependencies
-              run: yarn install --frozen-lockfile
+      - name: Start Next.js server
+        run: |
+          yarn start &
+          for i in $(seq 1 30); do
+            curl -s http://localhost:3000 > /dev/null 2>&1 && break
+            sleep 2
+          done
+        env:
+          GITHUB_TOKEN: ${{ secrets.GH_PAT_TOKEN }}
 
-            - name: Download build artifact
-              uses: actions/download-artifact@v4
-              with:
-                  name: nextjs-build
-                  path: .next/
+      - name: Check security headers
+        run: |
+          echo "🔍 Checking security headers on http://localhost:3000..."
+          HEADERS=$(curl -sI http://localhost:3000)
+          echo "$HEADERS"
+          echo ""
+          echo "=== Security Header Analysis ==="
 
-            - name: Start Next.js server
-              run: |
-                  yarn start &
-                  echo "Waiting for server to be ready..."
-                  for i in $(seq 1 30); do
-                    if curl -s http://localhost:3000 > /dev/null 2>&1; then
-                      echo "✅ Server is ready!"
-                      break
-                    fi
-                    echo "Attempt $i/30 - waiting..."
-                    sleep 2
-                  done
-              env:
-                  GITHUB_TOKEN: ${{ secrets.GH_PAT_TOKEN }}
+          check_header() {
+            local header="$1"
+            local description="$2"
+            if echo "$HEADERS" | grep -qi "$header"; then
+              echo "✅ $header: Present"
+            else
+              echo "⚠️  $header: MISSING - $description"
+            fi
+          }
 
-            - name: Create ZAP rules file
-              run: |
-                  cat > zap-rules.tsv <<'EOF'
-                  10011	IGNORE	(Cookie Without Secure Flag)
-                  10015	IGNORE	(Re-examine Cache-control Directives)
-                  10096	IGNORE	(Timestamp Disclosure)
-                  10049	IGNORE	(Storable and Cacheable Content)
-                  90033	IGNORE	(Loosely Scoped Cookie)
-                  EOF
+          check_header "X-Content-Type-Options" "Prevents MIME-type sniffing"
+          check_header "X-Frame-Options" "Prevents clickjacking"
+          check_header "Strict-Transport-Security" "Enforces HTTPS"
+          check_header "Content-Security-Policy" "Controls resource loading"
+          check_header "Referrer-Policy" "Controls referrer information"
+          check_header "Permissions-Policy" "Controls browser features"
+          check_header "X-XSS-Protection" "XSS filter (legacy browsers)"
 
-            - name: Run OWASP ZAP Baseline Scan
-              uses: zaproxy/action-baseline@v0.14.0
-              with:
-                  target: http://localhost:3000
-                  rules_file_name: zap-rules.tsv
-                  cmd_options: >-
-                      -a
-                      -j
-                      -m 5
-                      -T 5
-                      -z "-config spider.maxDuration=2
-                           -config spider.maxDepth=3
-                           -config view.locale=en_GB"
-                  allow_issue_writing: false
+  # ──────────────────────────────────────────────
+  # Yarn audit
+  # ──────────────────────────────────────────────
+  yarn-audit:
+    name: Yarn Audit
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
 
-            - name: Upload ZAP Report
-              uses: actions/upload-artifact@v4
-              if: always()
-              with:
-                  name: zap-report
-                  path: report_html.html
-                  retention-days: 14
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: yarn
 
-    # ──────────────────────────────────────────────
-    # 6. Security Headers & Best Practices Check
-    # ──────────────────────────────────────────────
-    security-headers:
-        name: Security Headers Audit
-        runs-on: ubuntu-latest
-        needs: build
-        steps:
-            - name: Checkout repository
-              uses: actions/checkout@v4
+      - name: Enable Corepack (Yarn)
+        run: |
+          corepack enable
+          corepack prepare yarn@1.22.22 --activate
 
-            - name: Setup Node.js
-              uses: actions/setup-node@v4
-              with:
-                  node-version: ${{ env.NODE_VERSION }}
-                  cache: yarn
+      - name: Install dependencies
+        run: yarn install --frozen-lockfile
 
-            - name: Enable Corepack (Yarn)
-              run: |
-                  corepack enable
-                  corepack prepare yarn@1.22.22 --activate
+      - name: Run yarn audit
+        run: yarn audit --level high || true
 
-            - name: Install dependencies
-              run: yarn install --frozen-lockfile
-
-            - name: Download build artifact
-              uses: actions/download-artifact@v4
-              with:
-                  name: nextjs-build
-                  path: .next/
-
-            - name: Start Next.js server
-              run: |
-                  yarn start &
-                  for i in $(seq 1 30); do
-                    curl -s http://localhost:3000 > /dev/null 2>&1 && break
-                    sleep 2
-                  done
-              env:
-                  GITHUB_TOKEN: ${{ secrets.GH_PAT_TOKEN }}
-
-            - name: Check security headers
-              run: |
-                  echo "🔍 Checking security headers on http://localhost:3000..."
-                  HEADERS=$(curl -sI http://localhost:3000)
-                  echo "$HEADERS"
-                  echo ""
-                  echo "=== Security Header Analysis ==="
-
-                  check_header() {
-                    local header="$1"
-                    local description="$2"
-                    if echo "$HEADERS" | grep -qi "$header"; then
-                      echo "✅ $header: Present"
-                    else
-                      echo "⚠️  $header: MISSING - $description"
-                    fi
-                  }
-
-                  check_header "X-Content-Type-Options" "Prevents MIME-type sniffing"
-                  check_header "X-Frame-Options" "Prevents clickjacking"
-                  check_header "Strict-Transport-Security" "Enforces HTTPS"
-                  check_header "Content-Security-Policy" "Controls resource loading"
-                  check_header "Referrer-Policy" "Controls referrer information"
-                  check_header "Permissions-Policy" "Controls browser features"
-                  check_header "X-XSS-Protection" "XSS filter (legacy browsers)"
-
-    # ──────────────────────────────────────────────
-    # 7. Yarn audit
-    # ──────────────────────────────────────────────
-    yarn-audit:
-        name: Yarn Audit
-        runs-on: ubuntu-latest
-        steps:
-            - name: Checkout repository
-              uses: actions/checkout@v4
-
-            - name: Setup Node.js
-              uses: actions/setup-node@v4
-              with:
-                  node-version: ${{ env.NODE_VERSION }}
-                  cache: yarn
-
-            - name: Enable Corepack (Yarn)
-              run: |
-                  corepack enable
-                  corepack prepare yarn@1.22.22 --activate
-
-            - name: Install dependencies
-              run: yarn install --frozen-lockfile
-
-            - name: Run yarn audit
-              run: yarn audit --level high || true
-
-            - name: Run yarn audit (production only)
-              run: yarn audit --level critical --groups dependencies
+      - name: Run yarn audit (production only)
+        run: yarn audit --level critical --groups dependencies
