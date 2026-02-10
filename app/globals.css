@@ -2,25 +2,167 @@
 
 :root {
   --background: #ffffff;
-  --foreground: #171717;
+  --foreground: #0a0a0a;
+  --muted: #717182;
+  --accent: #030213;
+  --border: rgba(0, 0, 0, 0.1);
+  --card-bg: #ffffff;
+  --tag-bg: #eceef2;
+  --section-bg: rgba(216, 218, 223, 0.3);
+  --projects-bg: rgba(113, 113, 130, 0.3);
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-border: var(--border);
+  --color-card-bg: var(--card-bg);
+  --color-tag-bg: var(--tag-bg);
+  --color-section-bg: var(--section-bg);
+  --color-projects-bg: var(--projects-bg);
+  --font-sans: var(--font-inter);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-inter), Arial, Helvetica, sans-serif;
+}
+
+/* ─── Animations ─── */
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slide-left {
+  from {
+    opacity: 0;
+    transform: translateX(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slide-right {
+  from {
+    opacity: 0;
+    transform: translateX(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes scale-in {
+  from {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes hero-in {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-fade-up {
+  animation: fade-up 0.6s ease-out both;
+}
+.animate-fade-in {
+  animation: fade-in 0.6s ease-out both;
+}
+.animate-slide-left {
+  animation: slide-left 0.6s ease-out both;
+}
+.animate-slide-right {
+  animation: slide-right 0.6s ease-out both;
+}
+.animate-scale-in {
+  animation: scale-in 0.6s ease-out both;
+}
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+.animate-hero-in {
+  animation: hero-in 0.8s ease-out both;
+}
+
+/* Staggered hero children */
+.hero-stagger > *:nth-child(1) {
+  animation: hero-in 0.7s ease-out 0.1s both;
+}
+.hero-stagger > *:nth-child(2) {
+  animation: hero-in 0.7s ease-out 0.25s both;
+}
+.hero-stagger > *:nth-child(3) {
+  animation: hero-in 0.7s ease-out 0.4s both;
+}
+.hero-stagger > *:nth-child(4) {
+  animation: hero-in 0.7s ease-out 0.55s both;
+}
+.hero-stagger > *:nth-child(5) {
+  animation: hero-in 0.7s ease-out 0.65s both;
+}
+.hero-stagger > *:nth-child(6) {
+  animation: hero-in 0.7s ease-out 0.75s both;
+}
+.hero-stagger > *:nth-child(7) {
+  animation: hero-in 0.7s ease-out 0.85s both;
+}
+
+/* ─── Hover effects ─── */
+.hover-lift {
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+.hover-lift:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.08);
 }
