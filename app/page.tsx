@@ -106,8 +106,7 @@ const projects: Project[] = [
       "A web-based training platform designed for psychiatric medical students to practice counseling skills. I architected the Full-Stack solution using Next.js and Node.js, managed data with AWS (RDS/S3) and established CI/CD pipelines for automated deployment.",
     image: "/images/project-stin-counseling.png",
     tags: ["React", "Node.js", "MySQL", "NextJS", "AWS", "RESTful APIs"],
-    github: "#",
-    info: "#",
+    info: "https://www.stin-counseling.site/",
   },
   {
     title: "Good Nurse",
@@ -115,8 +114,7 @@ const projects: Project[] = [
       "Developed a simulation game designed to train nurses in critical medication selection and decision-making processes. I implemented core gameplay mechanics and UX/UI using Unity (C#) to ensure an interactive and effective learning experience.",
     image: "/images/project-good-nurse.png",
     tags: ["Unity", "C#", "HTML5"],
-    github: "#",
-    info: "#",
+    info: "https://good-nurse.itch.io/good-nurse",
   },
   {
     title: "School of Survival",
@@ -124,8 +122,7 @@ const projects: Project[] = [
       'Programmed a Roblox simulation to educate users on the "Run Hide Fight" active shooter response strategy. I utilized Lua scripting to gamify complex safety protocols making them accessible and engaging for a wide audience.',
     image: "/images/project-school-of-survival.png",
     tags: ["Lua", "Roblox"],
-    github: "#",
-    info: "#",
+    info: "https://www.roblox.com/games/16880223610/School-of-Survival",
   },
   {
     title: "CoSI Drone Pilot",
@@ -133,7 +130,7 @@ const projects: Project[] = [
       "Developed a Virtual Reality (VR) drone flight simulator to train pilots in a risk-free environment. I implemented realistic flight physics and controller input systems to ensure an immersive training experience.",
     image: "/images/project-cosi-drone.png",
     tags: ["Unity", "C#", "MySQL"],
-    info: "#",
+    info: "https://cosi.bu.ac.th/projects/cosi-pilot",
   },
   {
     title: "IEEE ChatGPT4PCG Competition",
@@ -141,14 +138,14 @@ const projects: Project[] = [
       "Awarded for advanced Prompt Engineering skills in controlling Large Language Models (LLMs). Successfully utilized AI to generate precise procedural content demonstrating the ability to guide AI behavior for specific design goals.",
     image: "/images/project-chatgpt4pcg.png",
     tags: ["Python", "Large Language Models"],
-    info: "#",
+    info: "https://chatgpt4pcg.github.io/",
   },
   {
     title: "Center of Specialty Innovation",
     description:
       'Conducted technical research and collaborated with cross functional teams to deliver functional prototypes including a VR drone flight simulator for the DTI (Unity/C#) and a "Run Hide Fight" safety game for Dentsu (Roblox/Lua).',
     image: "/images/project-cosi-innovation.png",
-    info: "#",
+    info: "https://cosi.bu.ac.th/",
     tags: [],
   },
 ];
@@ -237,6 +234,8 @@ function ProjectCard({ project }: { project: Project }) {
         {project.info && (
           <a
             href={project.info}
+            target="_blank"
+            rel="noopener noreferrer"
             className="flex flex-1 items-center justify-center gap-2 rounded-lg bg-accent py-1.5 text-sm font-medium text-white transition-colors hover:bg-accent/90"
           >
             <IconArrowUpRight size={16} className="text-white" />
