@@ -2,7 +2,7 @@ name: CI/CD Pipeline
 
 on:
     push:
-        branches: [main, develop]
+        branches: [main]
     pull_request:
         branches: [main]
     schedule:
@@ -47,7 +47,7 @@ jobs:
             - name: Build
               run: npm run build
               env:
-                  GITHUB_TOKEN: ${{ secrets.GH_PAT_TOKEN }}
+                  GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
             - name: Upload build artifact
               uses: actions/upload-artifact@v4
