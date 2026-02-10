@@ -2,6 +2,7 @@ import Image from "next/image";
 import { Icon, IconGitHub, IconArrowUpRight } from "./components/icons";
 import { AnimateOnScroll } from "./components/animate-on-scroll";
 import { ScrollProgress } from "./components/scroll-progress";
+import { DarkModeToggle } from "./components/dark-mode-toggle";
 
 const navLinks = [
   { label: "About", href: "#about" },
@@ -178,7 +179,7 @@ function SkillTag({ label }: { label: string }) {
 
 function ProjectCard({ project }: { project: Project }) {
   return (
-    <div className="flex flex-1 flex-col overflow-hidden rounded-2xl border border-border bg-white hover-lift">
+    <div className="flex flex-1 flex-col overflow-hidden rounded-2xl border border-border bg-card-bg hover-lift">
       {/* Image */}
       <div className="relative h-48 w-full shrink-0 overflow-hidden">
         <Image
@@ -215,7 +216,7 @@ function ProjectCard({ project }: { project: Project }) {
         {project.github && (
           <a
             href={project.github}
-            className="flex flex-1 items-center justify-center gap-2 rounded-lg border border-border py-1.5 text-sm font-medium transition-colors hover:bg-gray-50"
+            className="flex flex-1 items-center justify-center gap-2 rounded-lg border border-border py-1.5 text-sm font-medium transition-colors hover:bg-foreground/5"
           >
             <IconGitHub size={16} />
             GitHub
@@ -239,12 +240,12 @@ function ProjectCard({ project }: { project: Project }) {
 
 export default function Home() {
   return (
-    <div className="min-h-screen bg-white font-sans">
+    <div className="min-h-screen bg-background font-sans">
       {/* ─── Scroll Progress (Projects) ─── */}
       <ScrollProgress targetId="projects" />
 
       {/* ───── Navigation ───── */}
-      <nav className="sticky top-0 z-50 flex items-center justify-between border-b border-border bg-white/80 px-6 py-4 backdrop-blur-md lg:px-20">
+      <nav className="sticky top-0 z-50 flex items-center justify-between border-b border-border bg-background/80 px-6 py-4 backdrop-blur-md lg:px-20">
         <a
           href="#"
           className="text-xl font-semibold tracking-tight text-foreground"
@@ -261,6 +262,7 @@ export default function Home() {
               {link.label}
             </a>
           ))}
+          <DarkModeToggle />
         </div>
       </nav>
 
@@ -310,7 +312,7 @@ export default function Home() {
           </a>
           <a
             href="#contact"
-            className="rounded-lg border border-border px-6 py-2.5 text-sm font-medium transition-colors hover:bg-gray-50"
+            className="rounded-lg border border-border px-6 py-2.5 text-sm font-medium transition-colors hover:bg-foreground/5"
           >
             Get In Touch
           </a>
@@ -405,7 +407,7 @@ export default function Home() {
                 animation="fade-up"
                 delay={i * 150}
               >
-                <div className="flex flex-col items-center rounded-2xl border border-border bg-white px-6 py-6 text-center hover-lift">
+                <div className="flex flex-col items-center rounded-2xl border border-border bg-card-bg px-6 py-6 text-center hover-lift">
                   <div className="flex h-14 w-14 items-center justify-center rounded-full bg-accent/10">
                     <Icon name={h.icon} size={32} />
                   </div>
@@ -440,7 +442,7 @@ export default function Home() {
               animation="fade-up"
               delay={i * 100}
             >
-              <div className="rounded-xl border border-border bg-white px-6 py-6 hover-lift">
+              <div className="rounded-xl border border-border bg-card-bg px-6 py-6 hover-lift">
                 <h3 className="text-2xl tracking-tight text-accent">
                   {cat.title}
                 </h3>
@@ -502,7 +504,7 @@ export default function Home() {
                 animation="slide-right"
                 delay={i * 100}
               >
-                <div className="flex items-center gap-4 rounded-2xl border border-border bg-white px-6 py-6 hover-lift">
+                <div className="flex items-center gap-4 rounded-2xl border border-border bg-card-bg px-6 py-6 hover-lift">
                   <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-accent/10">
                     <Icon name={item.icon} size={20} />
                   </div>

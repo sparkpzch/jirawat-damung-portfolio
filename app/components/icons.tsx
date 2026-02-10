@@ -7,6 +7,8 @@ import {
   MdAutoStories,
   MdGroups,
   MdArrowOutward,
+  MdLightMode,
+  MdDarkMode,
 } from "react-icons/md";
 
 interface IconProps {
@@ -48,6 +50,14 @@ export function IconTeamwork({ size = 24, className }: IconProps) {
 
 export function IconArrowUpRight({ size = 24, className }: IconProps) {
   return <MdArrowOutward size={size} className={className} />;
+}
+
+export function IconSun({ size = 24, className }: IconProps) {
+  return <MdLightMode size={size} className={className} />;
+}
+
+export function IconMoon({ size = 24, className }: IconProps) {
+  return <MdDarkMode size={size} className={className} />;
 }
 
 /* ── Icon lookup by name ── */

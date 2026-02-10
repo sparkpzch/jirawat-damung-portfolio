@@ -12,6 +12,18 @@
   --projects-bg: rgba(113, 113, 130, 0.3);
 }
 
+.dark {
+  --background: #0f0f14;
+  --foreground: #e4e4e7;
+  --muted: #a1a1aa;
+  --accent: #c4b5fd;
+  --border: rgba(255, 255, 255, 0.1);
+  --card-bg: #1a1a22;
+  --tag-bg: #27272a;
+  --section-bg: rgba(39, 39, 42, 0.5);
+  --projects-bg: rgba(39, 39, 42, 0.5);
+}
+
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
