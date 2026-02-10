@@ -31,7 +31,7 @@ const socialLinks = [
   },
   {
     label: "Email",
-    href: "mailto:jirawatdamung@gmail.com",
+    href: "https://mail.google.com/mail/?view=cm&fs=1&to=jirawatdamung@gmail.com",
     icon: "email",
   },
 ];
@@ -155,7 +155,7 @@ const contactInfo = [
     icon: "email",
     label: "Email",
     value: "jirawatdamung@gmail.com",
-    href: "mailto:jirawatdamung@gmail.com",
+    href: "https://mail.google.com/mail/?view=cm&fs=1&to=jirawatdamung@gmail.com",
   },
   {
     icon: "phone",
