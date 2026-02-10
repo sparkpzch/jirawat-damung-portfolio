@@ -386,7 +386,7 @@ export default function Home() {
               </p>
             </AnimateOnScroll>
             <AnimateOnScroll animation="slide-right">
-              <div className="relative h-[400px] w-full max-w-[370px] shrink-0 overflow-hidden rounded-2xl lg:w-[370px]">
+              <div className="relative h-100 w-full max-w-92.5 shrink-0 overflow-hidden rounded-2xl lg:w-92.5">
                 <Image
                   src="/images/profile-picture.png"
                   alt="Jirawat Damung"
