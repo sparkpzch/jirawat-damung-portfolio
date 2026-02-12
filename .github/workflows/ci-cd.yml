@@ -240,6 +240,9 @@ jobs:
           check_header "Referrer-Policy" "Controls referrer information"
           check_header "Permissions-Policy" "Controls browser features"
           check_header "X-XSS-Protection" "XSS filter (legacy browsers)"
+          check_header "Cross-Origin-Resource-Policy" "Prevents Spectre side-channel attacks"
+          check_header "Cross-Origin-Opener-Policy" "Isolates browsing context"
+          check_header "Cross-Origin-Embedder-Policy" "Enables cross-origin isolation"
 
   # ──────────────────────────────────────────────
   # Yarn audit

@@ -17,9 +17,9 @@ const securityHeaders = [
     key: "Content-Security-Policy",
     value: [
       "default-src 'self'",
-      "script-src 'self' 'unsafe-inline' 'unsafe-eval'",
+      "script-src 'self' 'unsafe-inline'",
       "style-src 'self' 'unsafe-inline'",
-      "img-src 'self' data: https:",
+      "img-src 'self' data: https://avatars.githubusercontent.com",
       "font-src 'self' data:",
       "connect-src 'self' https://api.github.com",
       "frame-ancestors 'none'",
@@ -27,6 +27,9 @@ const securityHeaders = [
       "form-action 'self'",
     ].join("; "),
   },
+  { key: "Cross-Origin-Resource-Policy", value: "same-origin" },
+  { key: "Cross-Origin-Opener-Policy", value: "same-origin" },
+  { key: "Cross-Origin-Embedder-Policy", value: "credentialless" },
 ];
 
 const nextConfig: NextConfig = {
