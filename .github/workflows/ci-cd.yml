@@ -2,9 +2,9 @@ name: CI/CD Pipeline
 
 on:
   push:
-    branches: [Security]
+    branches: [Security, main]
   pull_request:
-    branches: [Security]
+    branches: [Security, main]
   schedule:
     # Run security scans weekly on Monday at 6:00 UTC
     - cron: "0 6 * * 1"
