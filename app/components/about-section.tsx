@@ -60,7 +60,7 @@ export function AboutSection() {
             animation="slide-right"
             className="w-full max-w-92.5"
           >
-            <div className="relative aspect-[37/40] w-full overflow-hidden rounded-2xl">
+            <div className="relative aspect-37/40 w-full overflow-hidden rounded-2xl">
               <Image
                 src="/images/profile-picture.png"
                 alt="Jirawat Damung"
