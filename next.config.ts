@@ -14,12 +14,20 @@ const securityHeaders = [
     value: "max-age=63072000; includeSubDomains; preload",
   },
   {
+    key: "Cross-Origin-Opener-Policy",
+    value: "same-origin",
+  },
+  {
+    key: "Cross-Origin-Embedder-Policy",
+    value: "require-corp",
+  },
+  {
     key: "Content-Security-Policy",
     value: [
       "default-src 'self'",
-      "script-src 'self' 'unsafe-inline' 'unsafe-eval'",
-      "style-src 'self' 'unsafe-inline'",
-      "img-src 'self' data: https:",
+      "script-src 'self'",
+      "style-src 'self'",
+      "img-src 'self' data: https://avatars.githubusercontent.com",
       "font-src 'self' data:",
       "connect-src 'self' https://api.github.com",
       "frame-ancestors 'none'",
