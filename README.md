@@ -1,36 +1,103 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+## Jirawat Damung – Portfolio Website
 
-## Getting Started
+This repository contains the source code for **Jirawat Damung’s personal portfolio website**.  
+It showcases experience as a **Full-Stack Developer**, **Unity Developer**, and **former Research Assistant** at Bangkok University’s **Center of Specialty Innovation (CoSI)**.
 
-First, run the development server:
+The site is built with **Next.js 16 (App Router)**, **React 19**, and **Tailwind CSS 4**, featuring smooth animations and a modern, responsive UI.
+
+---
+
+### Main Sections
+
+- **Hero**: Brief introduction, profile image, and quick links to projects and contact.
+- **About Me**: Background as a 3rd-year student, Global AI Competition winner, and past work with:
+  - Chulalongkorn Hospital Thai Red Cross Society (Stin-Counseling medical training platform)
+  - Dentsu (School of Survival “Run Hide Fight” safety game)
+  - Defence Technology Institute (DTI) (CoSI Drone Pilot VR simulator)
+- **Skills & Technologies**:
+  - Frontend: React, TypeScript, Next.js, Tailwind CSS
+  - Backend: Node.js, C#, Python, REST APIs, PostgreSQL, database management
+  - DevOps & Tools: Docker, AWS, Git, CI/CD, Linux
+  - Other: Unity, System Design, AI Integration, UI/UX, WebSockets, Network Security basics
+- **Projects**: Highlighted work, including:
+  - **Stin-Counseling** – web-based medical training platform (Next.js, Node.js, AWS, MySQL)
+  - **Good Nurse** – medication training simulation (Unity, C#)
+  - **School of Survival** – Roblox safety simulation (Lua)
+  - **CoSI Drone Pilot** – VR drone simulator (Unity, C#, MySQL)
+  - **IEEE ChatGPT4PCG Competition** – LLM-based procedural content generation
+  - **Center of Specialty Innovation projects** – cross-functional R&D prototypes
+- **Contact**: Email, phone, LinkedIn, location, and GitHub contributions overview.
+
+---
+
+### Tech Stack
+
+- **Framework**: Next.js 16 (App Router)
+- **Language**: TypeScript, React 19
+- **Styling**: Tailwind CSS 4, custom design system
+- **Animations**: `motion`
+- **Icons**: `react-icons` and custom icon components
+
+---
+
+### Getting Started
+
+#### 1. Install dependencies
+
+```bash
+npm install
+```
+
+#### 2. Run the development server
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Then open `http://localhost:3000` in your browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+#### 3. Build for production
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run build
+npm start
+```
 
-## Learn More
+---
 
-To learn more about Next.js, take a look at the following resources:
+### Project Structure (High Level)
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- `app/page.tsx` – main layout that composes all sections
+- `app/components/hero-section.tsx` – hero section with intro and social links
+- `app/components/about-section.tsx` – background and highlight cards
+- `app/components/skills-section.tsx` – categorized skills & technologies
+- `app/components/projects-section.tsx` – project cards and external links
+- `app/components/contact-section.tsx` – contact info and GitHub contributions
+- `app/data/portfolio-data.ts` – centralized data for navigation, skills, projects, and contact info
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+---
 
-## Deploy on Vercel
+### Deployment
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+This is a standard Next.js application and can be deployed on platforms such as:
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- **Vercel**
+- **AWS**, **Dockerized environments**, or other Node-compatible hosting
+
+Build the app with:
+
+```bash
+npm run build
+```
+
+Then follow your hosting provider’s instructions for deploying a Next.js app.
+
+---
+
+### Contact
+
+- **Email**: `jirawatdamung@gmail.com`
+- **LinkedIn**: `Jirawat Damung`
+- **Location**: Bangkok, Thailand
+
+For questions about this portfolio or collaboration opportunities, feel free to reach out.
