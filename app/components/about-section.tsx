@@ -62,7 +62,7 @@ export function AboutSection() {
           >
             <div className="relative aspect-37/40 w-full overflow-hidden rounded-2xl">
               <Image
-                src="/images/profile-picture.png"
+                src="/images/Profile-Picture-3.png"
                 alt="Jirawat Damung"
                 fill
                 className="object-cover"
