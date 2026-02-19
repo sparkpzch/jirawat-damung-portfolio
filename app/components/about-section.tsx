@@ -101,7 +101,7 @@ export function AboutSection() {
                     height="32"
                     viewBox="0 0 24 24"
                     fill="none"
-                    stroke="var(--accent)"
+                    stroke="white"
                     strokeWidth="1.5"
                     strokeLinecap="round"
                     strokeLinejoin="round"
@@ -119,13 +119,11 @@ export function AboutSection() {
                       <span className="inline-flex items-center gap-1.5 rounded-lg bg-tag-bg px-3.5 py-1.5 text-sm font-medium text-accent">
                         🇹🇭 Thai
                       </span>
-                      <span className="text-sm text-muted">Native</span>
                     </div>
                     <div className="flex items-center gap-3">
                       <span className="inline-flex items-center gap-1.5 rounded-lg bg-tag-bg px-3.5 py-1.5 text-sm font-medium text-accent">
                         🇬🇧 English
                       </span>
-                      <span className="text-sm text-muted">Proficient</span>
                     </div>
                   </div>
                 </div>

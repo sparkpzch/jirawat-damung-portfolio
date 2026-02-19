@@ -146,3 +146,37 @@ body {
 .animate-backdrop-in {
   animation: backdrop-in 0.3s ease-out both;
 }
+
+/* ─── Award badges ─── */
+@keyframes award-shimmer {
+  0% {
+    background-position: -200% center;
+  }
+  100% {
+    background-position: 200% center;
+  }
+}
+
+.award-badge {
+  background-size: 200% auto;
+  animation: award-shimmer 3s linear infinite;
+}
+
+@keyframes award-glow-pulse {
+  0%,
+  100% {
+    box-shadow:
+      0 0 15px rgba(251, 191, 36, 0.15),
+      0 0 30px rgba(251, 191, 36, 0.05);
+  }
+  50% {
+    box-shadow:
+      0 0 20px rgba(251, 191, 36, 0.25),
+      0 0 40px rgba(251, 191, 36, 0.1);
+  }
+}
+
+.award-card-glow {
+  background: var(--card-bg);
+  animation: award-glow-pulse 3s ease-in-out infinite;
+}

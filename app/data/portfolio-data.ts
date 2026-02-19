@@ -14,6 +14,7 @@ export interface Experience {
   description: string;
   tags: string[];
   image: string;
+  award?: string;
 }
 
 export const navLinks = [
@@ -93,8 +94,8 @@ export const skillCategories = [
     skills: ["PyTorch", "TensorFlow", "Ollama", "LMStudio"],
   },
   {
-    title: "Security & Networking (Basic)",
-    skills: ["Network Security", "OWASP", "Penetration Testing", "Gitleaks"],
+    title: "Security & Networking",
+    skills: ["Network Security", "Penetration Testing"],
   },
 ];
 
@@ -158,13 +159,14 @@ export const projects: Project[] = [
 
 export const experiences: Experience[] = [
   {
-    title: "Research Assistant — Center of Specialty Innovation (CoSI)",
-    org: "CoSI, Bangkok University",
-    period: "Nov 2023 – Apr 2025",
+    title: "IEEE ChatGPT4PCG Competition — Global 3rd Place",
+    org: "IEEE Conference on Games (CoG)",
+    period: "Apr 2024 – Aug 2024",
     description:
-      'Conducted technical research and collaborated with cross-functional teams to deliver functional prototypes including a VR drone flight simulator for the DTI (Unity/C#) and a "Run Hide Fight" safety game for Dentsu (Roblox/Lua).',
-    tags: [],
-    image: "/images/project-cosi-innovation.png",
+      "Ranked 3rd worldwide among international researchers in the IEEE ChatGPT4PCG Competition. Demonstrated advanced prompt engineering skills to control Large Language Models for precise procedural content generation.",
+    tags: ["Python", "Large Language Models"],
+    image: "/images/project-chatgpt4pcg.png",
+    award: "🥉 Global 3rd Place — Among International Researchers",
   },
   {
     title: "Research Assistant — School of Survival (Dentsu)",
@@ -174,6 +176,16 @@ export const experiences: Experience[] = [
       "Engineered an immersive Roblox (Lua) simulation for active shooter response education in collaboration with Dentsu. Won 9 industry awards and engaged 256,000+ participants.",
     tags: ["Lua", "Roblox"],
     image: "/images/project-school-of-survival.png",
+    award: "🏆 Most Played Project — 256K+ Participants",
+  },
+  {
+    title: "Research Assistant — Center of Specialty Innovation (CoSI)",
+    org: "CoSI, Bangkok University",
+    period: "Nov 2023 – Apr 2025",
+    description:
+      'Conducted technical research and collaborated with cross-functional teams to deliver functional prototypes including a VR drone flight simulator for the DTI (Unity/C#) and a "Run Hide Fight" safety game for Dentsu (Roblox/Lua).',
+    tags: [],
+    image: "/images/project-cosi-innovation.png",
   },
   {
     title: "Research Assistant — CoSI Drone Pilot (DTI)",

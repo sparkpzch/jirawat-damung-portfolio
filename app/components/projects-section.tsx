@@ -91,9 +91,6 @@ export function ProjectsSection() {
           <AnimateOnScroll animation="fade-up">
             <div className="text-center">
               <h2 className="text-5xl tracking-tight">Projects</h2>
-              <p className="mt-3 text-base text-muted">
-                Some of my recent work that I&apos;m proud to share
-              </p>
             </div>
           </AnimateOnScroll>
 

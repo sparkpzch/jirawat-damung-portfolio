@@ -39,9 +39,19 @@ function TimelineEntry({
     <div className="relative flex gap-6">
       {/* Timeline rail */}
       <div className="flex flex-col items-center">
-        {/* Dot */}
-        <div className="relative z-10 flex h-5 w-5 shrink-0 items-center justify-center rounded-full border-2 border-accent bg-background shadow-sm shadow-accent/20">
-          <div className="h-2.5 w-2.5 rounded-full bg-accent" />
+        {/* Dot — golden for awarded entries */}
+        <div
+          className={`relative z-10 flex h-5 w-5 shrink-0 items-center justify-center rounded-full border-2 shadow-sm ${
+            exp.award
+              ? "border-amber-400 bg-amber-400/20 shadow-amber-400/30"
+              : "border-accent bg-background shadow-accent/20"
+          }`}
+        >
+          <div
+            className={`h-2.5 w-2.5 rounded-full ${
+              exp.award ? "bg-amber-400" : "bg-accent"
+            }`}
+          />
         </div>
         {/* Line */}
         {!isLast && <div className="w-0.5 flex-1 bg-border" />}
@@ -57,7 +67,11 @@ function TimelineEntry({
         {/* Card — clickable */}
         <button
           onClick={onSelect}
-          className="group mt-3 block w-full cursor-pointer overflow-hidden rounded-2xl border border-border bg-card-bg text-left transition-all hover:border-accent/40 hover:shadow-lg hover:shadow-accent/5"
+          className={`group mt-3 block w-full cursor-pointer overflow-hidden rounded-2xl border text-left transition-all hover:shadow-lg ${
+            exp.award
+              ? "border-amber-400/50 shadow-md shadow-amber-400/10 hover:border-amber-400/70 hover:shadow-amber-400/20 award-card-glow"
+              : "border-border bg-card-bg hover:border-accent/40 hover:shadow-accent/5"
+          }`}
         >
           {/* Image — scroll-revealed */}
           <AnimateOnScroll
@@ -73,6 +87,14 @@ function TimelineEntry({
                 className="object-cover transition-transform duration-500 group-hover:scale-105"
               />
               <div className="absolute inset-0 bg-linear-to-t from-card-bg/60 to-transparent" />
+              {/* Award badge overlay */}
+              {exp.award && (
+                <div className="absolute top-3 right-3 z-10">
+                  <span className="award-badge inline-flex items-center gap-1.5 rounded-full bg-linear-to-r from-amber-500 via-yellow-400 to-amber-500 px-3.5 py-1.5 text-xs font-bold text-amber-950 shadow-lg shadow-amber-500/30">
+                    {exp.award}
+                  </span>
+                </div>
+              )}
             </div>
           </AnimateOnScroll>
 
@@ -114,9 +136,6 @@ export function ExperienceSection() {
         <AnimateOnScroll animation="fade-up">
           <div className="text-center">
             <h2 className="text-5xl tracking-tight">Experience</h2>
-            <p className="mt-3 text-base text-muted">
-              My professional journey and key projects
-            </p>
           </div>
         </AnimateOnScroll>
 

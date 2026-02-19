@@ -26,32 +26,36 @@ export function ContactSection() {
                 animation="slide-right"
                 delay={i * 100}
               >
-                <div className="flex items-center gap-4 rounded-2xl border border-border bg-card-bg px-6 py-6 hover-lift">
-                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-accent/10">
-                    <Icon name={item.icon} size={20} />
-                  </div>
-                  <div>
-                    <p className="font-semibold">{item.label}</p>
-                    {item.href ? (
-                      <a
-                        href={item.href}
-                        className="text-muted transition-colors hover:text-foreground"
-                        target={
-                          item.href.startsWith("http") ? "_blank" : undefined
-                        }
-                        rel={
-                          item.href.startsWith("http")
-                            ? "noopener noreferrer"
-                            : undefined
-                        }
-                      >
-                        {item.value}
-                      </a>
-                    ) : (
+                {item.href ? (
+                  <a
+                    href={item.href}
+                    target={item.href.startsWith("http") ? "_blank" : undefined}
+                    rel={
+                      item.href.startsWith("http")
+                        ? "noopener noreferrer"
+                        : undefined
+                    }
+                    className="flex items-center gap-4 rounded-2xl border border-border bg-card-bg px-6 py-6 hover-lift cursor-pointer no-underline text-inherit"
+                  >
+                    <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-accent/10">
+                      <Icon name={item.icon} size={20} />
+                    </div>
+                    <div>
+                      <p className="font-semibold">{item.label}</p>
                       <p className="text-muted">{item.value}</p>
-                    )}
+                    </div>
+                  </a>
+                ) : (
+                  <div className="flex items-center gap-4 rounded-2xl border border-border bg-card-bg px-6 py-6 hover-lift">
+                    <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-accent/10">
+                      <Icon name={item.icon} size={20} />
+                    </div>
+                    <div>
+                      <p className="font-semibold">{item.label}</p>
+                      <p className="text-muted">{item.value}</p>
+                    </div>
                   </div>
-                </div>
+                )}
               </AnimateOnScroll>
             ))}
           </div>

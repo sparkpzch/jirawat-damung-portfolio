@@ -37,7 +37,7 @@ export function HeroSection() {
         </p>
         <p>
           I am passionate about using AI and Network Security to create
-          practical real-world software
+          practical software
         </p>
       </div>
 
