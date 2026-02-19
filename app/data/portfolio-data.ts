@@ -27,7 +27,7 @@ export const socialLinks = [
   },
   {
     label: "Email",
-    href: "https://mail.google.com/mail/?view=cm&fs=1&to=jirawatdamung@gmail.com",
+    href: "mailto:jirawatdamung@gmail.com",
     icon: "email",
   },
 ];
@@ -64,7 +64,7 @@ export const skillCategories = [
   },
   {
     title: "DevOps & Tools",
-    skills: ["Docker", "AWS", "Git", "CI/CD", "LinuxDistro"],
+    skills: ["Docker", "AWS", "Git", "CI/CD", "Linux"],
   },
   {
     title: "Interactive/Game",
@@ -73,6 +73,10 @@ export const skillCategories = [
   {
     title: "AI/ML",
     skills: ["PyTorch", "TensorFlow", "Ollama", "LMStudio"],
+  },
+  {
+    title: "Security & Networking",
+    skills: ["Network Security", "OWASP", "Penetration Testing", "Gitleaks"],
   },
 ];
 
@@ -132,7 +136,7 @@ export const contactInfo = [
     icon: "email",
     label: "Email",
     value: "jirawatdamung@gmail.com",
-    href: "https://mail.google.com/mail/?view=cm&fs=1&to=jirawatdamung@gmail.com",
+    href: "mailto:jirawatdamung@gmail.com",
   },
   {
     icon: "phone",

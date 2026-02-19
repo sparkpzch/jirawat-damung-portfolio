@@ -18,7 +18,7 @@ export function SkillsSection() {
         </div>
       </AnimateOnScroll>
 
-      <div className="mt-10 grid grid-cols-1 gap-8 md:grid-cols-2">
+      <div className="mt-10 grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
         {skillCategories.map((cat, i) => (
           <AnimateOnScroll key={cat.title} animation="fade-up" delay={i * 100}>
             <div className="rounded-xl border border-border bg-card-bg px-6 py-6 hover-lift">

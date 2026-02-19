@@ -1,7 +1,6 @@
 import Image from "next/image";
 import { Icon } from "./icons";
 import { AnimateOnScroll } from "./animate-on-scroll";
-import { highlights } from "../data/portfolio-data";
 
 export function AboutSection() {
   return (
@@ -18,39 +17,33 @@ export function AboutSection() {
         <div className="mt-10 flex flex-col items-center gap-10 lg:flex-row">
           <AnimateOnScroll
             animation="slide-left"
-            className="flex-1 space-y-1 text-lg leading-7 text-muted"
+            className="flex-1 space-y-4 text-lg leading-7 text-muted"
           >
             <p>
-              I am a former Research Assistant at{" "}
+              As a former Research Assistant at{" "}
               <strong className="text-foreground">
                 Bangkok University&apos;s Center of Specialty Innovation (CoSI)
               </strong>
-            </p>
-            <p>I have worked on impactful projects including</p>
-            <p>
-              <strong className="text-foreground">Stin-Counseling</strong>{" "}
-              medical training platform
-            </p>
-            <p>
-              for{" "}
+              , I have worked on a range of impactful projects — from building{" "}
+              <strong className="text-foreground">Stin-Counseling</strong>, a
+              medical training platform for{" "}
               <strong className="text-foreground">
                 Chulalongkorn Hospital Thai Red Cross Society
               </strong>
-            </p>
-            <p>
-              <strong className="text-foreground">School of Survival</strong>{" "}
-              game with Dentsu (focusing on Run Hide Fight safety) and{" "}
-              <strong className="text-foreground">CoSI-Drone Pilot</strong> VR
-              simulation in collaboration with
-            </p>
-            <p>
+              , to developing{" "}
+              <strong className="text-foreground">CoSI-Drone Pilot</strong>, a
+              VR flight simulator in collaboration with{" "}
               <strong className="text-foreground">
                 the Defence Technology Institute (DTI)
               </strong>
+              , and the{" "}
+              <strong className="text-foreground">School of Survival</strong>{" "}
+              game with Dentsu focusing on Run Hide Fight safety education.
             </p>
             <p>
-              I am passionate about AI technology, Network Security and always
-              learn new things to improve my skills
+              I am passionate about AI technology and Network Security, and I am
+              always eager to learn new things that help me build better,
+              real-world software.
             </p>
           </AnimateOnScroll>
           <AnimateOnScroll
@@ -68,22 +61,35 @@ export function AboutSection() {
           </AnimateOnScroll>
         </div>
 
-        {/* Highlight Cards */}
-        <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-3">
-          {highlights.map((h, i) => (
-            <AnimateOnScroll key={h.title} animation="fade-up" delay={i * 150}>
-              <div className="flex flex-col items-center rounded-2xl border border-border bg-card-bg px-6 py-6 text-center hover-lift">
-                <div className="flex h-14 w-14 items-center justify-center rounded-full bg-accent/10">
-                  <Icon name={h.icon} size={32} />
-                </div>
-                <h3 className="mt-4 text-xl tracking-tight">{h.title}</h3>
-                <p className="mt-3 text-base leading-6 text-muted">
-                  {h.description}
-                </p>
+        {/* Education */}
+        <AnimateOnScroll animation="fade-up" delay={150}>
+          <div className="mx-auto mt-10 max-w-2xl rounded-2xl border border-border bg-card-bg px-8 py-8 hover-lift">
+            <div className="flex items-start gap-5">
+              <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-accent/10">
+                <Icon name="learning" size={32} />
               </div>
-            </AnimateOnScroll>
-          ))}
-        </div>
+              <div>
+                <h3 className="text-2xl font-semibold tracking-tight">
+                  Bangkok University
+                </h3>
+                <p className="mt-1 text-lg text-muted">
+                  Bachelor of Science in Game and Interactive Media
+                </p>
+                <p className="text-muted">
+                  School of Information Technology and Innovation
+                </p>
+                <div className="mt-4 flex flex-wrap gap-4">
+                  <span className="inline-flex items-center gap-1.5 rounded-lg bg-tag-bg px-3.5 py-1.5 text-sm font-medium text-accent">
+                    3rd Year
+                  </span>
+                  <span className="inline-flex items-center gap-1.5 rounded-lg bg-tag-bg px-3.5 py-1.5 text-sm font-medium text-accent">
+                    GPA 3.67
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </AnimateOnScroll>
       </div>
     </section>
   );

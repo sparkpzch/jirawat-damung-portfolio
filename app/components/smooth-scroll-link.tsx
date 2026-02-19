@@ -10,6 +10,7 @@ interface SmoothScrollLinkProps extends React.AnchorHTMLAttributes<HTMLAnchorEle
 export function SmoothScrollLink({
   targetId,
   children,
+  onClick,
   ...props
 }: SmoothScrollLinkProps) {
   const handleClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
@@ -19,6 +20,7 @@ export function SmoothScrollLink({
     } else {
       document.getElementById(targetId)?.scrollIntoView({ behavior: "smooth" });
     }
+    onClick?.(e);
   };
 
   return (
