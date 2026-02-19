@@ -1,13 +1,27 @@
+"use client";
+
+import { useState } from "react";
 import Image from "next/image";
 import { IconGitHub, IconArrowUpRight } from "./icons";
 import { AnimateOnScroll } from "./animate-on-scroll";
+import { DetailModal } from "./detail-modal";
 import { projects, type Project } from "../data/portfolio-data";
 
-function ProjectCard({ project }: { project: Project }) {
+function ProjectCard({
+  project,
+  onSelect,
+}: {
+  project: Project;
+  onSelect: () => void;
+}) {
   return (
     <div className="flex flex-1 flex-col overflow-hidden rounded-2xl border border-border bg-card-bg hover-lift">
-      {/* Image */}
-      <div className="relative h-48 w-full shrink-0 overflow-hidden">
+      {/* Image — clickable */}
+      <button
+        onClick={onSelect}
+        className="relative h-48 w-full shrink-0 overflow-hidden cursor-pointer"
+        aria-label={`View details of ${project.title}`}
+      >
         <Image
           src={project.image}
           alt={project.title}
@@ -15,10 +29,13 @@ function ProjectCard({ project }: { project: Project }) {
           sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
           className="object-cover transition-transform duration-500 hover:scale-105"
         />
-      </div>
+      </button>
 
-      {/* Content */}
-      <div className="flex flex-1 flex-col gap-5 px-6 pt-3 pb-0">
+      {/* Content — clickable */}
+      <button
+        onClick={onSelect}
+        className="flex flex-1 flex-col gap-5 px-6 pt-3 pb-0 text-left cursor-pointer"
+      >
         <h3 className="text-center text-[22px] leading-8 tracking-tight">
           {project.title}
         </h3>
@@ -35,7 +52,7 @@ function ProjectCard({ project }: { project: Project }) {
             ))}
           </div>
         )}
-      </div>
+      </button>
 
       {/* Actions */}
       <div className="flex items-center gap-2 px-6 py-3 mt-auto">
@@ -65,31 +82,56 @@ function ProjectCard({ project }: { project: Project }) {
 }
 
 export function ProjectsSection() {
-  return (
-    <section id="projects" className="mx-auto max-w-6xl px-6 py-20 lg:px-8">
-      <div className="rounded-[20px] bg-projects-bg px-6 py-12 lg:px-12">
-        <AnimateOnScroll animation="fade-up">
-          <div className="text-center">
-            <h2 className="text-5xl tracking-tight">Projects</h2>
-            <p className="mt-3 text-base text-muted">
-              Some of my recent work that I&apos;m proud to share
-            </p>
-          </div>
-        </AnimateOnScroll>
+  const [selected, setSelected] = useState<Project | null>(null);
 
-        <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {projects.map((project, i) => (
-            <AnimateOnScroll
-              key={project.title}
-              className="flex"
-              animation="fade-up"
-              delay={i * 120}
-            >
-              <ProjectCard project={project} />
-            </AnimateOnScroll>
-          ))}
+  return (
+    <>
+      <section id="projects" className="mx-auto max-w-6xl px-6 py-20 lg:px-8">
+        <div className="rounded-[20px] bg-projects-bg px-6 py-12 lg:px-12">
+          <AnimateOnScroll animation="fade-up">
+            <div className="text-center">
+              <h2 className="text-5xl tracking-tight">Projects</h2>
+              <p className="mt-3 text-base text-muted">
+                Some of my recent work that I&apos;m proud to share
+              </p>
+            </div>
+          </AnimateOnScroll>
+
+          <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+            {projects.map((project, i) => (
+              <AnimateOnScroll
+                key={project.title}
+                className="flex"
+                animation="fade-up"
+                delay={i * 120}
+              >
+                <ProjectCard
+                  project={project}
+                  onSelect={() => setSelected(project)}
+                />
+              </AnimateOnScroll>
+            ))}
+          </div>
         </div>
-      </div>
-    </section>
+      </section>
+
+      {/* Detail modal */}
+      <DetailModal
+        isOpen={!!selected}
+        onClose={() => setSelected(null)}
+        title={selected?.title ?? ""}
+        image={selected?.image ?? ""}
+        description={selected?.description ?? ""}
+        tags={selected?.tags ?? []}
+        links={[
+          ...(selected?.github
+            ? [{ label: "GitHub", href: selected.github }]
+            : []),
+          ...(selected?.info
+            ? [{ label: "More Information", href: selected.info }]
+            : []),
+        ]}
+      />
+    </>
   );
 }

@@ -24,7 +24,7 @@ export function HeroSection() {
       </h1>
 
       <p className="mt-6 text-2xl font-bold leading-8 text-muted">
-        Full-Stack Developer
+        Full-Stack Developer &amp; Gamification Specialist
       </p>
 
       <div className="mx-auto mt-8 max-w-3xl space-y-1 text-lg leading-7 text-muted">
@@ -55,7 +55,9 @@ export function HeroSection() {
           Contact
         </SmoothScrollLink>
         <a
-          href="#"
+          href="https://drive.google.com/drive/folders/1fxZ4rbBJAY6krp_c5tmK2VL0VTwgiyVR?usp=sharing"
+          target="_blank"
+          rel="noopener noreferrer"
           className="inline-flex items-center gap-2 rounded-lg border border-accent px-6 py-2.5 text-sm font-medium text-accent transition-colors hover:bg-accent/10"
         >
           <svg

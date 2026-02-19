@@ -7,8 +7,18 @@ export interface Project {
   info?: string;
 }
 
+export interface Experience {
+  title: string;
+  org: string;
+  period: string;
+  description: string;
+  tags: string[];
+  image: string;
+}
+
 export const navLinks = [
   { label: "About", targetId: "about" },
+  { label: "Experience", targetId: "experience" },
   { label: "Skills", targetId: "skills" },
   { label: "Projects", targetId: "projects" },
   { label: "Contact", targetId: "contact" },
@@ -56,7 +66,7 @@ export const highlights = [
 export const skillCategories = [
   {
     title: "Languages",
-    skills: ["JavaScript", "TypeScript", "C#", "Java", "Python"],
+    skills: ["JavaScript", "TypeScript", "C#", "Python"],
   },
   {
     title: "Frameworks & Databases",
@@ -64,7 +74,15 @@ export const skillCategories = [
   },
   {
     title: "DevOps & Tools",
-    skills: ["Docker", "AWS", "Git", "CI/CD", "Linux"],
+    skills: [
+      "Docker",
+      "AWS",
+      "Google Cloud",
+      "Firebase",
+      "Git",
+      "CI/CD",
+      "Linux",
+    ],
   },
   {
     title: "Interactive/Game",
@@ -75,12 +93,51 @@ export const skillCategories = [
     skills: ["PyTorch", "TensorFlow", "Ollama", "LMStudio"],
   },
   {
-    title: "Security & Networking",
+    title: "Security & Networking (Basic)",
     skills: ["Network Security", "OWASP", "Penetration Testing", "Gitleaks"],
   },
 ];
 
 export const projects: Project[] = [
+  {
+    title: "Center of Specialty Innovation",
+    description:
+      'Conducted technical research and collaborated with cross functional teams to deliver functional prototypes including a VR drone flight simulator for the DTI (Unity/C#) and a "Run Hide Fight" safety game for Dentsu (Roblox/Lua).',
+    image: "/images/project-cosi-innovation.png",
+    info: "https://cosi.bu.ac.th/",
+    tags: [],
+  },
+  {
+    title: "CoSI Drone Pilot",
+    description:
+      "Developed a Virtual Reality (VR) drone flight simulator to train pilots in a risk-free environment. I implemented realistic flight physics and controller input systems to ensure an immersive training experience.",
+    image: "/images/project-cosi-drone.png",
+    tags: ["Unity", "C#", "MySQL"],
+    info: "https://cosi.bu.ac.th/projects/cosi-pilot",
+  },
+  {
+    title: "School of Survival",
+    description:
+      'Programmed a Roblox simulation to educate users on the "Run Hide Fight" active shooter response strategy. Won 9 industry awards (8× adPeople 2024, 1× AdFest 2025) and engaged 256,000+ participants. I utilized Lua scripting to gamify complex safety protocols making them accessible and engaging for a wide audience.',
+    image: "/images/project-school-of-survival.png",
+    tags: ["Lua", "Roblox"],
+    info: "https://yoorodwittaya.com/",
+  },
+  {
+    title: "IEEE ChatGPT4PCG Competition",
+    description:
+      "Achieved Global 3rd Place for advanced Prompt Engineering skills in controlling Large Language Models (LLMs). Successfully utilized AI to generate precise procedural content, demonstrating the ability to guide AI behavior for specific design goals.",
+    image: "/images/project-chatgpt4pcg.png",
+    tags: ["Python", "Large Language Models"],
+    info: "https://chatgpt4pcg.github.io/",
+  },
+  {
+    title: "GRCC Racer GP Autonomous AI Car Race",
+    description:
+      "Developed an autonomous racing car using the DonkeyCar AI framework. Won Best Safety Award for obstacle avoidance and vehicle stability in an autonomous AI car race competition.",
+    image: "/images/AICar.jpg",
+    tags: ["Python", "TensorFlow", "DonkeyCar"],
+  },
   {
     title: "Stin-Counseling",
     description:
@@ -97,37 +154,62 @@ export const projects: Project[] = [
     tags: ["Unity", "C#", "HTML5"],
     info: "https://good-nurse.itch.io/good-nurse",
   },
+];
+
+export const experiences: Experience[] = [
   {
-    title: "School of Survival",
+    title: "Research Assistant — Center of Specialty Innovation (CoSI)",
+    org: "CoSI, Bangkok University",
+    period: "Nov 2023 – Apr 2025",
     description:
-      'Programmed a Roblox simulation to educate users on the "Run Hide Fight" active shooter response strategy. I utilized Lua scripting to gamify complex safety protocols making them accessible and engaging for a wide audience.',
-    image: "/images/project-school-of-survival.png",
-    tags: ["Lua", "Roblox"],
-    info: "https://yoorodwittaya.com/",
-  },
-  {
-    title: "CoSI Drone Pilot",
-    description:
-      "Developed a Virtual Reality (VR) drone flight simulator to train pilots in a risk-free environment. I implemented realistic flight physics and controller input systems to ensure an immersive training experience.",
-    image: "/images/project-cosi-drone.png",
-    tags: ["Unity", "C#", "MySQL"],
-    info: "https://cosi.bu.ac.th/projects/cosi-pilot",
-  },
-  {
-    title: "IEEE ChatGPT4PCG Competition",
-    description:
-      "Awarded for advanced Prompt Engineering skills in controlling Large Language Models (LLMs). Successfully utilized AI to generate precise procedural content demonstrating the ability to guide AI behavior for specific design goals.",
-    image: "/images/project-chatgpt4pcg.png",
-    tags: ["Python", "Large Language Models"],
-    info: "https://chatgpt4pcg.github.io/",
-  },
-  {
-    title: "Center of Specialty Innovation",
-    description:
-      'Conducted technical research and collaborated with cross functional teams to deliver functional prototypes including a VR drone flight simulator for the DTI (Unity/C#) and a "Run Hide Fight" safety game for Dentsu (Roblox/Lua).',
-    image: "/images/project-cosi-innovation.png",
-    info: "https://cosi.bu.ac.th/",
+      'Conducted technical research and collaborated with cross-functional teams to deliver functional prototypes including a VR drone flight simulator for the DTI (Unity/C#) and a "Run Hide Fight" safety game for Dentsu (Roblox/Lua).',
     tags: [],
+    image: "/images/project-cosi-innovation.png",
+  },
+  {
+    title: "Research Assistant — School of Survival (Dentsu)",
+    org: "CoSI, Bangkok University",
+    period: "Nov 2023 – Apr 2025",
+    description:
+      "Engineered an immersive Roblox (Lua) simulation for active shooter response education in collaboration with Dentsu. Won 9 industry awards and engaged 256,000+ participants.",
+    tags: ["Lua", "Roblox"],
+    image: "/images/project-school-of-survival.png",
+  },
+  {
+    title: "Research Assistant — CoSI Drone Pilot (DTI)",
+    org: "CoSI, Bangkok University",
+    period: "Mar 2024 – Jan 2025",
+    description:
+      "Developed a VR drone flight simulator in Unity/C# in collaboration with the Defence Technology Institute (DTI). Programmed circular flight trajectories using Polar Coordinate systems.",
+    tags: ["Unity", "C#"],
+    image: "/images/project-cosi-drone.png",
+  },
+  {
+    title: "GRCC Racer GP Autonomous AI Car Race — Best Safety Award",
+    org: "Autonomous AI Car Race",
+    period: "Jun 2024 – Aug 2024",
+    description:
+      "Developed an autonomous racing car using the DonkeyCar AI framework. Won Best Safety Award for obstacle avoidance and vehicle stability.",
+    tags: ["Python", "TensorFlow"],
+    image: "/images/AICar.jpg",
+  },
+  {
+    title: "Full-Stack Developer — Stin-Counseling",
+    org: "Chulalongkorn Hospital",
+    period: "Jun 2024 – Nov 2024",
+    description:
+      "Designed and developed a mental health counseling platform using Next.js, Node.js, and AWS (RDS, S3, Amplify) with CI/CD via GitHub Actions.",
+    tags: ["Next.js", "Node.js", "AWS"],
+    image: "/images/project-stin-counseling.png",
+  },
+  {
+    title: "Game Developer — Good Nurse",
+    org: "Chulalongkorn Hospital",
+    period: "Apr 2024 – Oct 2024",
+    description:
+      "Created a medical simulation game in Unity (C#) for nursing training. Designed interactive scenarios and performance evaluation systems.",
+    tags: ["Unity", "C#"],
+    image: "/images/project-good-nurse.png",
   },
 ];
 
