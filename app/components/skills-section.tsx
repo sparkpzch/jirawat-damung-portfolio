@@ -15,9 +15,6 @@ export function SkillsSection() {
       <AnimateOnScroll animation="fade-up">
         <div className="text-center">
           <h2 className="text-5xl tracking-tight">Skills &amp; Technologies</h2>
-          <p className="mt-3 text-base text-muted">
-            A comprehensive toolkit for building modern applications
-          </p>
         </div>
       </AnimateOnScroll>
 

@@ -55,34 +55,24 @@ export const highlights = [
 
 export const skillCategories = [
   {
-    title: "Frontend",
-    skills: ["React", "TypeScript", "Next.js", "Tailwind CSS"],
+    title: "Languages",
+    skills: ["JavaScript", "TypeScript", "C#", "Java", "Python"],
   },
   {
-    title: "Backend",
-    skills: [
-      "Node.js",
-      "C#",
-      "Python",
-      "REST APIs",
-      "PostgreSQL",
-      "Database Management",
-    ],
+    title: "Frameworks & Databases",
+    skills: ["Next.js", "React", "Node.js", "PostgreSQL", "MySQL"],
   },
   {
     title: "DevOps & Tools",
-    skills: ["Docker", "AWS", "Git", "CI/CD", "Linux"],
+    skills: ["Docker", "AWS", "Git", "CI/CD", "LinuxDistro"],
   },
   {
-    title: "Other",
-    skills: [
-      "Unity",
-      "System Design",
-      "AI Integration",
-      "UI/UX",
-      "WebSockets",
-      "Network Security Basics",
-    ],
+    title: "Interactive/Game",
+    skills: ["Unity", "Unreal Engine", "Lua"],
+  },
+  {
+    title: "AI/ML",
+    skills: ["PyTorch", "TensorFlow", "Ollama", "LMStudio"],
   },
 ];
 

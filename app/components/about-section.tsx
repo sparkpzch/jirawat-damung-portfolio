@@ -11,9 +11,6 @@ export function AboutSection() {
         <AnimateOnScroll animation="fade-up">
           <div className="text-center">
             <h2 className="text-5xl tracking-tight">About Me</h2>
-            <p className="mt-2 text-base text-muted">
-              work hard in silence make your success be your noise
-            </p>
           </div>
         </AnimateOnScroll>
 
