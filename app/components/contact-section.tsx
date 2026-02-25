@@ -71,7 +71,7 @@ export function ContactSection() {
           <AnimateOnScroll animation="fade-up" delay={300}>
             <div className="overflow-hidden rounded-2xl border border-border">
               <iframe
-                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d180367.9168994235!2d100.47346892147957!3d13.75411580500528!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x311d6032280d61f3:0x10100b25de24820!2z4LiB4Lij4Li44LiH4LmA4LiX4Lie4Lih4Lir4Liy4LiZ4LiE4Lij!5e0!3m2!1sth!2sth!4v1772011044278!5m2!1sth!2sth"
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d180354.25203710783!2d100.41947231405096!3d13.766334969792016!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x311d6032280d61f3%3A0x10100b25de24820!2sBangkok!5e0!3m2!1sen!2sth!4v1709440409000!5m2!1sen!2sth"
                 width="100%"
                 height="220"
                 style={{ border: 0 }}

@@ -22,15 +22,13 @@ const securityHeaders = [
       "img-src 'self' data: https://avatars.githubusercontent.com https://*.googleapis.com https://*.gstatic.com",
       "font-src 'self' data:",
       "connect-src 'self' https://api.github.com",
-      "frame-src 'self' https://www.openstreetmap.org",
+      "frame-src 'self' https://www.openstreetmap.org https://www.google.com",
       "frame-ancestors 'none'",
       "base-uri 'self'",
       "form-action 'self'",
     ].join("; "),
   },
-  { key: "Cross-Origin-Resource-Policy", value: "same-origin" },
-  { key: "Cross-Origin-Opener-Policy", value: "same-origin" },
-  { key: "Cross-Origin-Embedder-Policy", value: "credentialless" },
+  // Removed COEP/COOP/CORP headers to allow third-party iframe embeds
 ];
 
 const nextConfig: NextConfig = {
