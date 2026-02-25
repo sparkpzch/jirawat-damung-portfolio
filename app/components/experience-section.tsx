@@ -5,6 +5,12 @@ import Image from "next/image";
 import { AnimateOnScroll } from "./animate-on-scroll";
 import { DetailModal } from "./detail-modal";
 import { experiences, projects, type Experience } from "../data/portfolio-data";
+import {
+  AdminCardActions,
+  AdminAddButton,
+  AdminFormModal,
+  isAdminMode,
+} from "./admin-panel";
 
 /* ─── Find a matching project for an experience entry ─── */
 function findProjectLinks(exp: Experience) {
@@ -17,7 +23,7 @@ function findProjectLinks(exp: Experience) {
   if (!match) return [];
   const links: { label: string; href: string }[] = [];
   if (match.github) links.push({ label: "GitHub", href: match.github });
-  if (match.info) links.push({ label: "More Information", href: match.info });
+  if (match.info) links.push({ label: "Visit", href: match.info });
   return links;
 }
 
@@ -27,11 +33,15 @@ function TimelineEntry({
   isLast,
   index,
   onSelect,
+  onEdit,
+  onDelete,
 }: {
   exp: Experience;
   isLast: boolean;
   index: number;
   onSelect: () => void;
+  onEdit: () => void;
+  onDelete: () => void;
 }) {
   const isEven = index % 2 === 0;
 
@@ -65,62 +75,65 @@ function TimelineEntry({
         </span>
 
         {/* Card — clickable */}
-        <button
-          onClick={onSelect}
-          className={`group mt-3 block w-full cursor-pointer overflow-hidden rounded-2xl border text-left transition-all hover:shadow-lg ${
-            exp.award
-              ? "border-amber-400/50 shadow-md shadow-amber-400/10 hover:border-amber-400/70 hover:shadow-amber-400/20 award-card-glow"
-              : "border-border bg-card-bg hover:border-accent/40 hover:shadow-accent/5"
-          }`}
-        >
-          {/* Image — scroll-revealed */}
-          <AnimateOnScroll
-            animation={isEven ? "slide-left" : "slide-right"}
-            delay={100}
+        <div className="relative">
+          <AdminCardActions onEdit={onEdit} onDelete={onDelete} />
+          <button
+            onClick={onSelect}
+            className={`group mt-3 block w-full cursor-pointer overflow-hidden rounded-2xl border text-left transition-all hover:shadow-lg ${
+              exp.award
+                ? "border-amber-400/50 shadow-md shadow-amber-400/10 hover:border-amber-400/70 hover:shadow-amber-400/20 award-card-glow"
+                : "border-border bg-card-bg hover:border-accent/40 hover:shadow-accent/5"
+            }`}
           >
-            <div className="relative h-44 w-full overflow-hidden sm:h-52">
-              <Image
-                src={exp.image}
-                alt={exp.title}
-                fill
-                sizes="(max-width: 768px) 100vw, 600px"
-                className="object-cover transition-transform duration-500 group-hover:scale-105"
-              />
-              <div className="absolute inset-0 bg-linear-to-t from-card-bg/60 to-transparent" />
-              {/* Award badge overlay */}
-              {exp.award && (
-                <div className="absolute top-3 right-3 z-10">
-                  <span className="award-badge inline-flex items-center gap-1.5 rounded-full bg-linear-to-r from-amber-500 via-yellow-400 to-amber-500 px-3.5 py-1.5 text-xs font-bold text-amber-950 shadow-lg shadow-amber-500/30">
-                    {exp.award}
-                  </span>
+            {/* Image — scroll-revealed */}
+            <AnimateOnScroll
+              animation={isEven ? "slide-left" : "slide-right"}
+              delay={100}
+            >
+              <div className="relative h-44 w-full overflow-hidden sm:h-52">
+                <Image
+                  src={exp.image}
+                  alt={exp.title}
+                  fill
+                  sizes="(max-width: 768px) 100vw, 600px"
+                  className="object-cover transition-transform duration-500 group-hover:scale-105"
+                />
+                <div className="absolute inset-0 bg-linear-to-t from-card-bg/60 to-transparent" />
+                {/* Award badge overlay */}
+                {exp.award && (
+                  <div className="absolute top-3 right-3 z-10">
+                    <span className="award-badge inline-flex items-center gap-1.5 rounded-full bg-linear-to-r from-amber-500 via-yellow-400 to-amber-500 px-3.5 py-1.5 text-xs font-bold text-amber-950 shadow-lg shadow-amber-500/30">
+                      {exp.award}
+                    </span>
+                  </div>
+                )}
+              </div>
+            </AnimateOnScroll>
+
+            {/* Text */}
+            <div className="space-y-2 p-5">
+              <h3 className="text-lg font-semibold leading-snug tracking-tight">
+                {exp.title}
+              </h3>
+              <p className="text-sm font-medium text-accent">{exp.org}</p>
+              <p className="text-sm leading-6 text-muted line-clamp-2">
+                {exp.description}
+              </p>
+              {exp.tags.length > 0 && (
+                <div className="flex flex-wrap gap-1.5 pt-1">
+                  {exp.tags.map((tag) => (
+                    <span
+                      key={tag}
+                      className="rounded-md border border-border px-2 py-0.5 text-xs font-medium"
+                    >
+                      {tag}
+                    </span>
+                  ))}
                 </div>
               )}
             </div>
-          </AnimateOnScroll>
-
-          {/* Text */}
-          <div className="space-y-2 p-5">
-            <h3 className="text-lg font-semibold leading-snug tracking-tight">
-              {exp.title}
-            </h3>
-            <p className="text-sm font-medium text-accent">{exp.org}</p>
-            <p className="text-sm leading-6 text-muted line-clamp-2">
-              {exp.description}
-            </p>
-            {exp.tags.length > 0 && (
-              <div className="flex flex-wrap gap-1.5 pt-1">
-                {exp.tags.map((tag) => (
-                  <span
-                    key={tag}
-                    className="rounded-md border border-border px-2 py-0.5 text-xs font-medium"
-                  >
-                    {tag}
-                  </span>
-                ))}
-              </div>
-            )}
-          </div>
-        </button>
+          </button>
+        </div>
       </div>
     </div>
   );
@@ -129,6 +142,26 @@ function TimelineEntry({
 /* ─── Experience Section ─── */
 export function ExperienceSection() {
   const [selected, setSelected] = useState<Experience | null>(null);
+  const [adminForm, setAdminForm] = useState<{
+    open: boolean;
+    initial?: Record<string, string>;
+  }>({ open: false });
+
+  const handleDelete = async (id: string) => {
+    await fetch(`/api/admin/experiences?id=${id}`, { method: "DELETE" });
+    window.location.reload();
+  };
+
+  const handleEdit = (exp: Experience) => {
+    setAdminForm({
+      open: true,
+      initial: {
+        ...exp,
+        tags: exp.tags.join(", "),
+        award: exp.award ?? "",
+      },
+    });
+  };
 
   return (
     <>
@@ -142,16 +175,27 @@ export function ExperienceSection() {
         {/* Vertical timeline */}
         <div className="mx-auto mt-12 max-w-2xl">
           {experiences.map((exp, i) => (
-            <AnimateOnScroll key={exp.title} animation="fade-up" delay={i * 80}>
+            <AnimateOnScroll key={exp.id} animation="fade-up" delay={i * 80}>
               <TimelineEntry
                 exp={exp}
                 isLast={i === experiences.length - 1}
                 index={i}
                 onSelect={() => setSelected(exp)}
+                onEdit={() => handleEdit(exp)}
+                onDelete={() => handleDelete(exp.id)}
               />
             </AnimateOnScroll>
           ))}
         </div>
+
+        {isAdminMode() && (
+          <div className="mx-auto mt-4 max-w-2xl text-center">
+            <AdminAddButton
+              label="Add Experience"
+              onClick={() => setAdminForm({ open: true })}
+            />
+          </div>
+        )}
       </section>
 
       {/* Detail modal — same style as Projects */}
@@ -166,6 +210,16 @@ export function ExperienceSection() {
         period={selected?.period}
         links={selected ? findProjectLinks(selected) : []}
       />
+
+      {/* Admin form modal */}
+      {adminForm.open && (
+        <AdminFormModal
+          type="experience"
+          initial={adminForm.initial as never}
+          onClose={() => setAdminForm({ open: false })}
+          onSaved={() => window.location.reload()}
+        />
+      )}
     </>
   );
 }

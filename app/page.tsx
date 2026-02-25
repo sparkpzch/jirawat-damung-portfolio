@@ -6,6 +6,7 @@ import { ExperienceSection } from "./components/experience-section";
 import { SkillsSection } from "./components/skills-section";
 import { ProjectsSection } from "./components/projects-section";
 import { ContactSection } from "./components/contact-section";
+import { AdminToolbar } from "./components/admin-panel";
 
 export default function Home() {
   return (
@@ -18,6 +19,7 @@ export default function Home() {
       <SkillsSection />
       <ProjectsSection />
       <ContactSection />
+      <AdminToolbar />
     </div>
   );
 }

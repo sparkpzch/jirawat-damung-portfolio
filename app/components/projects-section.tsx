@@ -6,16 +6,28 @@ import { IconGitHub, IconArrowUpRight } from "./icons";
 import { AnimateOnScroll } from "./animate-on-scroll";
 import { DetailModal } from "./detail-modal";
 import { projects, type Project } from "../data/portfolio-data";
+import {
+  AdminCardActions,
+  AdminAddButton,
+  AdminFormModal,
+  isAdminMode,
+} from "./admin-panel";
 
 function ProjectCard({
   project,
   onSelect,
+  onEdit,
+  onDelete,
 }: {
   project: Project;
   onSelect: () => void;
+  onEdit: () => void;
+  onDelete: () => void;
 }) {
   return (
-    <div className="flex flex-1 flex-col overflow-hidden rounded-2xl border border-border bg-card-bg hover-lift">
+    <div className="relative flex flex-1 flex-col overflow-hidden rounded-2xl border border-border bg-card-bg hover-lift">
+      <AdminCardActions onEdit={onEdit} onDelete={onDelete} />
+
       {/* Image — clickable */}
       <button
         onClick={onSelect}
@@ -83,6 +95,27 @@ function ProjectCard({
 
 export function ProjectsSection() {
   const [selected, setSelected] = useState<Project | null>(null);
+  const [adminForm, setAdminForm] = useState<{
+    open: boolean;
+    initial?: Record<string, string>;
+  }>({ open: false });
+
+  const handleDelete = async (id: string) => {
+    await fetch(`/api/admin/projects?id=${id}`, { method: "DELETE" });
+    window.location.reload();
+  };
+
+  const handleEdit = (project: Project) => {
+    setAdminForm({
+      open: true,
+      initial: {
+        ...project,
+        tags: project.tags.join(", "),
+        github: project.github ?? "",
+        info: project.info ?? "",
+      },
+    });
+  };
 
   return (
     <>
@@ -97,7 +130,7 @@ export function ProjectsSection() {
           <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
             {projects.map((project, i) => (
               <AnimateOnScroll
-                key={project.title}
+                key={project.id}
                 className="flex"
                 animation="fade-up"
                 delay={i * 120}
@@ -105,10 +138,21 @@ export function ProjectsSection() {
                 <ProjectCard
                   project={project}
                   onSelect={() => setSelected(project)}
+                  onEdit={() => handleEdit(project)}
+                  onDelete={() => handleDelete(project.id)}
                 />
               </AnimateOnScroll>
             ))}
           </div>
+
+          {isAdminMode() && (
+            <div className="mt-8 text-center">
+              <AdminAddButton
+                label="Add Project"
+                onClick={() => setAdminForm({ open: true })}
+              />
+            </div>
+          )}
         </div>
       </section>
 
@@ -129,6 +173,16 @@ export function ProjectsSection() {
             : []),
         ]}
       />
+
+      {/* Admin form modal */}
+      {adminForm.open && (
+        <AdminFormModal
+          type="project"
+          initial={adminForm.initial as never}
+          onClose={() => setAdminForm({ open: false })}
+          onSaved={() => window.location.reload()}
+        />
+      )}
     </>
   );
 }
