@@ -29,16 +29,7 @@ export function HeroSection() {
 
       <div className="mx-auto mt-8 max-w-3xl space-y-1 text-lg leading-7 text-muted">
         <p>3rd-year student and Global AI Competition winner</p>
-        <p>I specialize in Full-Stack and Unity development</p>
-        <p>
-          Previously, as a Research Assistant, I built simulation software for
-          major organizations like Chulalongkorn Hospital and the Defence
-          Technology Institute (DTI)
-        </p>
-        <p>
-          I am passionate about using AI and Network Security to create
-          practical software
-        </p>
+        <p>I specialize in Full-Stack, DevSecOps and Unity development</p>
       </div>
 
       <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
