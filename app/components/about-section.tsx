@@ -117,12 +117,12 @@ export function AboutSection() {
                   <div className="mt-4 flex flex-col gap-3">
                     <div className="flex items-center gap-3">
                       <span className="inline-flex items-center gap-1.5 rounded-lg bg-tag-bg px-3.5 py-1.5 text-sm font-medium text-accent">
-                        🇹🇭 Thai
+                        🇬🇧 English
                       </span>
                     </div>
                     <div className="flex items-center gap-3">
                       <span className="inline-flex items-center gap-1.5 rounded-lg bg-tag-bg px-3.5 py-1.5 text-sm font-medium text-accent">
-                        🇬🇧 English
+                        🇹🇭 Thai
                       </span>
                     </div>
                   </div>
