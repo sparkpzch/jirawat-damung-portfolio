@@ -24,9 +24,9 @@ const en: TranslationMap = {
   // ── About ──
   "about.heading": "About Me",
   "about.bio1":
-    'As a former Research Assistant at <strong class="text-foreground">Bangkok University\'s Center of Specialty Innovation (CoSI)</strong>, I have worked on a range of impactful projects — from building <strong class="text-foreground">Stin-Counseling</strong>, a medical training platform for <strong class="text-foreground">Chulalongkorn Hospital Thai Red Cross Society</strong>, to developing <strong class="text-foreground">CoSI-Drone Pilot</strong>, a VR flight simulator in collaboration with <strong class="text-foreground">the Defence Technology Institute (DTI)</strong>, and the <strong class="text-foreground">School of Survival</strong> game with <strong class="text-foreground">Dentsu</strong> focusing on Run Hide Fight safety education.',
+    'As a former Research Assistant at <strong class="text-foreground">Bangkok University\'s Center of Specialty Innovation (CoSI)</strong>, I have worked on a range of impactful projects — from building <strong class="text-foreground">Stin-Counseling</strong>, a medical training platform for <strong class="text-foreground">Chulalongkorn Hospital Thai Red Cross Society</strong>. Developing <strong class="text-foreground">CoSI-Drone Pilot</strong>, a VR flight simulator in collaboration with <strong class="text-foreground">the Defence Technology Institute (DTI)</strong>. And the <strong class="text-foreground">School of Survival</strong> game with <strong class="text-foreground">Dentsu</strong> focusing on Run Hide Fight safety education.',
   "about.bio2":
-    "I am passionate about AI technology and Network Security, and I am always eager to learn new things that help me build better, real-world software.",
+    "I am passionate about AI technology and Network Security and I am always eager to learn new things that help me build better software.",
   "about.university": "Bangkok University",
   "about.degree": "Bachelor of Science in Game and Interactive Media",
   "about.school": "School of Information Technology and Innovation",
@@ -47,7 +47,7 @@ const en: TranslationMap = {
   "exp-2.org": "CoSI, Bangkok University",
   "exp-2.period": "Nov 2023 – Apr 2025",
   "exp-2.description":
-    "Engineered an immersive Roblox (Lua) simulation for active shooter response education in collaboration with Dentsu. Won 9 industry awards and engaged 256,000+ participants.",
+    "Engineered an immersive Roblox (Lua) simulation for active shooter response education in collaboration with Dentsu. Won 9 awards and engaged 256,000+ participants.",
   "exp-2.award": "🏆 Most Played Project — 256K+ Participants",
   "exp-3.title": "Research Assistant — Center of Specialty Innovation (CoSI)",
   "exp-3.org": "CoSI, Bangkok University",
@@ -59,21 +59,21 @@ const en: TranslationMap = {
   "exp-4.period": "Mar 2024 – Jan 2025",
   "exp-4.description":
     "Developed a VR drone flight simulator in Unity/C# in collaboration with the Defence Technology Institute (DTI). Programmed circular flight trajectories using Polar Coordinate systems.",
-  "exp-5.title": "GRCC Racer GP Autonomous AI Car Race — Best Safety Award",
-  "exp-5.org": "Autonomous AI Car Race",
-  "exp-5.period": "Jun 2024 – Aug 2024",
+  "exp-5.title": "GRCC Racer GP แข่งรถ AI อัตโนมัติ — รางวัล Best Safety",
+  "exp-5.org": "มหาวิทยาลัยกรุงเทพ x สถาบันเทคโนโลยีคานากาวะ",
+  "exp-5.period": "มิ.ย. 2567 – ส.ค. 2567",
   "exp-5.description":
-    "Developed an autonomous racing car using the DonkeyCar AI framework. Won Best Safety Award for obstacle avoidance and vehicle stability.",
+    "พัฒนารถแข่งอัตโนมัติโดยใช้ DonkeyCar AI framework ได้รับรางวัล Best Safety Award สำหรับการหลบหลีกสิ่งกีดขวางและความเสถียรของรถ",
   "exp-6.title": "Full-Stack Developer — Stin-Counseling",
-  "exp-6.org": "Chulalongkorn Hospital",
-  "exp-6.period": "Jun 2024 – Nov 2024",
+  "exp-6.org": "โรงพยาบาลจุฬาลงกรณ์สภากาชาดไทย",
+  "exp-6.period": "มิ.ย. 2567 – พ.ย. 2567",
   "exp-6.description":
-    "Designed and developed a mental health counseling platform using Next.js, Node.js, and AWS (RDS, S3, Amplify) with CI/CD via GitHub Actions.",
+    "ออกแบบและพัฒนาแพลตฟอร์มให้คำปรึกษาสุขภาพจิตโดยใช้ Next.js, Node.js และ AWS (RDS, S3, Amplify) พร้อม CI/CD ผ่าน GitHub Actions",
   "exp-7.title": "Game Developer — Good Nurse",
-  "exp-7.org": "Chulalongkorn Hospital",
-  "exp-7.period": "Apr 2024 – Oct 2024",
+  "exp-7.org": "โรงพยาบาลจุฬาลงกรณ์ สภากาชาดไทย",
+  "exp-7.period": "เม.ย. 2567 – ต.ค. 2567",
   "exp-7.description":
-    "Created a medical simulation game in Unity (C#) for nursing training. Designed interactive scenarios and performance evaluation systems.",
+    "สร้างเกมจำลองทางการแพทย์ใน Unity สำหรับฝึกอบรมพยาบาล ออกแบบสถานการณ์เชิงโต้ตอบและระบบประเมินผล",
 
   // ── Skills ──
   "skills.heading": "Skills & Technologies",
@@ -97,7 +97,7 @@ const en: TranslationMap = {
     "Developed a Virtual Reality (VR) drone flight simulator to train pilots in a risk-free environment. I implemented realistic flight physics and controller input systems to ensure an immersive training experience.",
   "proj-3.title": "School of Survival",
   "proj-3.description":
-    'Programmed a Roblox simulation to educate users on the "Run Hide Fight" active shooter response strategy. Won 9 industry awards (8× adPeople 2024, 1× AdFest 2025) and engaged 256,000+ participants. I utilized Lua scripting to gamify complex safety protocols making them accessible and engaging for a wide audience.',
+    'Programmed a Roblox simulation to educate users on the "Run Hide Fight" active shooter response strategy. Won 9 awards, 8 from adPeople 2024 and 1 from AdFest 2025 and engaged 256,000+ participants. I utilized Lua scripting to gamify complex safety protocols making them accessible and engaging for a wide audience.',
   "proj-4.title": "IEEE ChatGPT4PCG Competition",
   "proj-4.description":
     "Achieved Global 3rd Place for advanced Prompt Engineering skills in controlling Large Language Models (LLMs). Successfully utilized AI to generate precise procedural content, demonstrating the ability to guide AI behavior for specific design goals.",
@@ -178,7 +178,7 @@ const th: TranslationMap = {
   "exp-2.org": "CoSI, มหาวิทยาลัยกรุงเทพ",
   "exp-2.period": "พ.ย. 2566 – เม.ย. 2568",
   "exp-2.description":
-    "พัฒนาเกมจำลองสถานการณ์บน Roblox ด้วย Lua เพื่อให้ความรู้เรื่องการรับมือเหตุกราดยิงที่โรงเรียนร่วมกับ Dentsu และได้รับ 9 รางวัลในอุตสาหกรรม และมีผู้เข้าร่วมมากกว่า 256,000 คน",
+    "พัฒนาเกมจำลองสถานการณ์บน Roblox ด้วย Lua เพื่อให้ความรู้เรื่องการรับมือเหตุกราดยิงที่โรงเรียนร่วมกับ Dentsu และได้รับ 9 รางวัลและมีผู้เข้าร่วมมากกว่า 256,000 คน",
   "exp-2.award": "🏆 โปรเจกต์ยอดนิยม — ผู้เข้าร่วม 256K+",
   "exp-3.title": "ผู้ช่วยนักวิจัย — ศูนย์นวัตกรรมเฉพาะทาง (CoSI)",
   "exp-3.org": "CoSI, มหาวิทยาลัยกรุงเทพ",
@@ -191,17 +191,17 @@ const th: TranslationMap = {
   "exp-4.description":
     "พัฒนาเครื่องจำลองการบินโดรน VR ด้วย Unity ร่วมกับสถาบันเทคโนโลยีป้องกันประเทศ (DTI) โดยหน้าที่ของผมคือเขียนโปรแกรมเส้นทางบินวงกลมโดยใช้ Polar Coordinate",
   "exp-5.title": "GRCC Racer GP แข่งรถ AI อัตโนมัติ — รางวัล Best Safety",
-  "exp-5.org": "การแข่งรถ AI อัตโนมัติ",
+  "exp-5.org": "มหาวิทยาลัยกรุงเทพ x สถาบันเทคโนโลยีคานากาวะ",
   "exp-5.period": "มิ.ย. 2567 – ส.ค. 2567",
   "exp-5.description":
     "พัฒนารถแข่งอัตโนมัติโดยใช้ DonkeyCar AI framework ได้รับรางวัล Best Safety Award สำหรับการหลบหลีกสิ่งกีดขวางและความเสถียรของรถ",
   "exp-6.title": "Full-Stack Developer — Stin-Counseling",
-  "exp-6.org": "โรงพยาบาลจุฬาลงกรณ์",
+  "exp-6.org": "โรงพยาบาลจุฬาลงกรณ์สภากาชาดไทย",
   "exp-6.period": "มิ.ย. 2567 – พ.ย. 2567",
   "exp-6.description":
     "ออกแบบและพัฒนาแพลตฟอร์มให้คำปรึกษาสุขภาพจิตโดยใช้ Next.js, Node.js และ AWS (RDS, S3, Amplify) พร้อม CI/CD ผ่าน GitHub Actions",
   "exp-7.title": "Game Developer — Good Nurse",
-  "exp-7.org": "โรงพยาบาลจุฬาลงกรณ์",
+  "exp-7.org": "โรงพยาบาลจุฬาลงกรณ์สภากาชาดไทย",
   "exp-7.period": "เม.ย. 2567 – ต.ค. 2567",
   "exp-7.description":
     "สร้างเกมจำลองทางการแพทย์ใน Unity สำหรับฝึกอบรมพยาบาล ออกแบบสถานการณ์เชิงโต้ตอบและระบบประเมินผล",
@@ -222,16 +222,16 @@ const th: TranslationMap = {
   "projects.moreInformation": "ข้อมูลเพิ่มเติม",
   "proj-1.title": "ศูนย์นวัตกรรมเฉพาะทาง (CoSI)",
   "proj-1.description":
-    'ทำวิจัยเชิงเทคนิคและทำงานร่วมกับทีมข้ามสายงานเพื่อสร้างต้นแบบ ได้แก่ เครื่องจำลองการบินโดรน VR สำหรับ DTI (Unity/C#) และเกมความปลอดภัย "Run Hide Fight" สำหรับ Dentsu (Roblox/Lua)',
+    'ทำวิจัยเชิงเทคนิคและทำงานร่วมกับทีมข้ามสายงานเพื่อสร้างต้นแบบ ได้แก่ เครื่องจำลองการบินโดรน VR สำหรับ DTI Unity และเกมเสริมทักษะ "School of Survival" สำหรับ Dentsu ด้วย Roblox',
   "proj-2.title": "CoSI Drone Pilot",
   "proj-2.description":
     "พัฒนาเครื่องจำลองการบินโดรน VR เพื่อฝึกนักบินในสภาพแวดล้อมที่ปลอดภัย โดยผมได้พัฒนาระบบฟิสิกส์การบินและระบบควบคุมคอนโทรลเลอร์เพื่อประสบการณ์การฝึกที่สมจริง",
   "proj-3.title": "School of Survival",
   "proj-3.description":
-    'พัฒนาเกมจำลองสถานการณ์บน Roblox เพื่อให้ความรู้เรื่อง "Run Hide Fight" การรับมือเหตุกราดยิง ได้รับ 9 รางวัลอุตสาหกรรม (8× adPeople 2024, 1× AdFest 2025) และมีผู้เข้าร่วมมากกว่า 256,000 คน โดยใช้ Lua ในการทำให้โปรโตคอลความปลอดภัยเข้าถึงง่ายและน่าสนใจ',
+    'พัฒนาเกมจำลองสถานการณ์บน Roblox เพื่อให้ความรู้เรื่อง "Run Hide Fight" การรับมือเหตุกราดยิง ซึ่งได้รับทั้งหมด 9 รางวัล, 8 รางวัลจาก adPeople 2024 และ 1 รางวัลจาก AdFest 2025 และมีผู้เข้าร่วมมากกว่า 256,000 คน โดยใช้ Roblox Lua ในการทำให้โปรโตคอลความปลอดภัยเข้าถึงง่ายและน่าสนใจ',
   "proj-4.title": "IEEE ChatGPT4PCG Competition",
   "proj-4.description":
-    "ได้อันดับ 3 ระดับโลกจากทักษะ Prompt Engineering ขั้นสูงในการควบคุม Large Language Models (LLMs) ใช้ AI สร้างเนื้อหาเชิงกระบวนการได้อย่างแม่นยำ แสดงความสามารถในการควบคุมพฤติกรรม AI เพื่อเป้าหมายการออกแบบเฉพาะ",
+    "ได้อันดับที่ 3 ของโลกในการแข่งขันทักษะ Prompt Engineering ขั้นสูงในการควบคุม Large Language Models (LLMs) ใช้ AI ได้อย่างแม่นยำ แสดงความสามารถในการควบคุมพฤติกรรม AI เพื่อเป้าหมายการออกแบบเฉพาะ",
   "proj-5.title": "GRCC Racer GP แข่งรถ AI อัตโนมัติ",
   "proj-5.description":
     "พัฒนารถแข่งอัตโนมัติโดยใช้ DonkeyCar AI framework ได้รับรางวัล Best Safety Award สำหรับการหลบหลีกสิ่งกีดขวางและความเสถียรของรถในการแข่งขัน",
@@ -240,7 +240,7 @@ const th: TranslationMap = {
     "แพลตฟอร์มฝึกอบรมบนเว็บสำหรับนักศึกษาแพทย์จิตเวชเพื่อฝึกทักษะการให้คำปรึกษา ผมออกแบบระบบ Full-Stack โดยใช้ Next.js และ Node.js จัดการข้อมูลด้วย AWS (RDS/S3) และสร้าง CI/CD สำหรับการ Deploy อัตโนมัติ",
   "proj-7.title": "Good Nurse",
   "proj-7.description":
-    "พัฒนาเกมจำลองสำหรับฝึกอบรมพยาบาลในการเลือกยาและการตัดสินใจ ผมพัฒนาระบบเกมเพลย์และ UX/UI ด้วย Unity (C#) เพื่อประสบการณ์การเรียนรู้ที่มีประสิทธิภาพ",
+    "พัฒนาเกมจำลองสำหรับฝึกอบรมพยาบาลในการเลือกยาและการตัดสินใจ ผมพัฒนาระบบเกมเพลย์และ UX/UI ด้วย Unity เพื่อประสบการณ์การเรียนรู้ที่มีประสิทธิภาพ",
 
   // ── Contact ──
   "contact.heading": "ติดต่อ",
