@@ -3,21 +3,42 @@ import { readFile, writeFile } from "fs/promises";
 import path from "path";
 import { checkAdminAuth } from "../auth";
 
-const DATA_PATH = path.join(process.cwd(), "app/data/portfolio-data.json");
+const DATA_PATH = path.join(process.cwd(), "app/data/portfolio-data.ts");
 
-async function readData() {
-  const raw = await readFile(DATA_PATH, "utf-8");
-  return JSON.parse(raw);
+/** Extract the `projects` array from the TypeScript source */
+async function readProjects() {
+  const content = await readFile(DATA_PATH, "utf-8");
+  const match = content.match(
+    /export\s+const\s+projects:\s*Project\[\]\s*=\s*(\[[\s\S]*?\n\];)/,
+  );
+  if (!match)
+    throw new Error("Could not parse projects from portfolio-data.ts");
+  // Use Function constructor to evaluate the array literal safely
+  return JSON.parse(
+    match[1]
+      .replace(/,(\s*[\]}])/g, "$1") // strip trailing commas
+      .replace(/'/g, '"'), // normalise quotes
+  );
 }
 
-async function writeData(data: Record<string, unknown>) {
-  await writeFile(DATA_PATH, JSON.stringify(data, null, 2) + "\n", "utf-8");
+/** Write the `projects` array back into the TypeScript source */
+async function writeProjects(projects: Record<string, unknown>[]) {
+  let content = await readFile(DATA_PATH, "utf-8");
+  const serialized = JSON.stringify(projects, null, 2)
+    .replace(/\n/g, "\n  ") // indent body to match file style
+    .replace(/^/, "  ") // indent opening bracket
+    .replace(/\n  \]$/, "\n]"); // un-indent closing bracket
+  content = content.replace(
+    /export\s+const\s+projects:\s*Project\[\]\s*=\s*\[[\s\S]*?\n\];/,
+    `export const projects: Project[] = ${serialized.trimStart()};`,
+  );
+  await writeFile(DATA_PATH, content, "utf-8");
 }
 
 // GET /api/admin/projects — list all projects
 export async function GET() {
-  const data = await readData();
-  return NextResponse.json(data.projects);
+  const projects = await readProjects();
+  return NextResponse.json(projects);
 }
 
 // POST /api/admin/projects — add a new project
@@ -26,7 +47,7 @@ export async function POST(request: Request) {
   if (denied) return denied;
 
   const body = await request.json();
-  const data = await readData();
+  const projects = await readProjects();
 
   const newProject = {
     id: `proj-${Date.now()}`,
@@ -38,8 +59,8 @@ export async function POST(request: Request) {
     info: body.info || undefined,
   };
 
-  data.projects.push(newProject);
-  await writeData(data);
+  projects.push(newProject);
+  await writeProjects(projects);
 
   return NextResponse.json(newProject, { status: 201 });
 }
@@ -50,19 +71,17 @@ export async function PUT(request: Request) {
   if (denied) return denied;
 
   const body = await request.json();
-  const data = await readData();
-  const index = data.projects.findIndex(
-    (p: { id: string }) => p.id === body.id,
-  );
+  const projects = await readProjects();
+  const index = projects.findIndex((p: { id: string }) => p.id === body.id);
 
   if (index === -1) {
     return NextResponse.json({ error: "Project not found" }, { status: 404 });
   }
 
-  data.projects[index] = { ...data.projects[index], ...body };
-  await writeData(data);
+  projects[index] = { ...projects[index], ...body };
+  await writeProjects(projects);
 
-  return NextResponse.json(data.projects[index]);
+  return NextResponse.json(projects[index]);
 }
 
 // DELETE /api/admin/projects — delete a project
@@ -72,10 +91,10 @@ export async function DELETE(request: Request) {
 
   const { searchParams } = new URL(request.url);
   const id = searchParams.get("id");
-  const data = await readData();
+  const projects = await readProjects();
 
-  data.projects = data.projects.filter((p: { id: string }) => p.id !== id);
-  await writeData(data);
+  const filtered = projects.filter((p: { id: string }) => p.id !== id);
+  await writeProjects(filtered);
 
   return NextResponse.json({ success: true });
 }

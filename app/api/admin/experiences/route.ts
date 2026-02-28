@@ -3,21 +3,41 @@ import { readFile, writeFile } from "fs/promises";
 import path from "path";
 import { checkAdminAuth } from "../auth";
 
-const DATA_PATH = path.join(process.cwd(), "app/data/portfolio-data.json");
+const DATA_PATH = path.join(process.cwd(), "app/data/portfolio-data.ts");
 
-async function readData() {
-  const raw = await readFile(DATA_PATH, "utf-8");
-  return JSON.parse(raw);
+/** Extract the `experiences` array from the TypeScript source */
+async function readExperiences() {
+  const content = await readFile(DATA_PATH, "utf-8");
+  const match = content.match(
+    /export\s+const\s+experiences:\s*Experience\[\]\s*=\s*(\[[\s\S]*?\n\];)/,
+  );
+  if (!match)
+    throw new Error("Could not parse experiences from portfolio-data.ts");
+  return JSON.parse(
+    match[1]
+      .replace(/,(\s*[\]}])/g, "$1") // strip trailing commas
+      .replace(/'/g, '"'), // normalise quotes
+  );
 }
 
-async function writeData(data: Record<string, unknown>) {
-  await writeFile(DATA_PATH, JSON.stringify(data, null, 2) + "\n", "utf-8");
+/** Write the `experiences` array back into the TypeScript source */
+async function writeExperiences(experiences: Record<string, unknown>[]) {
+  let content = await readFile(DATA_PATH, "utf-8");
+  const serialized = JSON.stringify(experiences, null, 2)
+    .replace(/\n/g, "\n  ") // indent body
+    .replace(/^/, "  ") // indent opening bracket
+    .replace(/\n  \]$/, "\n]"); // un-indent closing bracket
+  content = content.replace(
+    /export\s+const\s+experiences:\s*Experience\[\]\s*=\s*\[[\s\S]*?\n\];/,
+    `export const experiences: Experience[] = ${serialized.trimStart()};`,
+  );
+  await writeFile(DATA_PATH, content, "utf-8");
 }
 
 // GET /api/admin/experiences — list all experiences
 export async function GET() {
-  const data = await readData();
-  return NextResponse.json(data.experiences);
+  const experiences = await readExperiences();
+  return NextResponse.json(experiences);
 }
 
 // POST /api/admin/experiences — add a new experience
@@ -26,7 +46,7 @@ export async function POST(request: Request) {
   if (denied) return denied;
 
   const body = await request.json();
-  const data = await readData();
+  const experiences = await readExperiences();
 
   const newExperience = {
     id: `exp-${Date.now()}`,
@@ -39,8 +59,8 @@ export async function POST(request: Request) {
     award: body.award || undefined,
   };
 
-  data.experiences.push(newExperience);
-  await writeData(data);
+  experiences.push(newExperience);
+  await writeExperiences(experiences);
 
   return NextResponse.json(newExperience, { status: 201 });
 }
@@ -51,10 +71,8 @@ export async function PUT(request: Request) {
   if (denied) return denied;
 
   const body = await request.json();
-  const data = await readData();
-  const index = data.experiences.findIndex(
-    (e: { id: string }) => e.id === body.id,
-  );
+  const experiences = await readExperiences();
+  const index = experiences.findIndex((e: { id: string }) => e.id === body.id);
 
   if (index === -1) {
     return NextResponse.json(
@@ -63,10 +81,10 @@ export async function PUT(request: Request) {
     );
   }
 
-  data.experiences[index] = { ...data.experiences[index], ...body };
-  await writeData(data);
+  experiences[index] = { ...experiences[index], ...body };
+  await writeExperiences(experiences);
 
-  return NextResponse.json(data.experiences[index]);
+  return NextResponse.json(experiences[index]);
 }
 
 // DELETE /api/admin/experiences — delete an experience
@@ -76,12 +94,10 @@ export async function DELETE(request: Request) {
 
   const { searchParams } = new URL(request.url);
   const id = searchParams.get("id");
-  const data = await readData();
+  const experiences = await readExperiences();
 
-  data.experiences = data.experiences.filter(
-    (e: { id: string }) => e.id !== id,
-  );
-  await writeData(data);
+  const filtered = experiences.filter((e: { id: string }) => e.id !== id);
+  await writeExperiences(filtered);
 
   return NextResponse.json({ success: true });
 }
