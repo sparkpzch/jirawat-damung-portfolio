@@ -13,6 +13,7 @@ import {
   isAdminMode,
 } from "./admin-panel";
 import { useLanguage } from "./language-context";
+import { type Locale } from "../data/translations";
 
 function ProjectCard({
   project,
@@ -20,13 +21,19 @@ function ProjectCard({
   onEdit,
   onDelete,
   t,
+  locale,
 }: {
   project: Project;
   onSelect: () => void;
   onEdit: () => void;
   onDelete: () => void;
   t: (key: string) => string;
+  locale: Locale;
 }) {
+  const id = project.id.replace("proj-", "");
+  const title = locale === "en" ? project.title : t(`proj-${id}.title`);
+  const description =
+    locale === "en" ? project.description : t(`proj-${id}.description`);
   return (
     <div className="relative flex flex-1 flex-col overflow-hidden rounded-2xl border border-border bg-card-bg hover-lift">
       <AdminCardActions onEdit={onEdit} onDelete={onDelete} />
@@ -52,9 +59,9 @@ function ProjectCard({
         className="flex flex-1 flex-col gap-5 px-6 pt-3 pb-0 text-left cursor-pointer"
       >
         <h3 className="text-center text-[22px] leading-8 tracking-tight">
-          {project.title}
+          {title}
         </h3>
-        <p className="text-base leading-6 text-muted">{project.description}</p>
+        <p className="text-base leading-6 text-muted">{description}</p>
         {project.tags.length > 0 && (
           <div className="flex flex-wrap gap-2">
             {project.tags.map((tag) => (
@@ -104,7 +111,7 @@ export function ProjectsSection() {
     open: boolean;
     initial?: Record<string, string>;
   }>({ open: false });
-  const { t } = useLanguage();
+  const { t, locale } = useLanguage();
 
   const handleDelete = async (id: string) => {
     await fetch(`/api/admin/projects?id=${id}`, { method: "DELETE" });
@@ -149,6 +156,7 @@ export function ProjectsSection() {
                   onEdit={() => handleEdit(project)}
                   onDelete={() => handleDelete(project.id)}
                   t={t}
+                  locale={locale}
                 />
               </AnimateOnScroll>
             ))}
@@ -169,9 +177,21 @@ export function ProjectsSection() {
       <DetailModal
         isOpen={!!selected}
         onClose={() => setSelected(null)}
-        title={selected?.title ?? ""}
+        title={
+          selected
+            ? locale === "en"
+              ? selected.title
+              : t(`proj-${selected.id.replace("proj-", "")}.title`)
+            : ""
+        }
         image={selected?.image ?? ""}
-        description={selected?.description ?? ""}
+        description={
+          selected
+            ? locale === "en"
+              ? selected.description
+              : t(`proj-${selected.id.replace("proj-", "")}.description`)
+            : ""
+        }
         tags={selected?.tags ?? []}
         links={[
           ...(selected?.github

@@ -89,6 +89,27 @@ const en: TranslationMap = {
   "projects.github": "GitHub",
   "projects.moreInfo": "More Info",
   "projects.moreInformation": "More Information",
+  "proj-1.title": "Center of Specialty Innovation",
+  "proj-1.description":
+    'Conducted technical research and collaborated with cross functional teams to deliver functional prototypes including a VR drone flight simulator for the DTI (Unity/C#) and a "Run Hide Fight" safety game for Dentsu (Roblox/Lua).',
+  "proj-2.title": "CoSI Drone Pilot",
+  "proj-2.description":
+    "Developed a Virtual Reality (VR) drone flight simulator to train pilots in a risk-free environment. I implemented realistic flight physics and controller input systems to ensure an immersive training experience.",
+  "proj-3.title": "School of Survival",
+  "proj-3.description":
+    'Programmed a Roblox simulation to educate users on the "Run Hide Fight" active shooter response strategy. Won 9 industry awards (8× adPeople 2024, 1× AdFest 2025) and engaged 256,000+ participants. I utilized Lua scripting to gamify complex safety protocols making them accessible and engaging for a wide audience.',
+  "proj-4.title": "IEEE ChatGPT4PCG Competition",
+  "proj-4.description":
+    "Achieved Global 3rd Place for advanced Prompt Engineering skills in controlling Large Language Models (LLMs). Successfully utilized AI to generate precise procedural content, demonstrating the ability to guide AI behavior for specific design goals.",
+  "proj-5.title": "GRCC Racer GP Autonomous AI Car Race",
+  "proj-5.description":
+    "Developed an autonomous racing car using the DonkeyCar AI framework. Won Best Safety Award for obstacle avoidance and vehicle stability in an autonomous AI car race competition.",
+  "proj-6.title": "Stin-Counseling",
+  "proj-6.description":
+    "A web-based training platform designed for psychiatric medical students to practice counseling skills. I architected the Full-Stack solution using Next.js and Node.js, managed data with AWS (RDS/S3) and established CI/CD pipelines for automated deployment.",
+  "proj-7.title": "Good Nurse",
+  "proj-7.description":
+    "Developed a simulation game designed to train nurses in critical medication selection and decision-making processes. I implemented core gameplay mechanics and UX/UI using Unity (C#) to ensure an interactive and effective learning experience.",
 
   // ── Contact ──
   "contact.heading": "Contact",
@@ -199,6 +220,27 @@ const th: TranslationMap = {
   "projects.github": "GitHub",
   "projects.moreInfo": "ข้อมูลเพิ่มเติม",
   "projects.moreInformation": "ข้อมูลเพิ่มเติม",
+  "proj-1.title": "ศูนย์นวัตกรรมเฉพาะทาง (CoSI)",
+  "proj-1.description":
+    'ทำวิจัยเชิงเทคนิคและทำงานร่วมกับทีมข้ามสายงานเพื่อสร้างต้นแบบ ได้แก่ เครื่องจำลองการบินโดรน VR สำหรับ DTI (Unity/C#) และเกมความปลอดภัย "Run Hide Fight" สำหรับ Dentsu (Roblox/Lua)',
+  "proj-2.title": "CoSI Drone Pilot",
+  "proj-2.description":
+    "พัฒนาเครื่องจำลองการบินโดรน VR เพื่อฝึกนักบินในสภาพแวดล้อมที่ปลอดภัย โดยผมได้พัฒนาระบบฟิสิกส์การบินและระบบควบคุมคอนโทรลเลอร์เพื่อประสบการณ์การฝึกที่สมจริง",
+  "proj-3.title": "School of Survival",
+  "proj-3.description":
+    'พัฒนาเกมจำลองสถานการณ์บน Roblox เพื่อให้ความรู้เรื่อง "Run Hide Fight" การรับมือเหตุกราดยิง ได้รับ 9 รางวัลอุตสาหกรรม (8× adPeople 2024, 1× AdFest 2025) และมีผู้เข้าร่วมมากกว่า 256,000 คน โดยใช้ Lua ในการทำให้โปรโตคอลความปลอดภัยเข้าถึงง่ายและน่าสนใจ',
+  "proj-4.title": "IEEE ChatGPT4PCG Competition",
+  "proj-4.description":
+    "ได้อันดับ 3 ระดับโลกจากทักษะ Prompt Engineering ขั้นสูงในการควบคุม Large Language Models (LLMs) ใช้ AI สร้างเนื้อหาเชิงกระบวนการได้อย่างแม่นยำ แสดงความสามารถในการควบคุมพฤติกรรม AI เพื่อเป้าหมายการออกแบบเฉพาะ",
+  "proj-5.title": "GRCC Racer GP แข่งรถ AI อัตโนมัติ",
+  "proj-5.description":
+    "พัฒนารถแข่งอัตโนมัติโดยใช้ DonkeyCar AI framework ได้รับรางวัล Best Safety Award สำหรับการหลบหลีกสิ่งกีดขวางและความเสถียรของรถในการแข่งขัน",
+  "proj-6.title": "Stin-Counseling",
+  "proj-6.description":
+    "แพลตฟอร์มฝึกอบรมบนเว็บสำหรับนักศึกษาแพทย์จิตเวชเพื่อฝึกทักษะการให้คำปรึกษา ผมออกแบบระบบ Full-Stack โดยใช้ Next.js และ Node.js จัดการข้อมูลด้วย AWS (RDS/S3) และสร้าง CI/CD สำหรับการ Deploy อัตโนมัติ",
+  "proj-7.title": "Good Nurse",
+  "proj-7.description":
+    "พัฒนาเกมจำลองสำหรับฝึกอบรมพยาบาลในการเลือกยาและการตัดสินใจ ผมพัฒนาระบบเกมเพลย์และ UX/UI ด้วย Unity (C#) เพื่อประสบการณ์การเรียนรู้ที่มีประสิทธิภาพ",
 
   // ── Contact ──
   "contact.heading": "ติดต่อ",
