@@ -73,7 +73,7 @@ export function ContactSection() {
               <iframe
                 src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d180354.25203710783!2d100.41947231405096!3d13.766334969792016!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x311d6032280d61f3%3A0x10100b25de24820!2sBangkok!5e0!3m2!1sen!2sth!4v1709440409000!5m2!1sen!2sth"
                 width="100%"
-                height="100%"
+                height="125"
                 style={{ border: 0 }}
                 allowFullScreen
                 loading="lazy"
