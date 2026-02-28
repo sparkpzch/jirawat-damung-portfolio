@@ -3,6 +3,7 @@
 import { useEffect, useState, useMemo } from "react";
 import { motion } from "motion/react";
 import { IconGitHub } from "./icons";
+import { useLanguage } from "./language-context";
 
 // ── Constants ──────────────────────────────────────────────────────────────────
 
@@ -148,7 +149,13 @@ const scaleIn = {
 
 // ── Components ─────────────────────────────────────────────────────────────────
 
-function ContributionGrid({ days }: { days: ContributionDay[] }) {
+function ContributionGrid({
+  days,
+  t,
+}: {
+  days: ContributionDay[];
+  t: (key: string) => string;
+}) {
   const isDark = useIsDarkMode();
   const weeks = useMemo(() => buildWeeks(days), [days]);
 
@@ -184,7 +191,7 @@ function ContributionGrid({ days }: { days: ContributionDay[] }) {
       </svg>
 
       <div className="mt-2 flex items-center justify-end gap-1 text-xs text-muted">
-        <span>Less</span>
+        <span>{t("github.less")}</span>
         {LEVELS.map((level) => (
           <span
             key={level}
@@ -192,7 +199,7 @@ function ContributionGrid({ days }: { days: ContributionDay[] }) {
             style={{ backgroundColor: getColor(level, isDark) }}
           />
         ))}
-        <span>More</span>
+        <span>{t("github.more")}</span>
       </div>
     </div>
   );
@@ -212,7 +219,7 @@ function StatCard({ label, value, index }: StatCardProps) {
   );
 }
 
-function ErrorState() {
+function ErrorState({ t }: { t: (key: string) => string }) {
   return (
     <motion.div
       initial={{ opacity: 0 }}
@@ -220,12 +227,12 @@ function ErrorState() {
       className="rounded-2xl border border-border bg-card-bg px-6 py-8 text-center text-muted"
     >
       <IconGitHub size={32} className="mx-auto mb-3 opacity-40" />
-      <p>Unable to load GitHub data</p>
+      <p>{t("github.error")}</p>
     </motion.div>
   );
 }
 
-function LoadingState() {
+function LoadingState({ t }: { t: (key: string) => string }) {
   return (
     <motion.div
       initial={{ opacity: 0 }}
@@ -234,7 +241,7 @@ function LoadingState() {
     >
       <div className="flex items-center gap-3">
         <div className="h-6 w-6 animate-spin rounded-full border-2 border-accent border-t-transparent" />
-        <span className="text-muted">Loading GitHub data...</span>
+        <span className="text-muted">{t("github.loading")}</span>
       </div>
     </motion.div>
   );
@@ -244,17 +251,18 @@ function LoadingState() {
 
 export function GitHubContributions() {
   const { data, loading, error } = useGitHubData();
+  const { t } = useLanguage();
 
-  if (error) return <ErrorState />;
-  if (loading || !data) return <LoadingState />;
+  if (error) return <ErrorState t={t} />;
+  if (loading || !data) return <LoadingState t={t} />;
 
   const memberSince = new Date(data.user.created_at).getFullYear().toString();
 
   const stats = [
-    { label: "Total Repos", value: data.user.total_repos },
-    { label: "Followers", value: data.user.followers },
-    { label: "Following", value: data.user.following },
-    { label: "Member Since", value: memberSince },
+    { label: t("github.totalRepos"), value: data.user.total_repos },
+    { label: t("github.followers"), value: data.user.followers },
+    { label: t("github.following"), value: data.user.following },
+    { label: t("github.memberSince"), value: memberSince },
   ];
 
   return (
@@ -271,7 +279,9 @@ export function GitHubContributions() {
         transition={{ duration: 0.5 }}
         className="flex items-center justify-between"
       >
-        <h3 className="text-2xl font-normal tracking-tight">GitHub Activity</h3>
+        <h3 className="text-2xl font-normal tracking-tight">
+          {t("github.heading")}
+        </h3>
         <a
           href={`https://github.com/${GITHUB_USERNAME}`}
           target="_blank"
@@ -301,10 +311,10 @@ export function GitHubContributions() {
         <div className="mb-3 flex items-center justify-between">
           <p className="text-sm font-medium">
             <span className="text-foreground">{data.contributions.total}</span>{" "}
-            <span className="text-muted">contributions in the last year</span>
+            <span className="text-muted">{t("github.contributions")}</span>
           </p>
         </div>
-        <ContributionGrid days={data.contributions.days} />
+        <ContributionGrid days={data.contributions.days} t={t} />
       </motion.div>
     </motion.div>
   );

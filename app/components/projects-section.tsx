@@ -12,17 +12,20 @@ import {
   AdminFormModal,
   isAdminMode,
 } from "./admin-panel";
+import { useLanguage } from "./language-context";
 
 function ProjectCard({
   project,
   onSelect,
   onEdit,
   onDelete,
+  t,
 }: {
   project: Project;
   onSelect: () => void;
   onEdit: () => void;
   onDelete: () => void;
+  t: (key: string) => string;
 }) {
   return (
     <div className="relative flex flex-1 flex-col overflow-hidden rounded-2xl border border-border bg-card-bg hover-lift">
@@ -74,7 +77,7 @@ function ProjectCard({
             className="flex flex-1 items-center justify-center gap-2 rounded-lg border border-border py-1.5 text-sm font-medium transition-colors hover:bg-foreground/5"
           >
             <IconGitHub size={16} />
-            GitHub
+            {t("projects.github")}
           </a>
         )}
         {project.info && (
@@ -85,7 +88,9 @@ function ProjectCard({
             className="flex flex-1 items-center justify-center gap-2 rounded-lg bg-accent py-1.5 text-sm font-medium text-white transition-colors hover:bg-accent/90"
           >
             <IconArrowUpRight size={16} className="text-white" />
-            {project.github ? "More Info" : "More Information"}
+            {project.github
+              ? t("projects.moreInfo")
+              : t("projects.moreInformation")}
           </a>
         )}
       </div>
@@ -99,6 +104,7 @@ export function ProjectsSection() {
     open: boolean;
     initial?: Record<string, string>;
   }>({ open: false });
+  const { t } = useLanguage();
 
   const handleDelete = async (id: string) => {
     await fetch(`/api/admin/projects?id=${id}`, { method: "DELETE" });
@@ -123,7 +129,9 @@ export function ProjectsSection() {
         <div className="rounded-[20px] bg-projects-bg px-6 py-12 lg:px-12">
           <AnimateOnScroll animation="fade-up">
             <div className="text-center">
-              <h2 className="text-5xl tracking-tight">Projects</h2>
+              <h2 className="text-5xl tracking-tight">
+                {t("projects.heading")}
+              </h2>
             </div>
           </AnimateOnScroll>
 
@@ -140,6 +148,7 @@ export function ProjectsSection() {
                   onSelect={() => setSelected(project)}
                   onEdit={() => handleEdit(project)}
                   onDelete={() => handleDelete(project.id)}
+                  t={t}
                 />
               </AnimateOnScroll>
             ))}
@@ -166,10 +175,15 @@ export function ProjectsSection() {
         tags={selected?.tags ?? []}
         links={[
           ...(selected?.github
-            ? [{ label: "GitHub", href: selected.github }]
+            ? [{ label: t("projects.github"), href: selected.github }]
             : []),
           ...(selected?.info
-            ? [{ label: "More Information", href: selected.info }]
+            ? [
+                {
+                  label: t("projects.moreInformation"),
+                  href: selected.info,
+                },
+              ]
             : []),
         ]}
       />

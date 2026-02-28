@@ -1,6 +1,7 @@
 "use client";
 
-import { useState, useCallback, type FormEvent } from "react";
+import { useState, useCallback, useEffect, type FormEvent } from "react";
+import { getTranslation } from "../data/translations";
 
 /* ─── Types ─── */
 interface ProjectForm {
@@ -171,6 +172,51 @@ export function AdminFormModal({
       : emptyExperience,
   );
 
+  // ── EN/TH toggle for experience editing ──
+  const [editLocale, setEditLocale] = useState<"en" | "th">("en");
+  const [thForm, setThForm] = useState<ExperienceForm>(emptyExperience);
+
+  // Load Thai translations when switching to TH or on mount for experience editing
+  useEffect(() => {
+    if (type !== "experience" || !initial?.id) return;
+    const id = initial.id.replace("exp-", "");
+
+    // Try to load from overrides API first, fall back to static translations
+    fetch("/api/translations")
+      .then((res) => (res.ok ? res.json() : null))
+      .then((overrides) => {
+        const th = overrides?.th ?? {};
+        setThForm({
+          id: initial.id,
+          title:
+            th[`exp-${id}.title`] ?? getTranslation("th", `exp-${id}.title`),
+          org: th[`exp-${id}.org`] ?? getTranslation("th", `exp-${id}.org`),
+          period:
+            th[`exp-${id}.period`] ?? getTranslation("th", `exp-${id}.period`),
+          description:
+            th[`exp-${id}.description`] ??
+            getTranslation("th", `exp-${id}.description`),
+          tags: (initial as ExperienceForm).tags ?? "",
+          image: (initial as ExperienceForm).image ?? "",
+          award:
+            th[`exp-${id}.award`] ?? getTranslation("th", `exp-${id}.award`),
+        });
+      })
+      .catch(() => {
+        // Fallback to static translations only
+        setThForm({
+          id: initial.id,
+          title: getTranslation("th", `exp-${id}.title`),
+          org: getTranslation("th", `exp-${id}.org`),
+          period: getTranslation("th", `exp-${id}.period`),
+          description: getTranslation("th", `exp-${id}.description`),
+          tags: (initial as ExperienceForm).tags ?? "",
+          image: (initial as ExperienceForm).image ?? "",
+          award: getTranslation("th", `exp-${id}.award`),
+        });
+      });
+  }, [type, initial]);
+
   const handleSubmit = useCallback(
     async (e: FormEvent) => {
       e.preventDefault();
@@ -199,6 +245,25 @@ export function AdminFormModal({
                   .filter(Boolean),
               };
 
+        // Save Thai translations if editing experience
+        if (type === "experience" && isEditing && experienceForm.id) {
+          const id = experienceForm.id.replace("exp-", "");
+          const thKeys: Record<string, string> = {
+            [`exp-${id}.title`]: thForm.title,
+            [`exp-${id}.org`]: thForm.org,
+            [`exp-${id}.period`]: thForm.period,
+            [`exp-${id}.description`]: thForm.description,
+          };
+          if (thForm.award) {
+            thKeys[`exp-${id}.award`] = thForm.award;
+          }
+          await fetch("/api/admin/translations", {
+            method: "PUT",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ locale: "th", keys: thKeys }),
+          });
+        }
+
         const res = await fetch(endpoint, {
           method,
           headers: { "Content-Type": "application/json" },
@@ -221,7 +286,7 @@ export function AdminFormModal({
         setSaving(false);
       }
     },
-    [type, projectForm, experienceForm, isEditing, onClose, onSaved],
+    [type, projectForm, experienceForm, thForm, isEditing, onClose, onSaved],
   );
 
   return (
@@ -282,31 +347,109 @@ export function AdminFormModal({
             </>
           ) : (
             <>
-              <FormField
-                label="Title"
-                value={experienceForm.title}
-                onChange={(v) => setExperienceForm((f) => ({ ...f, title: v }))}
-              />
-              <FormField
-                label="Organization"
-                value={experienceForm.org}
-                onChange={(v) => setExperienceForm((f) => ({ ...f, org: v }))}
-              />
-              <FormField
-                label="Period"
-                value={experienceForm.period}
-                onChange={(v) =>
-                  setExperienceForm((f) => ({ ...f, period: v }))
-                }
-                placeholder="Jan 2024 – Dec 2024"
-              />
-              <FormTextarea
-                label="Description"
-                value={experienceForm.description}
-                onChange={(v) =>
-                  setExperienceForm((f) => ({ ...f, description: v }))
-                }
-              />
+              {/* EN/TH toggle for experience form */}
+              {isEditing && (
+                <div className="flex items-center gap-1 rounded-lg border border-border p-0.5 w-fit">
+                  <button
+                    type="button"
+                    onClick={() => setEditLocale("en")}
+                    className={`rounded-md px-3 py-1 text-xs font-semibold transition-colors ${
+                      editLocale === "en"
+                        ? "bg-accent text-white"
+                        : "text-muted hover:text-foreground"
+                    }`}
+                  >
+                    EN
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setEditLocale("th")}
+                    className={`rounded-md px-3 py-1 text-xs font-semibold transition-colors ${
+                      editLocale === "th"
+                        ? "bg-accent text-white"
+                        : "text-muted hover:text-foreground"
+                    }`}
+                  >
+                    TH
+                  </button>
+                </div>
+              )}
+
+              {editLocale === "en" ? (
+                <>
+                  <FormField
+                    label="Title"
+                    value={experienceForm.title}
+                    onChange={(v) =>
+                      setExperienceForm((f) => ({ ...f, title: v }))
+                    }
+                  />
+                  <FormField
+                    label="Organization"
+                    value={experienceForm.org}
+                    onChange={(v) =>
+                      setExperienceForm((f) => ({ ...f, org: v }))
+                    }
+                  />
+                  <FormField
+                    label="Period"
+                    value={experienceForm.period}
+                    onChange={(v) =>
+                      setExperienceForm((f) => ({ ...f, period: v }))
+                    }
+                    placeholder="Jan 2024 – Dec 2024"
+                  />
+                  <FormTextarea
+                    label="Description"
+                    value={experienceForm.description}
+                    onChange={(v) =>
+                      setExperienceForm((f) => ({ ...f, description: v }))
+                    }
+                  />
+                  <FormField
+                    label="Award (optional)"
+                    value={experienceForm.award}
+                    onChange={(v) =>
+                      setExperienceForm((f) => ({ ...f, award: v }))
+                    }
+                    placeholder="🏆 Best Award"
+                  />
+                </>
+              ) : (
+                <>
+                  <FormField
+                    label="Title (ภาษาไทย)"
+                    value={thForm.title}
+                    onChange={(v) => setThForm((f) => ({ ...f, title: v }))}
+                  />
+                  <FormField
+                    label="Organization (ภาษาไทย)"
+                    value={thForm.org}
+                    onChange={(v) => setThForm((f) => ({ ...f, org: v }))}
+                  />
+                  <FormField
+                    label="Period (ภาษาไทย)"
+                    value={thForm.period}
+                    onChange={(v) => setThForm((f) => ({ ...f, period: v }))}
+                    placeholder="ม.ค. 2567 – ธ.ค. 2567"
+                  />
+                  <FormTextarea
+                    label="Description (ภาษาไทย)"
+                    value={thForm.description}
+                    onChange={(v) =>
+                      setThForm((f) => ({ ...f, description: v }))
+                    }
+                  />
+                  <FormField
+                    label="Award (ภาษาไทย, optional)"
+                    value={thForm.award}
+                    onChange={(v) => setThForm((f) => ({ ...f, award: v }))}
+                    placeholder="🏆 รางวัลดีเด่น"
+                  />
+                </>
+              )}
+
+              {/* Shared fields (same for both languages) */}
               <FormField
                 label="Image Path"
                 value={experienceForm.image}
@@ -318,12 +461,6 @@ export function AdminFormModal({
                 value={experienceForm.tags}
                 onChange={(v) => setExperienceForm((f) => ({ ...f, tags: v }))}
                 placeholder="Unity, C#"
-              />
-              <FormField
-                label="Award (optional)"
-                value={experienceForm.award}
-                onChange={(v) => setExperienceForm((f) => ({ ...f, award: v }))}
-                placeholder="🏆 Best Award"
               />
             </>
           )}

@@ -2,12 +2,16 @@
 
 import { useState, useEffect, useRef } from "react";
 import { navLinks } from "../data/portfolio-data";
+import { navLabelKeyMap } from "../data/translations";
 import { SmoothScrollLink } from "./smooth-scroll-link";
 import { DarkModeToggle } from "./dark-mode-toggle";
+import { LanguageToggle } from "./language-toggle";
+import { useLanguage } from "./language-context";
 
 export function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
+  const { t } = useLanguage();
 
   // Close menu when clicking outside
   useEffect(() => {
@@ -41,7 +45,7 @@ export function Navbar() {
           targetId="top"
           className="text-xl font-semibold tracking-tight text-foreground"
         >
-          Jirawat Damung
+          {t("nav.title")}
         </SmoothScrollLink>
 
         {/* Desktop nav */}
@@ -52,14 +56,16 @@ export function Navbar() {
               targetId={link.targetId}
               className="text-base font-medium text-foreground/80 transition-colors hover:text-foreground"
             >
-              {link.label}
+              {t(navLabelKeyMap[link.label] ?? link.label)}
             </SmoothScrollLink>
           ))}
+          <LanguageToggle />
           <DarkModeToggle />
         </div>
 
-        {/* Mobile: dark mode toggle + hamburger */}
+        {/* Mobile: language toggle + dark mode toggle + hamburger */}
         <div className="flex items-center gap-3 md:hidden">
+          <LanguageToggle />
           <DarkModeToggle />
           <button
             onClick={() => setIsOpen((prev) => !prev)}
@@ -106,7 +112,7 @@ export function Navbar() {
               className="rounded-lg px-4 py-3 text-base font-medium text-foreground/80 transition-colors hover:bg-foreground/5 hover:text-foreground"
               onClick={() => setIsOpen(false)}
             >
-              {link.label}
+              {t(navLabelKeyMap[link.label] ?? link.label)}
             </SmoothScrollLink>
           ))}
         </div>

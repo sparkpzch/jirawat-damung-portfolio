@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
+import { LanguageProvider } from "./components/language-context";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -18,12 +19,16 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  // Inline script to prevent flash of wrong theme
-  const themeScript = `
+  // Inline script to prevent flash of wrong theme & language
+  const initScript = `
     (function() {
       var t = localStorage.getItem('theme');
       if (t === 'dark' || (!t && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
         document.documentElement.classList.add('dark');
+      }
+      var lang = localStorage.getItem('language');
+      if (lang === 'th') {
+        document.documentElement.lang = 'th';
       }
     })();
   `;
@@ -31,12 +36,12 @@ export default function RootLayout({
   return (
     <html lang="en" className="scroll-smooth" suppressHydrationWarning>
       <head>
-        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+        <script dangerouslySetInnerHTML={{ __html: initScript }} />
       </head>
       <body
         className={`${inter.variable} antialiased transition-colors duration-300`}
       >
-        {children}
+        <LanguageProvider>{children}</LanguageProvider>
       </body>
     </html>
   );

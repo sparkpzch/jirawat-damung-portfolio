@@ -1,9 +1,14 @@
+"use client";
+
 import Image from "next/image";
 import { Icon, IconArrowDown } from "./icons";
 import { SmoothScrollLink } from "./smooth-scroll-link";
 import { socialLinks } from "../data/portfolio-data";
+import { useLanguage } from "./language-context";
 
 export function HeroSection() {
+  const { t } = useLanguage();
+
   return (
     <section
       id="hero"
@@ -20,16 +25,17 @@ export function HeroSection() {
       </div>
 
       <h1 className="text-5xl leading-tight tracking-tight lg:text-6xl">
-        Hi, I&apos;m <span className="text-accent">Jirawat Damung</span>
+        {t("hero.greeting")}{" "}
+        <span className="text-accent">{t("hero.name")}</span>
       </h1>
 
       <p className="mt-6 text-2xl font-bold leading-8 text-muted">
-        Full-Stack Developer &amp; Gamification Specialist
+        {t("hero.subtitle")}
       </p>
 
       <div className="mx-auto mt-8 max-w-3xl space-y-1 text-lg leading-7 text-muted">
-        <p>3rd-year student and Global AI Competition winner</p>
-        <p>I specialize in Full-Stack, DevSecOps and Unity development</p>
+        <p>{t("hero.bio1")}</p>
+        <p>{t("hero.bio2")}</p>
       </div>
 
       <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
@@ -37,13 +43,13 @@ export function HeroSection() {
           targetId="projects"
           className="rounded-lg bg-accent px-6 py-2.5 text-sm font-medium text-white transition-colors hover:bg-accent/90"
         >
-          View My Work
+          {t("hero.viewWork")}
         </SmoothScrollLink>
         <SmoothScrollLink
           targetId="contact"
           className="rounded-lg border border-border px-6 py-2.5 text-sm font-medium transition-colors hover:bg-foreground/5"
         >
-          Contact
+          {t("hero.contact")}
         </SmoothScrollLink>
         <a
           href="https://drive.google.com/drive/folders/1fxZ4rbBJAY6krp_c5tmK2VL0VTwgiyVR?usp=sharing"
@@ -64,7 +70,7 @@ export function HeroSection() {
               d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"
             />
           </svg>
-          Download Resume
+          {t("hero.resume")}
         </a>
       </div>
 

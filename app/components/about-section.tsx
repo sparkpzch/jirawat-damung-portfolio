@@ -1,15 +1,20 @@
+"use client";
+
 import Image from "next/image";
 import { Icon } from "./icons";
 import { AnimateOnScroll } from "./animate-on-scroll";
+import { useLanguage } from "./language-context";
 
 export function AboutSection() {
+  const { t } = useLanguage();
+
   return (
     <section id="about" className="mx-auto max-w-6xl px-6 py-20 lg:px-8">
       <div className="rounded-[20px] bg-section-bg px-6 py-12 lg:px-12">
         {/* Heading */}
         <AnimateOnScroll animation="fade-up">
           <div className="text-center">
-            <h2 className="text-5xl tracking-tight">About Me</h2>
+            <h2 className="text-5xl tracking-tight">{t("about.heading")}</h2>
           </div>
         </AnimateOnScroll>
 
@@ -19,32 +24,8 @@ export function AboutSection() {
             animation="slide-left"
             className="flex-1 space-y-4 text-lg leading-7 text-muted"
           >
-            <p>
-              As a former Research Assistant at{" "}
-              <strong className="text-foreground">
-                Bangkok University&apos;s Center of Specialty Innovation (CoSI)
-              </strong>
-              , I have worked on a range of impactful projects — from building{" "}
-              <strong className="text-foreground">Stin-Counseling</strong>, a
-              medical training platform for{" "}
-              <strong className="text-foreground">
-                Chulalongkorn Hospital Thai Red Cross Society
-              </strong>
-              , to developing{" "}
-              <strong className="text-foreground">CoSI-Drone Pilot</strong>, a
-              VR flight simulator in collaboration with{" "}
-              <strong className="text-foreground">
-                the Defence Technology Institute (DTI)
-              </strong>
-              , and the{" "}
-              <strong className="text-foreground">School of Survival</strong>{" "}
-              game with Dentsu focusing on Run Hide Fight safety education.
-            </p>
-            <p>
-              I am passionate about AI technology and Network Security, and I am
-              always eager to learn new things that help me build better,
-              real-world software.
-            </p>
+            <p dangerouslySetInnerHTML={{ __html: t("about.bio1") }} />
+            <p>{t("about.bio2")}</p>
           </AnimateOnScroll>
           <AnimateOnScroll
             animation="slide-right"
@@ -72,17 +53,13 @@ export function AboutSection() {
                 </div>
                 <div>
                   <h3 className="text-2xl font-semibold tracking-tight">
-                    Bangkok University
+                    {t("about.university")}
                   </h3>
-                  <p className="mt-1 text-lg text-muted">
-                    Bachelor of Science in Game and Interactive Media
-                  </p>
-                  <p className="text-muted">
-                    School of Information Technology and Innovation
-                  </p>
+                  <p className="mt-1 text-lg text-muted">{t("about.degree")}</p>
+                  <p className="text-muted">{t("about.school")}</p>
                   <div className="mt-4 flex flex-wrap gap-4">
                     <span className="inline-flex items-center gap-1.5 rounded-lg bg-tag-bg px-3.5 py-1.5 text-sm font-medium text-accent">
-                      3rd Year
+                      {t("about.year")}
                     </span>
                     <span className="inline-flex items-center gap-1.5 rounded-lg bg-tag-bg px-3.5 py-1.5 text-sm font-medium text-accent">
                       GPA 3.67
@@ -112,17 +89,17 @@ export function AboutSection() {
                 </div>
                 <div>
                   <h3 className="text-2xl font-semibold tracking-tight">
-                    Languages
+                    {t("about.languages")}
                   </h3>
                   <div className="mt-4 flex flex-col gap-3">
                     <div className="flex items-center gap-3">
                       <span className="inline-flex items-center gap-1.5 rounded-lg bg-tag-bg px-3.5 py-1.5 text-sm font-medium text-accent">
-                        🇬🇧 English
+                        {t("about.english")}
                       </span>
                     </div>
                     <div className="flex items-center gap-3">
                       <span className="inline-flex items-center gap-1.5 rounded-lg bg-tag-bg px-3.5 py-1.5 text-sm font-medium text-accent">
-                        🇹🇭 Thai
+                        {t("about.thai")}
                       </span>
                     </div>
                   </div>

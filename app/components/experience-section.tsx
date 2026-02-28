@@ -11,6 +11,7 @@ import {
   AdminFormModal,
   isAdminMode,
 } from "./admin-panel";
+import { useLanguage } from "./language-context";
 
 /* ─── Find a matching project for an experience entry ─── */
 function findProjectLinks(exp: Experience) {
@@ -35,6 +36,8 @@ function TimelineEntry({
   onSelect,
   onEdit,
   onDelete,
+  t,
+  locale,
 }: {
   exp: Experience;
   isLast: boolean;
@@ -42,7 +45,21 @@ function TimelineEntry({
   onSelect: () => void;
   onEdit: () => void;
   onDelete: () => void;
+  t: (key: string) => string;
+  locale: string;
 }) {
+  const id = exp.id.replace("exp-", "");
+  // English uses raw JSON (admin-editable), Thai uses translations
+  const title = locale === "en" ? exp.title : t(`exp-${id}.title`);
+  const org = locale === "en" ? exp.org : t(`exp-${id}.org`);
+  const period = locale === "en" ? exp.period : t(`exp-${id}.period`);
+  const description =
+    locale === "en" ? exp.description : t(`exp-${id}.description`);
+  const award = exp.award
+    ? locale === "en"
+      ? exp.award
+      : t(`exp-${id}.award`)
+    : undefined;
   const isEven = index % 2 === 0;
 
   return (
@@ -71,7 +88,7 @@ function TimelineEntry({
       <div className={`pb-12 ${isLast ? "pb-0" : ""} flex-1`}>
         {/* Date badge */}
         <span className="inline-block rounded-full bg-tag-bg px-3 py-1 text-xs font-medium text-accent">
-          {exp.period}
+          {period}
         </span>
 
         {/* Card — clickable */}
@@ -100,10 +117,10 @@ function TimelineEntry({
                 />
                 <div className="absolute inset-0 bg-linear-to-t from-card-bg/60 to-transparent" />
                 {/* Award badge overlay */}
-                {exp.award && (
+                {award && (
                   <div className="absolute top-3 right-3 z-10">
                     <span className="award-badge inline-flex items-center gap-1.5 rounded-full bg-linear-to-r from-amber-500 via-yellow-400 to-amber-500 px-3.5 py-1.5 text-xs font-bold text-amber-950 shadow-lg shadow-amber-500/30">
-                      {exp.award}
+                      {award}
                     </span>
                   </div>
                 )}
@@ -113,11 +130,11 @@ function TimelineEntry({
             {/* Text */}
             <div className="space-y-2 p-5">
               <h3 className="text-lg font-semibold leading-snug tracking-tight">
-                {exp.title}
+                {title}
               </h3>
-              <p className="text-sm font-medium text-accent">{exp.org}</p>
+              <p className="text-sm font-medium text-accent">{org}</p>
               <p className="text-sm leading-6 text-muted line-clamp-2">
-                {exp.description}
+                {description}
               </p>
               {exp.tags.length > 0 && (
                 <div className="flex flex-wrap gap-1.5 pt-1">
@@ -146,6 +163,7 @@ export function ExperienceSection() {
     open: boolean;
     initial?: Record<string, string>;
   }>({ open: false });
+  const { t, locale } = useLanguage();
 
   const handleDelete = async (id: string) => {
     await fetch(`/api/admin/experiences?id=${id}`, { method: "DELETE" });
@@ -168,7 +186,9 @@ export function ExperienceSection() {
       <section id="experience" className="mx-auto max-w-6xl px-6 py-20 lg:px-8">
         <AnimateOnScroll animation="fade-up">
           <div className="text-center">
-            <h2 className="text-5xl tracking-tight">Experience</h2>
+            <h2 className="text-5xl tracking-tight">
+              {t("experience.heading")}
+            </h2>
           </div>
         </AnimateOnScroll>
 
@@ -183,6 +203,8 @@ export function ExperienceSection() {
                 onSelect={() => setSelected(exp)}
                 onEdit={() => handleEdit(exp)}
                 onDelete={() => handleDelete(exp.id)}
+                t={t}
+                locale={locale}
               />
             </AnimateOnScroll>
           ))}
@@ -202,12 +224,36 @@ export function ExperienceSection() {
       <DetailModal
         isOpen={!!selected}
         onClose={() => setSelected(null)}
-        title={selected?.title ?? ""}
-        subtitle={selected?.org}
+        title={
+          selected
+            ? locale === "en"
+              ? selected.title
+              : t(`exp-${selected.id.replace("exp-", "")}.title`)
+            : ""
+        }
+        subtitle={
+          selected
+            ? locale === "en"
+              ? selected.org
+              : t(`exp-${selected.id.replace("exp-", "")}.org`)
+            : undefined
+        }
         image={selected?.image ?? ""}
-        description={selected?.description ?? ""}
+        description={
+          selected
+            ? locale === "en"
+              ? selected.description
+              : t(`exp-${selected.id.replace("exp-", "")}.description`)
+            : ""
+        }
         tags={selected?.tags ?? []}
-        period={selected?.period}
+        period={
+          selected
+            ? locale === "en"
+              ? selected.period
+              : t(`exp-${selected.id.replace("exp-", "")}.period`)
+            : undefined
+        }
         links={selected ? findProjectLinks(selected) : []}
       />
 
