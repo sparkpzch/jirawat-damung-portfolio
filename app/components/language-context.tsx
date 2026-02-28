@@ -3,10 +3,10 @@
 import {
   createContext,
   useContext,
-  useState,
-  useEffect,
   useCallback,
+  useEffect,
   useMemo,
+  useSyncExternalStore,
   type ReactNode,
 } from "react";
 import { type Locale, getTranslation } from "../data/translations";
@@ -19,23 +19,49 @@ interface LanguageContextValue {
 
 const LanguageContext = createContext<LanguageContextValue | null>(null);
 
-export function LanguageProvider({ children }: { children: ReactNode }) {
-  // Always start with "en" on both server and client to avoid hydration mismatch
-  const [locale, setLocaleState] = useState<Locale>("en");
+// Listeners for same-tab localStorage changes
+const listeners = new Set<() => void>();
 
-  // After mount, sync from localStorage
+function subscribeToLocale(callback: () => void) {
+  listeners.add(callback);
+  window.addEventListener("storage", callback);
+  return () => {
+    listeners.delete(callback);
+    window.removeEventListener("storage", callback);
+  };
+}
+
+function emitLocaleChange() {
+  for (const listener of listeners) {
+    listener();
+  }
+}
+
+function getLocaleSnapshot(): Locale {
+  const saved = localStorage.getItem("language");
+  return saved === "th" ? "th" : "en";
+}
+
+function getLocaleServerSnapshot(): Locale {
+  return "en";
+}
+
+export function LanguageProvider({ children }: { children: ReactNode }) {
+  const locale = useSyncExternalStore(
+    subscribeToLocale,
+    getLocaleSnapshot,
+    getLocaleServerSnapshot,
+  );
+
+  // Keep document lang attribute in sync
   useEffect(() => {
-    const saved = localStorage.getItem("language") as Locale | null;
-    if (saved === "th") {
-      setLocaleState("th");
-      document.documentElement.lang = "th";
-    }
-  }, []);
+    document.documentElement.lang = locale;
+  }, [locale]);
 
   const setLocale = useCallback((newLocale: Locale) => {
-    setLocaleState(newLocale);
     localStorage.setItem("language", newLocale);
     document.documentElement.lang = newLocale;
+    emitLocaleChange();
   }, []);
 
   const t = useCallback((key: string) => getTranslation(locale, key), [locale]);
