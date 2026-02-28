@@ -176,45 +176,20 @@ export function AdminFormModal({
   const [editLocale, setEditLocale] = useState<"en" | "th">("en");
   const [thForm, setThForm] = useState<ExperienceForm>(emptyExperience);
 
-  // Load Thai translations when switching to TH or on mount for experience editing
+  // Load Thai translations from translations.ts (single source of truth)
   useEffect(() => {
     if (type !== "experience" || !initial?.id) return;
     const id = initial.id.replace("exp-", "");
-
-    // Try to load from overrides API first, fall back to static translations
-    fetch("/api/translations")
-      .then((res) => (res.ok ? res.json() : null))
-      .then((overrides) => {
-        const th = overrides?.th ?? {};
-        setThForm({
-          id: initial.id,
-          title:
-            th[`exp-${id}.title`] ?? getTranslation("th", `exp-${id}.title`),
-          org: th[`exp-${id}.org`] ?? getTranslation("th", `exp-${id}.org`),
-          period:
-            th[`exp-${id}.period`] ?? getTranslation("th", `exp-${id}.period`),
-          description:
-            th[`exp-${id}.description`] ??
-            getTranslation("th", `exp-${id}.description`),
-          tags: (initial as ExperienceForm).tags ?? "",
-          image: (initial as ExperienceForm).image ?? "",
-          award:
-            th[`exp-${id}.award`] ?? getTranslation("th", `exp-${id}.award`),
-        });
-      })
-      .catch(() => {
-        // Fallback to static translations only
-        setThForm({
-          id: initial.id,
-          title: getTranslation("th", `exp-${id}.title`),
-          org: getTranslation("th", `exp-${id}.org`),
-          period: getTranslation("th", `exp-${id}.period`),
-          description: getTranslation("th", `exp-${id}.description`),
-          tags: (initial as ExperienceForm).tags ?? "",
-          image: (initial as ExperienceForm).image ?? "",
-          award: getTranslation("th", `exp-${id}.award`),
-        });
-      });
+    setThForm({
+      id: initial.id,
+      title: getTranslation("th", `exp-${id}.title`),
+      org: getTranslation("th", `exp-${id}.org`),
+      period: getTranslation("th", `exp-${id}.period`),
+      description: getTranslation("th", `exp-${id}.description`),
+      tags: (initial as ExperienceForm).tags ?? "",
+      image: (initial as ExperienceForm).image ?? "",
+      award: getTranslation("th", `exp-${id}.award`),
+    });
   }, [type, initial]);
 
   const handleSubmit = useCallback(

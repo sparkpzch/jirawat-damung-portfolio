@@ -3,37 +3,9 @@ import { readFile, writeFile } from "fs/promises";
 import path from "path";
 import { checkAdminAuth } from "../auth";
 
-const TRANSLATIONS_PATH = path.join(
-  process.cwd(),
-  "app/data/translations-overrides.json",
-);
+const TRANSLATIONS_PATH = path.join(process.cwd(), "app/data/translations.ts");
 
-async function readOverrides(): Promise<
-  Record<string, Record<string, string>>
-> {
-  try {
-    const raw = await readFile(TRANSLATIONS_PATH, "utf-8");
-    return JSON.parse(raw);
-  } catch {
-    return { en: {}, th: {} };
-  }
-}
-
-async function writeOverrides(data: Record<string, Record<string, string>>) {
-  await writeFile(
-    TRANSLATIONS_PATH,
-    JSON.stringify(data, null, 2) + "\n",
-    "utf-8",
-  );
-}
-
-// GET /api/admin/translations — get all overrides
-export async function GET() {
-  const overrides = await readOverrides();
-  return NextResponse.json(overrides);
-}
-
-// PUT /api/admin/translations — update translation keys for a given locale
+// PUT /api/admin/translations — update translation keys directly in translations.ts
 // Body: { locale: "th", keys: { "exp-1.title": "...", "exp-1.description": "..." } }
 export async function PUT(request: Request) {
   const denied = checkAdminAuth(request);
@@ -52,17 +24,42 @@ export async function PUT(request: Request) {
     );
   }
 
-  const overrides = await readOverrides();
-  if (!overrides[locale]) overrides[locale] = {};
+  try {
+    let content = await readFile(TRANSLATIONS_PATH, "utf-8");
 
-  for (const [key, value] of Object.entries(keys)) {
-    if (value.trim()) {
-      overrides[locale][key] = value;
-    } else {
-      delete overrides[locale][key];
+    for (const [key, value] of Object.entries(keys)) {
+      if (!value.trim()) continue;
+
+      // Escape special characters for the replacement value
+      const escaped = value
+        .replace(/\\/g, "\\\\")
+        .replace(/"/g, '\\"')
+        .replace(/\n/g, "\\n");
+
+      // Match the key in the file and replace its value
+      // Handles both single-line: "key": "value",
+      // and multi-line:  "key":\n    "value",
+      const singleLineRegex = new RegExp(
+        `("${key.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}":\\s*)"([^"]*)"`,
+      );
+      const multiLineRegex = new RegExp(
+        `("${key.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}":\\s*\\n\\s*)"([^"]*)"`,
+      );
+
+      if (multiLineRegex.test(content)) {
+        content = content.replace(multiLineRegex, `$1"${escaped}"`);
+      } else if (singleLineRegex.test(content)) {
+        content = content.replace(singleLineRegex, `$1"${escaped}"`);
+      }
+      // If key not found, skip (don't add new keys via admin)
     }
-  }
 
-  await writeOverrides(overrides);
-  return NextResponse.json({ success: true });
+    await writeFile(TRANSLATIONS_PATH, content, "utf-8");
+    return NextResponse.json({ success: true });
+  } catch (err) {
+    return NextResponse.json(
+      { error: `Failed to update translations: ${err}` },
+      { status: 500 },
+    );
+  }
 }
