@@ -81,7 +81,7 @@ export function ContactSection() {
           </div>
         </div>
 
-        {/* Right — GitHub Contributions + Google Maps */}
+        {/* Right — GitHub Contributions */}
         <div className="flex flex-col gap-6">
           <AnimateOnScroll animation="fade-up" delay={200}>
             <GitHubContributions />

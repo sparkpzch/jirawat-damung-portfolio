@@ -172,7 +172,7 @@ const th: TranslationMap = {
   "exp-1.org": "IEEE Conference on Games (CoG)",
   "exp-1.period": "เม.ย. 2567 – ส.ค. 2567",
   "exp-1.description":
-    "ได้อันดับที่ 3 ของโลกในการแข่งขัน IEEE ChatGPT4PCG ท่ามกลางนักวิจัยนานาชาติในการแสดงทักษะ Prompt Engineering ขั้นสูงเพื่อควบคุม LLM ในการทำงาน",
+    "ได้อันดับที่ 3 ของโลกในการแข่งขัน IEEE ChatGPT4PCG ท่ามกลางนักวิจัยนานาชาติในการแสดงทักษะ Prompt Engineering ขั้นสูงเพื่อควบคุม Large Language Models ในการทำงาน",
   "exp-1.award": "🥉 อันดับ 3 ระดับโลก — ท่ามกลางนักวิจัยนานาชาติ",
   "exp-2.title": "ผู้ช่วยนักวิจัย — School of Survival (Dentsu)",
   "exp-2.org": "CoSI, มหาวิทยาลัยกรุงเทพ",
@@ -222,7 +222,7 @@ const th: TranslationMap = {
   "projects.moreInformation": "ข้อมูลเพิ่มเติม",
   "proj-1.title": "ศูนย์นวัตกรรมเฉพาะทาง (CoSI)",
   "proj-1.description":
-    'ทำวิจัยเชิงเทคนิคและทำงานร่วมกับทีมข้ามสายงานเพื่อสร้างต้นแบบ ได้แก่ เครื่องจำลองการบินโดรน VR สำหรับ DTI Unity และเกมเสริมทักษะ "School of Survival" สำหรับ Dentsu ด้วย Roblox',
+    'ทำวิจัยเชิงเทคนิคและทำงานร่วมกับทีมเพื่อสร้างต้นแบบ ได้แก่ เครื่องจำลองการบินโดรน VR สำหรับ DTI Unity และเกมเสริมทักษะ "School of Survival" สำหรับ Dentsu ด้วย Roblox',
   "proj-2.title": "CoSI Drone Pilot",
   "proj-2.description":
     "พัฒนาเครื่องจำลองการบินโดรน VR เพื่อฝึกนักบินในสภาพแวดล้อมที่ปลอดภัย โดยผมได้พัฒนาระบบฟิสิกส์การบินและระบบควบคุมคอนโทรลเลอร์เพื่อประสบการณ์การฝึกที่สมจริง",

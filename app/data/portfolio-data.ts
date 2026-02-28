@@ -125,7 +125,7 @@ export const projects: Project[] = [
     id: "proj-3",
     title: "School of Survival",
     description:
-      'Programmed a Roblox simulation to educate users on the "Run Hide Fight" active shooter response strategy. Won 9 industry awards, 8 awards from adPeople 2024 and 1 from AdFest 2025 and engaged 256,000+ participants. I utilized Lua scripting to gamify complex safety protocols making them accessible and engaging for a wide audience.',
+      'Programmed a Roblox simulation to educate users on the "Run Hide Fight" active shooter response strategy. Won 9 awards, 8 awards from adPeople 2024 and 1 from AdFest 2025 and engaged 256,000+ participants. I utilized Lua scripting to gamify complex safety protocols making them accessible and engaging for a wide audience.',
     image: "/images/project-school-of-survival.png",
     tags: ["Lua", "Roblox"],
     info: "https://yoorodwittaya.com/",
@@ -147,7 +147,7 @@ export const projects: Project[] = [
     description:
       "Developed an autonomous racing car using the DonkeyCar AI framework. Won Best Safety Award for obstacle avoidance and vehicle stability in an autonomous AI car race competition.",
     image: "/images/AICar.jpg",
-    tags: ["Python", "TensorFlow", "DonkeyCar"],
+    tags: ["Python", "DonkeyCar"],
   },
   {
     id: "proj-6",
@@ -188,7 +188,7 @@ export const experiences: Experience[] = [
     org: "CoSI, Bangkok University",
     period: "Nov 2023 – Apr 2025",
     description:
-      "Engineered an immersive Roblox (Lua) simulation for active shooter response education in collaboration with Dentsu. Won 9 industry awards and engaged 256,000+ participants.",
+      "Engineered an immersive Roblox (Lua) simulation for active shooter response education in collaboration with Dentsu. Won 9 awards and engaged 256,000+ participants.",
     tags: ["Lua", "Roblox"],
     image: "/images/project-school-of-survival.png",
     award: "🏆 Most Played Project — 256K+ Participants",
@@ -222,7 +222,7 @@ export const experiences: Experience[] = [
     period: "Jun 2024 – Aug 2024",
     description:
       "Developed an autonomous racing car using the DonkeyCar AI framework. Won Best Safety Award for obstacle avoidance and vehicle stability.",
-    tags: ["Python", "TensorFlow"],
+    tags: ["Python", "DonkeyCar"],
     image: "/images/AICar.jpg",
     award: "",
   },
