@@ -71,11 +71,15 @@ export function ParticleBackground() {
     }
 
     // ── Particles ──
-    const positions = new Float32Array(PARTICLE_COUNT * 3);
+    const isMobile = window.innerWidth < 768;
+    const currentParticleCount = isMobile ? 150 : PARTICLE_COUNT;
+    const currentParticleSize = isMobile ? 4 : PARTICLE_SIZE;
+
+    const positions = new Float32Array(currentParticleCount * 3);
     const velocities: { x: number; y: number }[] = [];
     const basePositions: { x: number; y: number }[] = [];
 
-    for (let i = 0; i < PARTICLE_COUNT; i++) {
+    for (let i = 0; i < currentParticleCount; i++) {
       const x = (Math.random() - 0.5) * window.innerWidth;
       const y = (Math.random() - 0.5) * window.innerHeight;
       positions[i * 3] = x;
@@ -95,7 +99,7 @@ export function ParticleBackground() {
     geometry.setAttribute("position", new THREE.BufferAttribute(positions, 3));
 
     const material = new THREE.PointsMaterial({
-      size: PARTICLE_SIZE,
+      size: currentParticleSize,
       map: particleTexture,
       transparent: true,
       opacity: getParticleOpacity(),
@@ -164,7 +168,7 @@ export function ParticleBackground() {
       const halfW = window.innerWidth / 2;
       const halfH = window.innerHeight / 2;
 
-      for (let i = 0; i < PARTICLE_COUNT; i++) {
+      for (let i = 0; i < currentParticleCount; i++) {
         const ix = i * 3;
         const iy = ix + 1;
 
