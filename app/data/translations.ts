@@ -89,6 +89,7 @@ const en: TranslationMap = {
   "projects.github": "GitHub",
   "projects.moreInfo": "More Info",
   "projects.moreInformation": "More Information",
+  "projects.visit": "Visit",
   "proj-1.title": "Center of Specialty Innovation",
   "proj-1.description":
     'Conducted technical research and collaborated with cross functional teams to deliver functional prototypes including a VR drone flight simulator for the DTI (Unity/C#) and a "Run Hide Fight" safety game for Dentsu (Roblox/Lua).',
@@ -110,6 +111,9 @@ const en: TranslationMap = {
   "proj-7.title": "Good Nurse",
   "proj-7.description":
     "Developed a simulation game designed to train nurses in critical medication selection and decision-making processes. I implemented core gameplay mechanics and UX/UI using Unity (C#) to ensure an interactive and effective learning experience.",
+  "proj-8.title": "3D Isometric Room",
+  "proj-8.description":
+    "Designed and modeled a detailed 3D isometric room scene using Blender. Exported as GLB and built an interactive web viewer with Three.js featuring orbit controls for full 360° exploration.",
 
   // ── Contact ──
   "contact.heading": "Contact",
@@ -220,6 +224,7 @@ const th: TranslationMap = {
   "projects.github": "GitHub",
   "projects.moreInfo": "ข้อมูลเพิ่มเติม",
   "projects.moreInformation": "ข้อมูลเพิ่มเติม",
+  "projects.visit": "เข้าชม",
   "proj-1.title": "ศูนย์นวัตกรรมเฉพาะทาง (CoSI)",
   "proj-1.description":
     'ทำวิจัยเชิงเทคนิคและทำงานร่วมกับทีมเพื่อสร้างต้นแบบ ได้แก่ เครื่องจำลองการบินโดรน VR สำหรับ DTI Unity และเกมเสริมทักษะ "School of Survival" สำหรับ Dentsu ด้วย Roblox',
@@ -241,6 +246,9 @@ const th: TranslationMap = {
   "proj-7.title": "Good Nurse",
   "proj-7.description":
     "พัฒนาเกมจำลองสำหรับฝึกอบรมพยาบาลในการเลือกยาและการตัดสินใจ ผมพัฒนาระบบเกมเพลย์และ UX/UI ด้วย Unity เพื่อประสบการณ์การเรียนรู้ที่มีประสิทธิภาพ",
+  "proj-8.title": "3D Isometric Room",
+  "proj-8.description":
+    "ออกแบบและสร้าง 3D Isometric Room ด้วย Blender แล้ว Export เป็น GLB และสร้าง Web Viewer ด้วย Three.js พร้อมระบบ Orbit Controls สำหรับการดูแบบ 360°",
 
   // ── Contact ──
   "contact.heading": "ติดต่อ",

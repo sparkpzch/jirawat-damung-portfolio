@@ -168,6 +168,15 @@ export const projects: Project[] = [
     info: "https://good-nurse.itch.io/good-nurse",
     github: "",
   },
+  {
+    id: "proj-8",
+    title: "3D Isometric Room",
+    description:
+      "Designed and modeled a detailed 3D isometric room scene using Blender. Exported as GLB and built an interactive web viewer with Three.js featuring orbit controls for full 360° exploration.",
+    image: "/images/project-3d-isometric.png",
+    tags: ["Blender", "Three.js"],
+    info: "/3disometric",
+  },
 ];
 
 export const experiences: Experience[] = [
