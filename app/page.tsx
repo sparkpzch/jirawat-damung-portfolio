@@ -7,10 +7,12 @@ import { SkillsSection } from "./components/skills-section";
 import { ProjectsSection } from "./components/projects-section";
 import { ContactSection } from "./components/contact-section";
 import { AdminToolbar } from "./components/admin-panel";
+import { ParticleBackground } from "./components/particle-background";
 
 export default function Home() {
   return (
     <div className="min-h-screen bg-background font-sans">
+      <ParticleBackground />
       <ScrollProgress />
       <Navbar />
       <HeroSection />

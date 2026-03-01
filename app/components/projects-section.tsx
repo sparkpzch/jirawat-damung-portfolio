@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { IconGitHub, IconArrowUpRight } from "./icons";
 import { AnimateOnScroll } from "./animate-on-scroll";
 import { DetailModal } from "./detail-modal";
@@ -87,7 +88,17 @@ function ProjectCard({
             {t("projects.github")}
           </a>
         )}
-        {project.info && (
+        {project.info && project.info.startsWith("/") ? (
+          <Link
+            href={project.info}
+            className="flex flex-1 items-center justify-center gap-2 rounded-lg bg-accent py-1.5 text-sm font-medium text-white transition-colors hover:bg-accent/90"
+          >
+            <IconArrowUpRight size={16} className="text-white" />
+            {project.github
+              ? t("projects.moreInfo")
+              : t("projects.moreInformation")}
+          </Link>
+        ) : project.info ? (
           <a
             href={project.info}
             target="_blank"
@@ -99,7 +110,7 @@ function ProjectCard({
               ? t("projects.moreInfo")
               : t("projects.moreInformation")}
           </a>
-        )}
+        ) : null}
       </div>
     </div>
   );
