@@ -59,7 +59,7 @@ const en: TranslationMap = {
   "exp-4.period": "Mar 2024 – Jan 2025",
   "exp-4.description":
     "Developed a VR drone flight simulator in Unity/C# in collaboration with the Defence Technology Institute (DTI). Programmed circular flight trajectories using Polar Coordinate systems.",
-  "exp-5.title": "GRCC Racer GP แข่งรถ AI อัตโนมัติ — รางวัล Best Safety",
+  "exp-5.title": "GRCC Racer GP Autonomous AI Car Race — รางวัล Best Safety",
   "exp-5.org": "มหาวิทยาลัยกรุงเทพ x สถาบันเทคโนโลยีคานากาวะ",
   "exp-5.period": "มิ.ย. 2567 – ส.ค. 2567",
   "exp-5.description":
@@ -190,7 +190,7 @@ const th: TranslationMap = {
   "exp-4.period": "มี.ค. 2567 – ม.ค. 2568",
   "exp-4.description":
     "พัฒนาเครื่องจำลองการบินโดรน VR ด้วย Unity ร่วมกับสถาบันเทคโนโลยีป้องกันประเทศ (DTI) โดยหน้าที่ของผมคือเขียนโปรแกรมเส้นทางบินวงกลมโดยใช้ Polar Coordinate",
-  "exp-5.title": "GRCC Racer GP แข่งรถ AI อัตโนมัติ — รางวัล Best Safety",
+  "exp-5.title": "GRCC Racer GP Autonomous AI Car Race — รางวัล Best Safety",
   "exp-5.org": "มหาวิทยาลัยกรุงเทพ x สถาบันเทคโนโลยีคานากาวะ",
   "exp-5.period": "มิ.ย. 2567 – ส.ค. 2567",
   "exp-5.description":
@@ -232,7 +232,7 @@ const th: TranslationMap = {
   "proj-4.title": "IEEE ChatGPT4PCG Competition",
   "proj-4.description":
     "ได้อันดับที่ 3 ของโลกในการแข่งขันทักษะ Prompt Engineering ขั้นสูงในการควบคุม Large Language Models (LLMs) ใช้ AI ได้อย่างแม่นยำ แสดงความสามารถในการควบคุมพฤติกรรม AI เพื่อเป้าหมายการออกแบบเฉพาะ",
-  "proj-5.title": "GRCC Racer GP แข่งรถ AI อัตโนมัติ",
+  "proj-5.title": "GRCC Racer GP Autonomous AI Car Race",
   "proj-5.description":
     "พัฒนารถแข่งอัตโนมัติโดยใช้ DonkeyCar AI framework ได้รับรางวัล Best Safety Award สำหรับการหลบหลีกสิ่งกีดขวางและความเสถียรของรถในการแข่งขัน",
   "proj-6.title": "Stin-Counseling",
