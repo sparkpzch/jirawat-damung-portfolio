@@ -21,7 +21,7 @@ export function ParticleProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     const saved = localStorage.getItem("particlesEnabled");
     if (saved !== null) {
-      setEnabled(saved === "true");
+      setTimeout(() => setEnabled(saved === "true"), 0);
     }
   }, []);
 
