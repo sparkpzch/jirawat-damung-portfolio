@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import * as THREE from "three";
+import { useParticle } from "./particle-context";
 
 const PARTICLE_COUNT = 500;
 const MOUSE_RADIUS = 150; // px radius of influence
@@ -12,8 +13,11 @@ const PARTICLE_SIZE = 8;
 
 export function ParticleBackground() {
   const containerRef = useRef<HTMLDivElement>(null);
+  const { particlesEnabled } = useParticle();
 
   useEffect(() => {
+    if (!particlesEnabled) return;
+
     const container = containerRef.current;
     if (!container) return;
 
@@ -56,16 +60,14 @@ export function ParticleBackground() {
 
     function getParticleColor(): THREE.Color {
       if (isDark()) {
-        // Soft violet / lavender glow
-        return new THREE.Color(0xc4b5fd);
+        return new THREE.Color(0xffffff); // glow white in dark mode
       } else {
-        // Subtle purple
-        return new THREE.Color(0x6d28d9);
+        return new THREE.Color(0x6d28d9); // subtle purple in light mode
       }
     }
 
     function getParticleOpacity(): number {
-      return isDark() ? 0.5 : 0.3;
+      return isDark() ? 0.9 : 0.3;
     }
 
     // ── Particles ──
@@ -244,7 +246,7 @@ export function ParticleBackground() {
         container.removeChild(renderer.domElement);
       }
     };
-  }, []);
+  }, [particlesEnabled]);
 
   return (
     <div
