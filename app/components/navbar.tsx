@@ -6,6 +6,7 @@ import { navLabelKeyMap } from "../data/translations";
 import { SmoothScrollLink } from "./smooth-scroll-link";
 import { DarkModeToggle } from "./dark-mode-toggle";
 import { LanguageToggle } from "./language-toggle";
+import { ParticleToggle } from "./particle-toggle";
 import { useLanguage } from "./language-context";
 
 export function Navbar() {
@@ -59,12 +60,14 @@ export function Navbar() {
               {t(navLabelKeyMap[link.label] ?? link.label)}
             </SmoothScrollLink>
           ))}
+          <ParticleToggle />
           <LanguageToggle />
           <DarkModeToggle />
         </div>
 
-        {/* Mobile: language toggle + dark mode toggle + hamburger */}
+        {/* Mobile: particle toggle + language toggle + dark mode toggle + hamburger */}
         <div className="flex items-center gap-3 md:hidden">
+          <ParticleToggle />
           <LanguageToggle />
           <DarkModeToggle />
           <button

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
 import { LanguageProvider } from "./components/language-context";
+import { ParticleProvider } from "./components/particle-context";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -44,7 +45,9 @@ export default function RootLayout({
       <body
         className={`${inter.variable} antialiased transition-colors duration-300`}
       >
-        <LanguageProvider>{children}</LanguageProvider>
+        <ParticleProvider>
+          <LanguageProvider>{children}</LanguageProvider>
+        </ParticleProvider>
       </body>
     </html>
   );
