@@ -5,6 +5,7 @@ import Link from "next/link";
 import * as THREE from "three";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
+import { DRACOLoader } from "three/examples/jsm/loaders/DRACOLoader.js";
 
 export default function IsometricPage() {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -90,7 +91,22 @@ export default function IsometricPage() {
     scene.add(gridHelper);
 
     // ── Load the GLB model ──
-    const loader = new GLTFLoader();
+    const manager = new THREE.LoadingManager();
+    // Silently handle any non-critical resource errors (e.g. missing optional textures)
+    manager.onError = (url) => {
+      console.warn("[GLTFLoader] Could not load resource:", url);
+    };
+
+    const loader = new GLTFLoader(manager);
+
+    // Set up DRACOLoader for compressed geometry (common in Sketchfab exports)
+    const dracoLoader = new DRACOLoader();
+    dracoLoader.setDecoderPath(
+      "https://www.gstatic.com/draco/versioned/decoders/1.5.6/",
+    );
+    dracoLoader.preload();
+    loader.setDRACOLoader(dracoLoader);
+
     loader.load(
       "/models/IsometricHome.glb",
       (gltf) => {
@@ -103,11 +119,25 @@ export default function IsometricPage() {
         model.position.sub(center);
         model.position.y += size.y / 2;
 
-        // Enable shadows
+        // Enable shadows + fix materials
         model.traverse((child) => {
-          if ((child as THREE.Mesh).isMesh) {
-            child.castShadow = true;
-            child.receiveShadow = true;
+          const mesh = child as THREE.Mesh;
+          if (mesh.isMesh) {
+            mesh.castShadow = true;
+            mesh.receiveShadow = true;
+
+            // Ensure materials are array-safe
+            const mats = Array.isArray(mesh.material)
+              ? mesh.material
+              : [mesh.material];
+            for (const mat of mats) {
+              if (
+                mat &&
+                (mat as THREE.MeshStandardMaterial).isMeshStandardMaterial
+              ) {
+                (mat as THREE.MeshStandardMaterial).needsUpdate = true;
+              }
+            }
           }
         });
 
@@ -122,6 +152,7 @@ export default function IsometricPage() {
         controls.target.set(0, size.y * 0.3, 0);
         controls.update();
 
+        dracoLoader.dispose();
         setLoading(false);
       },
       (xhr) => {
@@ -131,6 +162,7 @@ export default function IsometricPage() {
       },
       (err) => {
         console.error("Error loading model:", err);
+        dracoLoader.dispose();
         setError("Failed to load 3D model. Please check the file.");
         setLoading(false);
       },
