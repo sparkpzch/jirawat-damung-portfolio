@@ -36,7 +36,20 @@ function ProjectCard({
   const description =
     locale === "en" ? project.description : t(`proj-${id}.description`);
   return (
-    <div className="relative flex flex-1 flex-col overflow-hidden rounded-2xl border border-border bg-card-bg hover-lift">
+    <div
+      className={`relative flex flex-1 flex-col overflow-hidden rounded-2xl border hover-lift ${
+        project.featured
+          ? "border-accent/40 bg-card-bg shadow-2xl shadow-accent/20 ring-1 ring-accent/30"
+          : "border-border bg-card-bg"
+      }`}
+    >
+      {project.featured && (
+        <div className="absolute top-4 right-4 z-20 pointer-events-none">
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-accent px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-white shadow-lg shadow-accent/40">
+            <span>✨</span> Interactive 3D
+          </span>
+        </div>
+      )}
       <AdminCardActions onEdit={onEdit} onDelete={onDelete} />
 
       {/* Image — clickable */}
@@ -120,7 +133,7 @@ export function ProjectsSection() {
   const [selected, setSelected] = useState<Project | null>(null);
   const [adminForm, setAdminForm] = useState<{
     open: boolean;
-    initial?: Record<string, string>;
+    initial?: Record<string, string | boolean>;
   }>({ open: false });
   const { t, locale } = useLanguage();
 
