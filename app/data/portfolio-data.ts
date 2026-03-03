@@ -127,7 +127,7 @@ export const projects: Project[] = [
     id: "proj-2",
     title: "CoSI Drone Pilot",
     description:
-      "Developed a Virtual Reality (VR) drone flight simulator to train pilots in a risk-free environment. I implemented realistic flight physics and controller input systems to ensure an immersive training experience.",
+      "Developed a Virtual Reality (VR) drone flight simulator to train pilots in a risk-free environment. Implemented realistic flight physics and controller input systems to ensure an immersive training experience.",
     image: "/images/project-cosi-drone.png",
     tags: ["Unity", "C#", "MySQL"],
     info: "https://cosi.bu.ac.th/projects/cosi-pilot",
@@ -136,7 +136,7 @@ export const projects: Project[] = [
     id: "proj-3",
     title: "School of Survival",
     description:
-      'Programmed a Roblox simulation to educate users on the "Run Hide Fight" active shooter response strategy. Won 9 awards, 8 awards from adPeople 2024 and 1 from AdFest 2025 and engaged 256,000+ participants. I utilized Lua scripting to gamify complex safety protocols making them accessible and engaging for a wide audience.',
+      'Programmed a Roblox simulation to educate users on the "Run Hide Fight" active shooter response strategy. Won 9 awards, 8 awards from adPeople 2024 and 1 from AdFest 2025 and engaged 256,000+ participants. Utilized Lua scripting to gamify complex safety protocols making them accessible and engaging for a wide audience.',
     image: "/images/project-school-of-survival.png",
     tags: ["Lua", "Roblox"],
     info: "https://yoorodwittaya.com/",
