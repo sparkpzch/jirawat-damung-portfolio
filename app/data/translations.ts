@@ -172,12 +172,14 @@ const th: TranslationMap = {
 
   // ── Experience ──
   "experience.heading": "ประสบการณ์",
-  "exp-1.title": "IEEE ChatGPT4PCG Competition — อันดับ 3 ระดับโลก",
+  "exp-1.title":
+    "IEEE ChatGPT4PCG Competition — อันดับที่ 3 ในการแข่งขันระดับโลก",
   "exp-1.org": "IEEE Conference on Games (CoG)",
   "exp-1.period": "เม.ย. 2567 – ส.ค. 2567",
   "exp-1.description":
     "ได้อันดับที่ 3 ของโลกในการแข่งขัน IEEE ChatGPT4PCG ท่ามกลางนักวิจัยนานาชาติในการแสดงทักษะ Prompt Engineering ขั้นสูงเพื่อควบคุม Large Language Models ในการทำงาน",
-  "exp-1.award": "🥉 อันดับ 3 ระดับโลก — ท่ามกลางนักวิจัยนานาชาติ",
+  "exp-1.award":
+    "🥉 อันดับที่ 3 ในการแข่งขันระดับโลก — ท่ามกลางนักวิจัยนานาชาติ",
   "exp-2.title": "ผู้ช่วยนักวิจัย — School of Survival (Dentsu)",
   "exp-2.org": "CoSI, มหาวิทยาลัยกรุงเทพ",
   "exp-2.period": "พ.ย. 2566 – เม.ย. 2568",
@@ -188,7 +190,7 @@ const th: TranslationMap = {
   "exp-3.org": "CoSI, มหาวิทยาลัยกรุงเทพ",
   "exp-3.period": "พ.ย. 2566 – เม.ย. 2568",
   "exp-3.description":
-    'ทำวิจัยเชิงเทคนิคและทำงานร่วมกับทีมเพื่อสร้างต้นแบบ ได้แก่ เครื่องจำลองการบินโดรน VR สำหรับ DTI พัฒนาโดย Unity และเกมเสริมทักษะ "School of Survival" สำหรับ Dentsu ที่พัฒนาโดย Roblox',
+    'ทำวิจัยเชิงเทคนิคและทำงานร่วมกับทีม ได้แก่ เครื่องจำลองการบินโดรน VR สำหรับ DTI พัฒนาโดย Unity และเกมเสริมทักษะ "School of Survival" สำหรับ Dentsu ที่พัฒนาโดย Roblox',
   "exp-4.title": "ผู้ช่วยนักวิจัย — CoSI Drone Pilot (DTI)",
   "exp-4.org": "CoSI, มหาวิทยาลัยกรุงเทพ",
   "exp-4.period": "มี.ค. 2567 – ม.ค. 2568",
@@ -227,16 +229,16 @@ const th: TranslationMap = {
   "projects.visit": "เข้าชม",
   "proj-1.title": "ศูนย์นวัตกรรมเฉพาะทาง (CoSI)",
   "proj-1.description":
-    'ทำวิจัยเชิงเทคนิคและทำงานร่วมกับทีมเพื่อสร้างต้นแบบ ได้แก่ เครื่องจำลองการบินโดรน VR สำหรับ DTI Unity และเกมเสริมทักษะ "School of Survival" สำหรับ Dentsu ด้วย Roblox',
+    'ทำวิจัยเชิงเทคนิคและทำงานร่วมกับทีม ได้แก่ เครื่องจำลองการบินโดรน VR สำหรับ DTI Unity และเกมเสริมทักษะ "School of Survival" สำหรับ Dentsu ด้วย Roblox',
   "proj-2.title": "CoSI Drone Pilot",
   "proj-2.description":
-    "พัฒนาเครื่องจำลองการบินโดรน VR เพื่อฝึกนักบินในสภาพแวดล้อมที่ปลอดภัย โดยผมได้พัฒนาระบบฟิสิกส์การบินและระบบควบคุมคอนโทรลเลอร์เพื่อประสบการณ์การฝึกที่สมจริง",
+    "พัฒนาเครื่องจำลองการบินโดรน VR เพื่อฝึกนักบินในสภาพแวดล้อมที่ปลอดภัย และได้พัฒนาระบบฟิสิกส์การบินและระบบควบคุมคอนโทรลเลอร์เพื่อประสบการณ์การฝึกที่สมจริง",
   "proj-3.title": "School of Survival",
   "proj-3.description":
     'พัฒนาเกมจำลองสถานการณ์บน Roblox เพื่อให้ความรู้เรื่อง "Run Hide Fight" การรับมือเหตุกราดยิง ซึ่งได้รับทั้งหมด 9 รางวัล, 8 รางวัลจาก adPeople 2024 และ 1 รางวัลจาก AdFest 2025 และมีผู้เข้าร่วมมากกว่า 256,000 คน โดยใช้ Roblox Lua ในการทำให้โปรโตคอลความปลอดภัยเข้าถึงง่ายและน่าสนใจ',
   "proj-4.title": "IEEE ChatGPT4PCG Competition",
   "proj-4.description":
-    "ได้อันดับที่ 3 ของโลกในการแข่งขันทักษะ Prompt Engineering ขั้นสูงในการควบคุม Large Language Models (LLMs) ใช้ AI ได้อย่างแม่นยำ แสดงความสามารถในการควบคุมพฤติกรรม AI เพื่อเป้าหมายการออกแบบเฉพาะ",
+    "ได้อันดับที่ 3 ของโลกในการแข่งขันทักษะ Prompt Engineering ขั้นสูงในการควบคุม Large Language Models (LLMs) ใช้ AI ได้อย่างแม่นยำ แสดงความสามารถในการควบคุมพฤติกรรม AI เพื่อเป้าหมายแบบเฉพาะ",
   "proj-5.title": "GRCC Racer GP Autonomous AI Car Race",
   "proj-5.description":
     "พัฒนารถแข่งอัตโนมัติโดยใช้ DonkeyCar AI framework ได้รับรางวัล Best Safety Award สำหรับการหลบหลีกสิ่งกีดขวางและความเสถียรของรถในการแข่งขัน",
@@ -248,7 +250,7 @@ const th: TranslationMap = {
     "พัฒนาเกมจำลองสำหรับฝึกอบรมพยาบาลในการเลือกยาและการตัดสินใจ ผมพัฒนาระบบเกมเพลย์และ UX/UI ด้วย Unity เพื่อประสบการณ์การเรียนรู้ที่มีประสิทธิภาพ",
   "proj-8.title": "3D Isometric Room",
   "proj-8.description":
-    "ออกแบบและสร้าง 3D Isometric Room ด้วย Blender โดยใช้ MCP ช่วยในการออกแบบและสร้างโมเดล แล้ว Export เป็น GLB และสร้าง Web Viewer ด้วย Three.js พร้อมระบบ Orbit Controls สำหรับการดูแบบ 360°",
+    "ออกแบบและสร้าง 3D Isometric Room ด้วย Blender โดยใช้ MCP ช่วยในการออกแบบและสร้างโมเดล และ Export เป็น GLB เพื่อใช้ร่วมกับ Web Viewer สร้างโดย Three.js พร้อมระบบ Orbit Controls",
 
   // ── Contact ──
   "contact.heading": "ติดต่อ",
