@@ -1,260 +1,263 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import * as THREE from "three";
 import { useParticle } from "./particle-context";
 
-const PARTICLE_COUNT = 500;
-const MOUSE_RADIUS = 150; // px radius of influence
-const MOUSE_STRENGTH = 0.03; // spring strength toward mouse
-const DRIFT_SPEED = 0.3; // base drift speed
-const RETURN_SPEED = 0.01; // how fast particles return to drifting
-const PARTICLE_SIZE = 8;
+// ── Config ────────────────────────────────────────────────────
+const PARTICLE_COUNT_DESKTOP = 120;
+const PARTICLE_COUNT_MOBILE = 60;
+const MAX_DISTANCE = 140; // px — max line connection distance
+const MOUSE_REPEL_RADIUS = 120; // px
+const MOUSE_REPEL_STRENGTH = 2.5;
+const SPEED_BASE = 0.35;
+const LINE_WIDTH = 0.6;
+
+// Theme palettes
+const DARK_PARTICLE = { r: 180, g: 200, b: 255 }; // cool blue-white
+const LIGHT_PARTICLE = { r: 80, g: 90, b: 140 }; // muted indigo
+
+interface Particle {
+  x: number;
+  y: number;
+  vx: number;
+  vy: number;
+  radius: number;
+  opacity: number;
+  pulseOffset: number;
+}
 
 export function ParticleBackground() {
-  const containerRef = useRef<HTMLDivElement>(null);
+  const canvasRef = useRef<HTMLCanvasElement>(null);
   const { particlesEnabled } = useParticle();
 
   useEffect(() => {
     if (!particlesEnabled) return;
 
-    const container = containerRef.current;
-    if (!container) return;
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
 
-    // ── Scene setup ──
-    const scene = new THREE.Scene();
-    const camera = new THREE.OrthographicCamera(
-      -window.innerWidth / 2,
-      window.innerWidth / 2,
-      window.innerHeight / 2,
-      -window.innerHeight / 2,
-      0.1,
-      1000,
-    );
-    camera.position.z = 100;
+    let animId: number;
+    let paused = false;
 
-    const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: false });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-    renderer.setSize(window.innerWidth, window.innerHeight);
-    renderer.setClearColor(0x000000, 0);
-    container.appendChild(renderer.domElement);
+    // Mouse state
+    const mouse = { x: -9999, y: -9999 };
 
-    // ── Circular particle texture ──
-    const canvas2d = document.createElement("canvas");
-    canvas2d.width = 64;
-    canvas2d.height = 64;
-    const ctx = canvas2d.getContext("2d")!;
-    const gradient = ctx.createRadialGradient(32, 32, 0, 32, 32, 32);
-    gradient.addColorStop(0, "rgba(255,255,255,1)");
-    gradient.addColorStop(0.3, "rgba(255,255,255,0.8)");
-    gradient.addColorStop(0.7, "rgba(255,255,255,0.3)");
-    gradient.addColorStop(1, "rgba(255,255,255,0)");
-    ctx.fillStyle = gradient;
-    ctx.fillRect(0, 0, 64, 64);
-    const particleTexture = new THREE.CanvasTexture(canvas2d);
-
-    // ── Theme detection ──
+    // ── Helpers ─────────────────────────────────────────────
     function isDark() {
       return document.documentElement.classList.contains("dark");
     }
 
-    function getParticleColor(): THREE.Color {
-      if (isDark()) {
-        return new THREE.Color(0xffffff); // glow white in dark mode
-      } else {
-        return new THREE.Color(0x6d28d9); // subtle purple in light mode
+    function getColor() {
+      return isDark() ? DARK_PARTICLE : LIGHT_PARTICLE;
+    }
+
+    // ── Resize & particle init ───────────────────────────────
+    let particles: Particle[] = [];
+
+    function initParticles(w: number, h: number) {
+      const isMobile = w < 768;
+      const count = isMobile ? PARTICLE_COUNT_MOBILE : PARTICLE_COUNT_DESKTOP;
+      particles = [];
+      for (let i = 0; i < count; i++) {
+        const angle = Math.random() * Math.PI * 2;
+        const speed = SPEED_BASE * (0.5 + Math.random() * 0.8);
+        particles.push({
+          x: Math.random() * w,
+          y: Math.random() * h,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          radius: 1.5 + Math.random() * 1.5,
+          opacity: 0.5 + Math.random() * 0.5,
+          pulseOffset: Math.random() * Math.PI * 2,
+        });
       }
     }
 
-    function getParticleOpacity(): number {
-      return isDark() ? 0.9 : 0.3;
+    function resize() {
+      const w = window.innerWidth;
+      const h = window.innerHeight;
+      canvas!.width = w;
+      canvas!.height = h;
+      initParticles(w, h);
     }
 
-    // ── Particles ──
-    const isMobile = window.innerWidth < 768;
-    const currentParticleCount = isMobile ? 150 : PARTICLE_COUNT;
-    const currentParticleSize = isMobile ? 4 : PARTICLE_SIZE;
+    resize();
 
-    const positions = new Float32Array(currentParticleCount * 3);
-    const velocities: { x: number; y: number }[] = [];
-    const basePositions: { x: number; y: number }[] = [];
-
-    for (let i = 0; i < currentParticleCount; i++) {
-      const x = (Math.random() - 0.5) * window.innerWidth;
-      const y = (Math.random() - 0.5) * window.innerHeight;
-      positions[i * 3] = x;
-      positions[i * 3 + 1] = y;
-      positions[i * 3 + 2] = 0;
-
-      const angle = Math.random() * Math.PI * 2;
-      velocities.push({
-        x: Math.cos(angle) * DRIFT_SPEED * (0.5 + Math.random() * 0.5),
-        y: Math.sin(angle) * DRIFT_SPEED * (0.5 + Math.random() * 0.5),
-      });
-
-      basePositions.push({ x, y });
+    // ── Event listeners ──────────────────────────────────────
+    function onResize() {
+      resize();
     }
-
-    const geometry = new THREE.BufferGeometry();
-    geometry.setAttribute("position", new THREE.BufferAttribute(positions, 3));
-
-    const material = new THREE.PointsMaterial({
-      size: currentParticleSize,
-      map: particleTexture,
-      transparent: true,
-      opacity: getParticleOpacity(),
-      color: getParticleColor(),
-      depthWrite: false,
-      blending: THREE.AdditiveBlending,
-      sizeAttenuation: false,
-    });
-
-    const points = new THREE.Points(geometry, material);
-    scene.add(points);
-
-    // ── Mouse tracking ──
-    const mouse = { x: 9999, y: 9999 }; // offscreen initially
-
     function onMouseMove(e: MouseEvent) {
-      mouse.x = e.clientX - window.innerWidth / 2;
-      mouse.y = -(e.clientY - window.innerHeight / 2);
+      mouse.x = e.clientX;
+      mouse.y = e.clientY;
     }
-
     function onMouseLeave() {
-      mouse.x = 9999;
-      mouse.y = 9999;
+      mouse.x = -9999;
+      mouse.y = -9999;
+    }
+    function onTouchMove(e: TouchEvent) {
+      if (e.touches.length > 0) {
+        mouse.x = e.touches[0].clientX;
+        mouse.y = e.touches[0].clientY;
+      }
+    }
+    function onTouchEnd() {
+      mouse.x = -9999;
+      mouse.y = -9999;
+    }
+    function onVisChange() {
+      paused = document.hidden;
     }
 
+    window.addEventListener("resize", onResize);
     window.addEventListener("mousemove", onMouseMove);
     window.addEventListener("mouseleave", onMouseLeave);
+    window.addEventListener("touchmove", onTouchMove, { passive: true });
+    window.addEventListener("touchend", onTouchEnd);
+    document.addEventListener("visibilitychange", onVisChange);
 
-    // ── Theme observer ──
+    // ── Theme observer (redraws pick up new color via getColor()) ──
     const observer = new MutationObserver(() => {
-      material.color = getParticleColor();
-      material.opacity = getParticleOpacity();
+      // no-op: colors update automatically in draw()
     });
     observer.observe(document.documentElement, {
       attributes: true,
       attributeFilter: ["class"],
     });
 
-    // ── Resize ──
-    function onResize() {
-      const w = window.innerWidth;
-      const h = window.innerHeight;
-      camera.left = -w / 2;
-      camera.right = w / 2;
-      camera.top = h / 2;
-      camera.bottom = -h / 2;
-      camera.updateProjectionMatrix();
-      renderer.setSize(w, h);
-    }
-    window.addEventListener("resize", onResize);
+    // ── Animation loop ───────────────────────────────────────
+    let lastTime = 0;
 
-    // ── Animation loop ──
-    let animId: number;
-    let paused = false;
-
-    function onVisChange() {
-      paused = document.hidden;
-    }
-    document.addEventListener("visibilitychange", onVisChange);
-
-    function animate() {
-      animId = requestAnimationFrame(animate);
+    function draw(now: number) {
+      animId = requestAnimationFrame(draw);
       if (paused) return;
 
-      const posArr = geometry.attributes.position.array as Float32Array;
-      const halfW = window.innerWidth / 2;
-      const halfH = window.innerHeight / 2;
+      const dt = Math.min((now - lastTime) / 16.67, 3); // normalise to 60fps
+      lastTime = now;
 
-      for (let i = 0; i < currentParticleCount; i++) {
-        const ix = i * 3;
-        const iy = ix + 1;
+      // canvas/ctx are guaranteed non-null: guarded above, captured in closure
+      const c = canvas as HTMLCanvasElement;
+      const g = ctx as CanvasRenderingContext2D;
+      const w = c.width;
+      const h = c.height;
+      const col = getColor();
+      const dark = isDark();
+      const t = now * 0.001;
 
-        let px = posArr[ix];
-        let py = posArr[iy];
+      g.clearRect(0, 0, w, h);
 
-        // Distance to mouse
-        const dx = mouse.x - px;
-        const dy = mouse.y - py;
+      // Update positions
+      for (const p of particles) {
+        // Mouse repulsion
+        const dx = p.x - mouse.x;
+        const dy = p.y - mouse.y;
         const dist = Math.sqrt(dx * dx + dy * dy);
-
-        if (dist < MOUSE_RADIUS) {
-          // Repel from mouse with spring force
-          const force = MOUSE_STRENGTH * (1 - dist / MOUSE_RADIUS);
-          velocities[i].x -= dx * force; // Changed from += dx to -= dx to push away
-          velocities[i].y -= dy * force; // Changed from += dy to -= dy to push away
+        if (dist < MOUSE_REPEL_RADIUS && dist > 0) {
+          const force = MOUSE_REPEL_STRENGTH * (1 - dist / MOUSE_REPEL_RADIUS);
+          p.vx += (dx / dist) * force * 0.05;
+          p.vy += (dy / dist) * force * 0.05;
         }
 
-        // Add gentle drift
-        const time = Date.now() * 0.001;
-        const noiseX = Math.sin(time * 0.5 + i * 1.37) * 0.05;
-        const noiseY = Math.cos(time * 0.4 + i * 2.13) * 0.05;
-        velocities[i].x += noiseX;
-        velocities[i].y += noiseY;
+        // Gentle noise drift
+        const noiseX = Math.sin(t * 0.4 + p.pulseOffset) * 0.012;
+        const noiseY = Math.cos(t * 0.3 + p.pulseOffset * 1.3) * 0.012;
+        p.vx += noiseX;
+        p.vy += noiseY;
 
-        // Damping
-        velocities[i].x *= 0.96;
-        velocities[i].y *= 0.96;
-
-        // Gentle return force toward original position
-        velocities[i].x += (basePositions[i].x - px) * RETURN_SPEED;
-        velocities[i].y += (basePositions[i].y - py) * RETURN_SPEED;
-
-        px += velocities[i].x;
-        py += velocities[i].y;
-
-        // Wrap around edges smoothly out of view
-        const margin = 100;
-        if (px > halfW + margin) {
-          px = -halfW - margin;
-          basePositions[i].x = px;
+        // Speed cap + damping
+        const speed = Math.sqrt(p.vx * p.vx + p.vy * p.vy);
+        const maxSpeed = SPEED_BASE * 3;
+        if (speed > maxSpeed) {
+          p.vx = (p.vx / speed) * maxSpeed;
+          p.vy = (p.vy / speed) * maxSpeed;
         }
-        if (px < -halfW - margin) {
-          px = halfW + margin;
-          basePositions[i].x = px;
-        }
-        if (py > halfH + margin) {
-          py = -halfH - margin;
-          basePositions[i].y = py;
-        }
-        if (py < -halfH - margin) {
-          py = halfH + margin;
-          basePositions[i].y = py;
-        }
+        p.vx *= 0.985;
+        p.vy *= 0.985;
 
-        posArr[ix] = px;
-        posArr[iy] = py;
+        p.x += p.vx * dt;
+        p.y += p.vy * dt;
+
+        // Wrap edges
+        if (p.x < -10) p.x = w + 10;
+        if (p.x > w + 10) p.x = -10;
+        if (p.y < -10) p.y = h + 10;
+        if (p.y > h + 10) p.y = -10;
       }
 
-      geometry.attributes.position.needsUpdate = true;
-      renderer.render(scene, camera);
+      // Draw connecting lines
+      for (let i = 0; i < particles.length; i++) {
+        for (let j = i + 1; j < particles.length; j++) {
+          const a = particles[i];
+          const b = particles[j];
+          const lx = a.x - b.x;
+          const ly = a.y - b.y;
+          const lineDist = Math.sqrt(lx * lx + ly * ly);
+          if (lineDist < MAX_DISTANCE) {
+            const alpha =
+              (1 - lineDist / MAX_DISTANCE) *
+              0.5 *
+              a.opacity *
+              b.opacity *
+              (dark ? 1 : 0.6);
+            g.strokeStyle = `rgba(${col.r},${col.g},${col.b},${alpha})`;
+            g.lineWidth = LINE_WIDTH;
+            g.beginPath();
+            g.moveTo(a.x, a.y);
+            g.lineTo(b.x, b.y);
+            g.stroke();
+          }
+        }
+      }
+
+      // Draw particles
+      for (const p of particles) {
+        // Subtle pulse
+        const pulse = 0.8 + 0.2 * Math.sin(t * 1.5 + p.pulseOffset);
+        const alpha = p.opacity * pulse * (dark ? 0.85 : 0.55);
+
+        // Glow
+        const glowSize = p.radius * 4;
+        const grd = g.createRadialGradient(p.x, p.y, 0, p.x, p.y, glowSize);
+        grd.addColorStop(0, `rgba(${col.r},${col.g},${col.b},${alpha})`);
+        grd.addColorStop(
+          0.4,
+          `rgba(${col.r},${col.g},${col.b},${alpha * 0.4})`,
+        );
+        grd.addColorStop(1, `rgba(${col.r},${col.g},${col.b},0)`);
+
+        g.beginPath();
+        g.arc(p.x, p.y, glowSize, 0, Math.PI * 2);
+        g.fillStyle = grd;
+        g.fill();
+
+        // Core dot
+        g.beginPath();
+        g.arc(p.x, p.y, p.radius * pulse, 0, Math.PI * 2);
+        g.fillStyle = `rgba(${col.r},${col.g},${col.b},${alpha})`;
+        g.fill();
+      }
     }
 
-    animate();
+    animId = requestAnimationFrame(draw);
 
-    // ── Cleanup ──
+    // ── Cleanup ──────────────────────────────────────────────
     return () => {
       cancelAnimationFrame(animId);
+      window.removeEventListener("resize", onResize);
       window.removeEventListener("mousemove", onMouseMove);
       window.removeEventListener("mouseleave", onMouseLeave);
-      window.removeEventListener("resize", onResize);
+      window.removeEventListener("touchmove", onTouchMove);
+      window.removeEventListener("touchend", onTouchEnd);
       document.removeEventListener("visibilitychange", onVisChange);
       observer.disconnect();
-      geometry.dispose();
-      material.dispose();
-      particleTexture.dispose();
-      renderer.dispose();
-      if (container.contains(renderer.domElement)) {
-        container.removeChild(renderer.domElement);
-      }
     };
   }, [particlesEnabled]);
 
   return (
-    <div
-      ref={containerRef}
+    <canvas
+      ref={canvasRef}
       style={{
         position: "fixed",
         top: 0,
