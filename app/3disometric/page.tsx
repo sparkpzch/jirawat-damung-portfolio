@@ -12,10 +12,24 @@ export default function IsometricPage() {
   const [loading, setLoading] = useState(true);
   const [progress, setProgress] = useState(0);
   const [error, setError] = useState<string | null>(null);
+  const [isMobile] = useState(() => {
+    if (typeof window === "undefined") return false;
+    return (
+      /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(
+        navigator.userAgent,
+      ) || window.innerWidth < 768
+    );
+  });
 
   useEffect(() => {
     const container = containerRef.current;
     if (!container) return;
+
+    // ── Mobile / GPU detection ──
+    const mobile =
+      /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(
+        navigator.userAgent,
+      ) || window.innerWidth < 768;
 
     // ── Theme ──
     const isDark = () => document.documentElement.classList.contains("dark");
@@ -36,28 +50,53 @@ export default function IsometricPage() {
     camera.position.set(5, 5, 5);
     camera.lookAt(0, 0, 0);
 
-    // ── Renderer ──
-    const renderer = new THREE.WebGLRenderer({
-      antialias: true,
-      alpha: false,
-    });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    // ── Renderer (with mobile-safe fallback) ──
+    let renderer: THREE.WebGLRenderer;
+    try {
+      renderer = new THREE.WebGLRenderer({
+        antialias: !mobile, // disable on mobile to save GPU memory
+        alpha: false,
+        powerPreference: mobile ? "low-power" : "high-performance",
+      });
+    } catch {
+      setError(
+        "Your browser could not create a WebGL context. Try closing other tabs or using a different browser.",
+      );
+      setLoading(false);
+      return;
+    }
+
+    // Lower pixel ratio on mobile to reduce GPU workload (~44 % less pixels)
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, mobile ? 1.5 : 2));
     renderer.setSize(container.clientWidth, container.clientHeight);
     renderer.shadowMap.enabled = true;
-    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    renderer.shadowMap.type = mobile
+      ? THREE.BasicShadowMap
+      : THREE.PCFSoftShadowMap;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 1.2;
     container.appendChild(renderer.domElement);
+
+    // ── Handle WebGL context loss (prevents silent crash / auto-reload) ──
+    const onContextLost = (e: Event) => {
+      e.preventDefault(); // prevent browser auto-reload
+      setError(
+        "The 3D renderer ran out of GPU memory. Try closing other apps or tabs and reload the page.",
+      );
+      setLoading(false);
+    };
+    renderer.domElement.addEventListener("webglcontextlost", onContextLost);
 
     // ── Lights ──
     const ambientLight = new THREE.AmbientLight(0xffffff, 0.6);
     scene.add(ambientLight);
 
+    const shadowSize = mobile ? 1024 : 2048;
     const directionalLight = new THREE.DirectionalLight(0xffffff, 1.5);
     directionalLight.position.set(5, 10, 7);
     directionalLight.castShadow = true;
-    directionalLight.shadow.mapSize.width = 2048;
-    directionalLight.shadow.mapSize.height = 2048;
+    directionalLight.shadow.mapSize.width = shadowSize;
+    directionalLight.shadow.mapSize.height = shadowSize;
     directionalLight.shadow.camera.near = 0.1;
     directionalLight.shadow.camera.far = 50;
     directionalLight.shadow.camera.left = -10;
@@ -157,7 +196,10 @@ export default function IsometricPage() {
       },
       (xhr) => {
         if (xhr.lengthComputable) {
-          setProgress(Math.round((xhr.loaded / xhr.total) * 100));
+          // Clamp to 100 — compressed responses can report loaded > total
+          setProgress(
+            Math.min(Math.round((xhr.loaded / xhr.total) * 100), 100),
+          );
         }
       },
       (err) => {
@@ -215,6 +257,10 @@ export default function IsometricPage() {
       window.removeEventListener("resize", onResize);
       observer.disconnect();
       controls.dispose();
+      renderer.domElement.removeEventListener(
+        "webglcontextlost",
+        onContextLost,
+      );
       renderer.dispose();
       if (container.contains(renderer.domElement)) {
         container.removeChild(renderer.domElement);
@@ -293,11 +339,23 @@ export default function IsometricPage() {
       {/* Controls hint */}
       {!loading && !error && (
         <div className="fixed bottom-6 left-1/2 -translate-x-1/2 z-20 rounded-xl border border-border bg-card-bg/90 backdrop-blur-md px-5 py-3 text-xs text-muted flex items-center gap-4 shadow-lg">
-          <span>🖱️ Drag to rotate</span>
-          <span className="w-px h-4 bg-border" />
-          <span>📌 Right-click to pan</span>
-          <span className="w-px h-4 bg-border" />
-          <span>🔍 Scroll to zoom</span>
+          {isMobile ? (
+            <>
+              <span>👆 Drag to rotate</span>
+              <span className="w-px h-4 bg-border" />
+              <span>✌️ Two-finger pan</span>
+              <span className="w-px h-4 bg-border" />
+              <span>🤏 Pinch to zoom</span>
+            </>
+          ) : (
+            <>
+              <span>🖱️ Drag to rotate</span>
+              <span className="w-px h-4 bg-border" />
+              <span>📌 Right-click to pan</span>
+              <span className="w-px h-4 bg-border" />
+              <span>🔍 Scroll to zoom</span>
+            </>
+          )}
         </div>
       )}
     </div>
