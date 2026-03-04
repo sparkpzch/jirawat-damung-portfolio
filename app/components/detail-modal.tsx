@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useCallback, useState } from "react";
+import { useEffect, useCallback, useState, useRef } from "react";
 
 interface DetailModalProps {
   isOpen: boolean;
@@ -56,23 +56,58 @@ function DetailModalContent({
   extraLinks,
 }: DetailModalProps) {
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
+  const touchStartX = useRef<number | null>(null);
+  const touchEndX = useRef<number | null>(null);
 
   // Determine the image list: prefer `images` array, fallback to single `image`
   const imageList = images && images.length > 0 ? images : image ? [image] : [];
   const hasMultipleImages = imageList.length > 1;
 
-  const goNext = (e: React.MouseEvent) => {
-    e.stopPropagation();
+  const goNextImage = () => {
     setCurrentImageIndex((prev) =>
       prev < imageList.length - 1 ? prev + 1 : 0,
     );
   };
 
-  const goPrev = (e: React.MouseEvent) => {
-    e.stopPropagation();
+  const goPrevImage = () => {
     setCurrentImageIndex((prev) =>
       prev > 0 ? prev - 1 : imageList.length - 1,
     );
+  };
+
+  const goNext = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    goNextImage();
+  };
+
+  const goPrev = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    goPrevImage();
+  };
+
+  // Touch / swipe handlers for mobile
+  const handleTouchStart = (e: React.TouchEvent) => {
+    touchStartX.current = e.touches[0].clientX;
+    touchEndX.current = null;
+  };
+
+  const handleTouchMove = (e: React.TouchEvent) => {
+    touchEndX.current = e.touches[0].clientX;
+  };
+
+  const handleTouchEnd = () => {
+    if (touchStartX.current === null || touchEndX.current === null) return;
+    const distance = touchStartX.current - touchEndX.current;
+    const minSwipeDistance = 50;
+    if (Math.abs(distance) >= minSwipeDistance) {
+      if (distance > 0) {
+        goNextImage(); // swipe left → next
+      } else {
+        goPrevImage(); // swipe right → prev
+      }
+    }
+    touchStartX.current = null;
+    touchEndX.current = null;
   };
 
   // Merge links and extraLinks
@@ -109,7 +144,12 @@ function DetailModalContent({
 
         {/* Image / Image Carousel */}
         {imageList.length > 0 && (
-          <div className="relative h-72 w-full overflow-hidden group">
+          <div
+            className="relative h-72 w-full overflow-hidden group"
+            onTouchStart={hasMultipleImages ? handleTouchStart : undefined}
+            onTouchMove={hasMultipleImages ? handleTouchMove : undefined}
+            onTouchEnd={hasMultipleImages ? handleTouchEnd : undefined}
+          >
             <Image
               src={imageList[currentImageIndex]}
               alt={`${title} - image ${currentImageIndex + 1}`}
@@ -124,7 +164,7 @@ function DetailModalContent({
                 {/* Previous arrow */}
                 <button
                   onClick={goPrev}
-                  className="absolute left-2 top-1/2 -translate-y-1/2 z-20 flex h-9 w-9 items-center justify-center rounded-full bg-black/50 text-white backdrop-blur-sm transition-all hover:bg-black/70 opacity-0 group-hover:opacity-100"
+                  className="absolute left-2 top-1/2 -translate-y-1/2 z-20 flex h-9 w-9 items-center justify-center rounded-full bg-black/50 text-white backdrop-blur-sm transition-all hover:bg-black/70 opacity-0 group-hover:opacity-100 max-sm:opacity-100"
                   aria-label="Previous image"
                 >
                   <svg
@@ -144,7 +184,7 @@ function DetailModalContent({
                 {/* Next arrow */}
                 <button
                   onClick={goNext}
-                  className="absolute right-2 top-1/2 -translate-y-1/2 z-20 flex h-9 w-9 items-center justify-center rounded-full bg-black/50 text-white backdrop-blur-sm transition-all hover:bg-black/70 opacity-0 group-hover:opacity-100"
+                  className="absolute right-2 top-1/2 -translate-y-1/2 z-20 flex h-9 w-9 items-center justify-center rounded-full bg-black/50 text-white backdrop-blur-sm transition-all hover:bg-black/70 opacity-0 group-hover:opacity-100 max-sm:opacity-100"
                   aria-label="Next image"
                 >
                   <svg
