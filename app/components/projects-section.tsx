@@ -46,7 +46,7 @@ function ProjectCard({
       {project.featured && (
         <div className="absolute top-4 right-4 z-20 pointer-events-none">
           <span className="inline-flex items-center gap-1.5 rounded-full bg-accent px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-white shadow-lg shadow-accent/40">
-            <span>✨</span> Interactive 3D
+            <span>✨</span> Interactive 3D - Experimental
           </span>
         </div>
       )}

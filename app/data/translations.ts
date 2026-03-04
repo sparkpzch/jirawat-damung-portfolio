@@ -113,7 +113,7 @@ const en: TranslationMap = {
     "Developed a simulation game designed to train nurses in critical medication selection and decision-making processes. I implemented core gameplay mechanics and UX/UI using Unity (C#) to ensure an interactive and effective learning experience.",
   "proj-8.title": "3D Isometric Room",
   "proj-8.description":
-    "Designed and modeled a detailed 3D isometric room scene using Blender and using MCP to help me design and model the room. Exported as GLB and built an interactive web viewer with Three.js featuring orbit controls for full 360° exploration.",
+    "Designed and modeled a detailed 3D isometric room scene using Blender and using MCP to help me design and model the room. Exported as GLB and built an interactive web viewer with Three.js featuring orbit controls",
 
   // ── Contact ──
   "contact.heading": "Contact",
