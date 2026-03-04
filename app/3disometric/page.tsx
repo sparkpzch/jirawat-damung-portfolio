@@ -59,10 +59,12 @@ export default function IsometricPage() {
         powerPreference: mobile ? "low-power" : "high-performance",
       });
     } catch {
-      setError(
-        "Your browser could not create a WebGL context. Try closing other tabs or using a different browser.",
-      );
-      setLoading(false);
+      queueMicrotask(() => {
+        setError(
+          "Your browser could not create a WebGL context. Try closing other tabs or using a different browser.",
+        );
+        setLoading(false);
+      });
       return;
     }
 
