@@ -41,6 +41,11 @@ export function ParticleBackground() {
     let animId: number;
     let paused = false;
 
+    // ── Fade-in state (prevents warp on resume) ──────────────
+    const FADE_DURATION = 600; // ms
+    let fadeStartTime = -1;
+    let globalAlpha = 0;
+
     // Mouse state
     const mouse = { x: -9999, y: -9999 };
 
@@ -134,6 +139,10 @@ export function ParticleBackground() {
       animId = requestAnimationFrame(draw);
       if (paused) return;
 
+      // Fade-in: ramp globalAlpha from 0 → 1 over FADE_DURATION
+      if (fadeStartTime < 0) fadeStartTime = now;
+      globalAlpha = Math.min(1, (now - fadeStartTime) / FADE_DURATION);
+
       const dt = Math.min((now - lastTime) / 16.67, 3); // normalise to 60fps
       lastTime = now;
 
@@ -200,7 +209,8 @@ export function ParticleBackground() {
               0.5 *
               a.opacity *
               b.opacity *
-              (dark ? 1 : 0.6);
+              (dark ? 1 : 0.6) *
+              globalAlpha;
             g.strokeStyle = `rgba(${col.r},${col.g},${col.b},${alpha})`;
             g.lineWidth = LINE_WIDTH;
             g.beginPath();
@@ -215,7 +225,7 @@ export function ParticleBackground() {
       for (const p of particles) {
         // Subtle pulse
         const pulse = 0.8 + 0.2 * Math.sin(t * 1.5 + p.pulseOffset);
-        const alpha = p.opacity * pulse * (dark ? 0.85 : 0.55);
+        const alpha = p.opacity * pulse * (dark ? 0.85 : 0.55) * globalAlpha;
 
         // Glow
         const glowSize = p.radius * 4;

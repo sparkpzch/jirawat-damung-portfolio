@@ -142,6 +142,7 @@ export const projects: Project[] = [
     description:
       'Programmed a Roblox simulation to educate users on the "Run Hide Fight" active shooter response strategy. Won 9 awards, 8 awards from adPeople 2024 and 1 from AdFest 2025 and engaged 256,000+ participants. Utilized Lua scripting to gamify complex safety protocols making them accessible and engaging for a wide audience.',
     image: "/images/project-school-of-survival.png",
+    images: ["/images/project-school-of-survival.png", "/images/Prize.png"],
     tags: ["Lua", "Roblox"],
     info: "https://yoorodwittaya.com/",
     github: "",
@@ -218,6 +219,7 @@ export const experiences: Experience[] = [
       "Engineered an immersive Roblox (Lua) simulation for active shooter response education in collaboration with Dentsu. Won 9 awards and engaged 256,000+ participants.",
     tags: ["Lua", "Roblox"],
     image: "/images/project-school-of-survival.png",
+    images: ["/images/project-school-of-survival.png", "/images/Prize.png"],
     award: "🏆 Most Played Project — 256K+ Participants",
     prizeLinks: [
       {
