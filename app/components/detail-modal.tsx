@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useCallback } from "react";
+import { useEffect, useCallback, useState } from "react";
 
 interface DetailModalProps {
   isOpen: boolean;
@@ -9,21 +9,17 @@ interface DetailModalProps {
   title: string;
   subtitle?: string;
   image?: string;
+  images?: string[];
   description: string;
   tags: string[];
   period?: string;
   links?: { label: string; href: string }[];
+  extraLinks?: { label: string; href: string }[];
 }
 
-export function DetailModal({
-  isOpen,
-  onClose,
-  title,
-  image,
-  description,
-  tags,
-  links,
-}: DetailModalProps) {
+export function DetailModal(props: DetailModalProps) {
+  const { isOpen, onClose } = props;
+
   const handleEsc = useCallback(
     (e: KeyboardEvent) => {
       if (e.key === "Escape") onClose();
@@ -43,6 +39,44 @@ export function DetailModal({
   }, [isOpen, handleEsc]);
 
   if (!isOpen) return null;
+
+  // Render inner content as a separate component so useState resets on each mount
+  return <DetailModalContent {...props} />;
+}
+
+/* ─── Inner content — remounts each time the modal opens, resetting all state ─── */
+function DetailModalContent({
+  onClose,
+  title,
+  image,
+  images,
+  description,
+  tags,
+  links,
+  extraLinks,
+}: DetailModalProps) {
+  const [currentImageIndex, setCurrentImageIndex] = useState(0);
+
+  // Determine the image list: prefer `images` array, fallback to single `image`
+  const imageList = images && images.length > 0 ? images : image ? [image] : [];
+  const hasMultipleImages = imageList.length > 1;
+
+  const goNext = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    setCurrentImageIndex((prev) =>
+      prev < imageList.length - 1 ? prev + 1 : 0,
+    );
+  };
+
+  const goPrev = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    setCurrentImageIndex((prev) =>
+      prev > 0 ? prev - 1 : imageList.length - 1,
+    );
+  };
+
+  // Merge links and extraLinks
+  const allLinks = [...(links ?? []), ...(extraLinks ?? [])];
 
   return (
     <div
@@ -73,16 +107,85 @@ export function DetailModal({
           </svg>
         </button>
 
-        {/* Image */}
-        {image && (
-          <div className="relative h-52 w-full overflow-hidden">
+        {/* Image / Image Carousel */}
+        {imageList.length > 0 && (
+          <div className="relative h-72 w-full overflow-hidden group">
             <Image
-              src={image}
-              alt={title}
+              src={imageList[currentImageIndex]}
+              alt={`${title} - image ${currentImageIndex + 1}`}
               fill
               sizes="(max-width: 640px) 100vw, 512px"
-              className="object-cover"
+              className="object-cover transition-opacity duration-300"
             />
+
+            {/* Navigation arrows (only when multiple images) */}
+            {hasMultipleImages && (
+              <>
+                {/* Previous arrow */}
+                <button
+                  onClick={goPrev}
+                  className="absolute left-2 top-1/2 -translate-y-1/2 z-20 flex h-9 w-9 items-center justify-center rounded-full bg-black/50 text-white backdrop-blur-sm transition-all hover:bg-black/70 opacity-0 group-hover:opacity-100"
+                  aria-label="Previous image"
+                >
+                  <svg
+                    width="18"
+                    height="18"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2.5"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  >
+                    <path d="M15 18l-6-6 6-6" />
+                  </svg>
+                </button>
+
+                {/* Next arrow */}
+                <button
+                  onClick={goNext}
+                  className="absolute right-2 top-1/2 -translate-y-1/2 z-20 flex h-9 w-9 items-center justify-center rounded-full bg-black/50 text-white backdrop-blur-sm transition-all hover:bg-black/70 opacity-0 group-hover:opacity-100"
+                  aria-label="Next image"
+                >
+                  <svg
+                    width="18"
+                    height="18"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2.5"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  >
+                    <path d="M9 18l6-6-6-6" />
+                  </svg>
+                </button>
+
+                {/* Dot indicators */}
+                <div className="absolute bottom-3 left-1/2 -translate-x-1/2 z-20 flex gap-1.5">
+                  {imageList.map((_, idx) => (
+                    <button
+                      key={idx}
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        setCurrentImageIndex(idx);
+                      }}
+                      className={`h-2 w-2 rounded-full transition-all ${
+                        idx === currentImageIndex
+                          ? "bg-white w-4"
+                          : "bg-white/50 hover:bg-white/80"
+                      }`}
+                      aria-label={`Go to image ${idx + 1}`}
+                    />
+                  ))}
+                </div>
+
+                {/* Image counter */}
+                <div className="absolute top-3 left-3 z-20 rounded-full bg-black/50 px-2.5 py-1 text-xs font-medium text-white backdrop-blur-sm">
+                  {currentImageIndex + 1} / {imageList.length}
+                </div>
+              </>
+            )}
           </div>
         )}
 
@@ -110,32 +213,41 @@ export function DetailModal({
           {/* Description */}
           <p className="mt-4 text-base leading-7 text-muted">{description}</p>
 
-          {/* Visit button(s) */}
-          {links && links.length > 0 && (
+          {/* Visit button(s) — includes links + extraLinks */}
+          {allLinks.length > 0 && (
             <div className="mt-6 flex flex-wrap gap-3">
-              {links.map((link) => (
-                <a
-                  key={link.href}
-                  href={link.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-lg bg-accent px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-accent/90"
-                >
-                  {link.label}
-                  <svg
-                    width="14"
-                    height="14"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
+              {allLinks.map((link) => {
+                // Prize links get a different style (gold/amber)
+                const isPrize = extraLinks?.some((el) => el.href === link.href);
+                return (
+                  <a
+                    key={link.href}
+                    href={link.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={`inline-flex items-center gap-2 rounded-lg px-5 py-2.5 text-sm font-medium transition-colors ${
+                      isPrize
+                        ? "bg-linear-to-r from-amber-500 via-yellow-400 to-amber-500 text-amber-950 hover:from-amber-600 hover:via-yellow-500 hover:to-amber-600 shadow-md shadow-amber-500/20"
+                        : "bg-accent text-white hover:bg-accent/90"
+                    }`}
                   >
-                    <path d="M7 17L17 7M7 7h10v10" />
-                  </svg>
-                </a>
-              ))}
+                    {isPrize && <span className="text-base">🏆</span>}
+                    {link.label}
+                    <svg
+                      width="14"
+                      height="14"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    >
+                      <path d="M7 17L17 7M7 7h10v10" />
+                    </svg>
+                  </a>
+                );
+              })}
             </div>
           )}
         </div>

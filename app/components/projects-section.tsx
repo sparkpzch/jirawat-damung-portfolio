@@ -143,10 +143,12 @@ export function ProjectsSection() {
   };
 
   const handleEdit = (project: Project) => {
+    // eslint-disable-next-line @typescript-eslint/no-unused-vars
+    const { images: _images, prizeLinks: _prizeLinks, ...rest } = project;
     setAdminForm({
       open: true,
       initial: {
-        ...project,
+        ...rest,
         tags: project.tags.join(", "),
         github: project.github ?? "",
         info: project.info ?? "",
@@ -209,6 +211,7 @@ export function ProjectsSection() {
             : ""
         }
         image={selected?.image ?? ""}
+        images={selected?.images}
         description={
           selected
             ? locale === "en"
@@ -230,6 +233,7 @@ export function ProjectsSection() {
               ]
             : []),
         ]}
+        extraLinks={selected?.prizeLinks}
       />
 
       {/* Admin form modal */}

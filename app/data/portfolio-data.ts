@@ -3,10 +3,12 @@ export interface Project {
   title: string;
   description: string;
   image: string;
+  images?: string[];
   tags: string[];
   github?: string;
   info?: string;
   featured?: boolean;
+  prizeLinks?: { label: string; href: string }[];
 }
 
 export interface Experience {
@@ -17,7 +19,9 @@ export interface Experience {
   description: string;
   tags: string[];
   image: string;
+  images?: string[];
   award?: string;
+  prizeLinks?: { label: string; href: string }[];
 }
 
 export const navLinks = [
@@ -141,6 +145,16 @@ export const projects: Project[] = [
     tags: ["Lua", "Roblox"],
     info: "https://yoorodwittaya.com/",
     github: "",
+    prizeLinks: [
+      {
+        label: "AdPeople2024",
+        href: "https://bu.ac.th/en/featured-stories/1645",
+      },
+      {
+        label: "AdFest2025",
+        href: "https://www.facebook.com/share/p/1CMkdwJfr7/",
+      },
+    ],
   },
   {
     id: "proj-4",
@@ -148,6 +162,7 @@ export const projects: Project[] = [
     description:
       "Achieved Global 3rd Place for advanced Prompt Engineering skills in controlling Large Language Models (LLMs). Successfully utilized AI to generate precise procedural content, demonstrating the ability to guide AI behavior for specific design goals.",
     image: "/images/project-chatgpt4pcg.png",
+    images: ["/images/project-chatgpt4pcg.png", "/images/IEEE2.png"],
     tags: ["Python", "Large Language Models"],
     info: "https://chatgpt4pcg.github.io/",
     github: "",
@@ -191,6 +206,7 @@ export const experiences: Experience[] = [
       "Ranked 3rd worldwide among international researchers in the IEEE ChatGPT4PCG Competition. Demonstrated advanced prompt engineering skills to control Large Language Models for precise procedural content generation.",
     tags: ["Python", "Large Language Models"],
     image: "/images/project-chatgpt4pcg.png",
+    images: ["/images/project-chatgpt4pcg.png", "/images/IEEE2.png"],
     award: "🥉 Global 3rd Place — Among International Researchers",
   },
   {
@@ -203,6 +219,16 @@ export const experiences: Experience[] = [
     tags: ["Lua", "Roblox"],
     image: "/images/project-school-of-survival.png",
     award: "🏆 Most Played Project — 256K+ Participants",
+    prizeLinks: [
+      {
+        label: "AdPeople2024",
+        href: "https://bu.ac.th/en/featured-stories/1645",
+      },
+      {
+        label: "AdFest2025",
+        href: "https://www.facebook.com/share/p/1CMkdwJfr7/",
+      },
+    ],
   },
   {
     id: "exp-3",

@@ -171,10 +171,12 @@ export function ExperienceSection() {
   };
 
   const handleEdit = (exp: Experience) => {
+    // eslint-disable-next-line @typescript-eslint/no-unused-vars
+    const { images: _images, prizeLinks: _prizeLinks, ...rest } = exp;
     setAdminForm({
       open: true,
       initial: {
-        ...exp,
+        ...rest,
         tags: exp.tags.join(", "),
         award: exp.award ?? "",
       },
@@ -239,6 +241,7 @@ export function ExperienceSection() {
             : undefined
         }
         image={selected?.image ?? ""}
+        images={selected?.images}
         description={
           selected
             ? locale === "en"
@@ -255,6 +258,7 @@ export function ExperienceSection() {
             : undefined
         }
         links={selected ? findProjectLinks(selected) : []}
+        extraLinks={selected?.prizeLinks}
       />
 
       {/* Admin form modal */}
