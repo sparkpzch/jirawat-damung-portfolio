@@ -56,8 +56,13 @@ function DetailModalContent({
   extraLinks,
 }: DetailModalProps) {
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
+
+  // ── Drag gesture state ──
+  const [dragDeltaX, setDragDeltaX] = useState(0);
+  const [isDragging, setIsDragging] = useState(false);
   const touchStartX = useRef<number | null>(null);
-  const touchEndX = useRef<number | null>(null);
+  const touchStartY = useRef<number | null>(null);
+  const isHorizontalDrag = useRef<boolean | null>(null); // lock direction
 
   // Determine the image list: prefer `images` array, fallback to single `image`
   const imageList = images && images.length > 0 ? images : image ? [image] : [];
@@ -85,29 +90,51 @@ function DetailModalContent({
     goPrevImage();
   };
 
-  // Touch / swipe handlers for mobile
+  // ── Hold-to-drag touch handlers ──
   const handleTouchStart = (e: React.TouchEvent) => {
     touchStartX.current = e.touches[0].clientX;
-    touchEndX.current = null;
+    touchStartY.current = e.touches[0].clientY;
+    isHorizontalDrag.current = null; // reset direction lock
+    setIsDragging(true);
+    setDragDeltaX(0);
   };
 
   const handleTouchMove = (e: React.TouchEvent) => {
-    touchEndX.current = e.touches[0].clientX;
+    if (touchStartX.current === null || touchStartY.current === null) return;
+
+    const currentX = e.touches[0].clientX;
+    const currentY = e.touches[0].clientY;
+    const diffX = currentX - touchStartX.current;
+    const diffY = currentY - touchStartY.current;
+
+    // Lock direction on first significant movement
+    if (isHorizontalDrag.current === null) {
+      if (Math.abs(diffX) > 5 || Math.abs(diffY) > 5) {
+        isHorizontalDrag.current = Math.abs(diffX) > Math.abs(diffY);
+      }
+    }
+
+    // Only drag horizontally; let vertical scroll through
+    if (isHorizontalDrag.current) {
+      e.preventDefault(); // prevent vertical scroll while dragging image
+      setDragDeltaX(diffX);
+    }
   };
 
   const handleTouchEnd = () => {
-    if (touchStartX.current === null || touchEndX.current === null) return;
-    const distance = touchStartX.current - touchEndX.current;
     const minSwipeDistance = 50;
-    if (Math.abs(distance) >= minSwipeDistance) {
-      if (distance > 0) {
-        goNextImage(); // swipe left → next
+    if (Math.abs(dragDeltaX) >= minSwipeDistance && isHorizontalDrag.current) {
+      if (dragDeltaX < 0) {
+        goNextImage(); // dragged left → next
       } else {
-        goPrevImage(); // swipe right → prev
+        goPrevImage(); // dragged right → prev
       }
     }
+    setIsDragging(false);
+    setDragDeltaX(0);
     touchStartX.current = null;
-    touchEndX.current = null;
+    touchStartY.current = null;
+    isHorizontalDrag.current = null;
   };
 
   // Merge links and extraLinks
@@ -123,7 +150,7 @@ function DetailModalContent({
 
       {/* Modal Card */}
       <div
-        className="relative z-10 w-full max-w-lg overflow-hidden rounded-2xl border border-border bg-background shadow-2xl animate-modal-in"
+        className="relative z-10 w-full max-w-lg max-h-[90dvh] flex flex-col overflow-hidden rounded-2xl border border-border bg-background shadow-2xl animate-modal-in"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Close button */}
@@ -145,18 +172,26 @@ function DetailModalContent({
         {/* Image / Image Carousel */}
         {imageList.length > 0 && (
           <div
-            className="relative h-72 w-full overflow-hidden group"
+            className="relative h-48 sm:h-72 w-full overflow-hidden group shrink-0"
             onTouchStart={hasMultipleImages ? handleTouchStart : undefined}
             onTouchMove={hasMultipleImages ? handleTouchMove : undefined}
             onTouchEnd={hasMultipleImages ? handleTouchEnd : undefined}
           >
-            <Image
-              src={imageList[currentImageIndex]}
-              alt={`${title} - image ${currentImageIndex + 1}`}
-              fill
-              sizes="(max-width: 640px) 100vw, 512px"
-              className="object-cover transition-opacity duration-300"
-            />
+            <div
+              className={`relative h-full w-full ${
+                isDragging ? "" : "transition-transform duration-300 ease-out"
+              }`}
+              style={{ transform: `translateX(${dragDeltaX}px)` }}
+            >
+              <Image
+                src={imageList[currentImageIndex]}
+                alt={`${title} - image ${currentImageIndex + 1}`}
+                fill
+                sizes="(max-width: 640px) 100vw, 512px"
+                className="object-cover select-none pointer-events-none"
+                draggable={false}
+              />
+            </div>
 
             {/* Navigation arrows (only when multiple images) */}
             {hasMultipleImages && (
@@ -230,7 +265,7 @@ function DetailModalContent({
         )}
 
         {/* Content: Title → Tags → Description → Visit */}
-        <div className="px-6 pb-6 pt-6 sm:px-8">
+        <div className="px-4 pb-4 pt-4 sm:px-8 sm:pb-6 sm:pt-6 overflow-y-auto">
           {/* Title */}
           <h3 className="pr-8 text-2xl font-semibold tracking-tight">
             {title}
