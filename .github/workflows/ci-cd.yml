@@ -296,5 +296,15 @@ jobs:
       - name: Run yarn audit
         run: yarn audit --level high || true
 
-      - name: Run yarn audit (production only)
-        run: yarn audit --level critical --groups dependencies
+      - name: Run yarn audit (production only, fail on critical)
+        run: |
+          set +e
+          yarn audit --level critical --groups dependencies
+          AUDIT_EXIT=$?
+          # yarn audit exit code is a bitmask: 1=Low, 2=Moderate, 4=High, 8=Critical
+          # Fail only if the critical bit (8) is set
+          if [ $(( AUDIT_EXIT & 8 )) -ne 0 ]; then
+            echo "❌ Critical vulnerability found in production dependencies!"
+            exit 1
+          fi
+          echo "✅ No critical vulnerabilities found (exit code: $AUDIT_EXIT)"
