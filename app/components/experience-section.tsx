@@ -66,6 +66,11 @@ function ExperienceCard({
 
   return (
     <div className="relative">
+      {/* Timeline dot */}
+      <div
+        aria-hidden="true"
+        className="absolute -left-[23px] top-5 z-10 h-2.5 w-2.5 rounded-full border-2 border-accent/60 bg-background"
+      />
       <AdminCardActions onEdit={onEdit} onDelete={onDelete} />
       <div
         ref={cardRef}
@@ -171,7 +176,12 @@ export function ExperienceSection() {
           </h2>
         </AnimateOnScroll>
 
-        <div className="flex flex-col gap-3">
+        <div className="relative flex flex-col gap-3 pl-8">
+          {/* Timeline vertical line */}
+          <div
+            aria-hidden="true"
+            className="absolute left-[14px] top-4 bottom-4 w-px bg-gradient-to-b from-transparent via-accent/30 to-transparent"
+          />
           {experiences.map((exp, i) => (
             <AnimateOnScroll key={exp.id} animation="fade-up" delay={i * 60}>
               <ExperienceCard

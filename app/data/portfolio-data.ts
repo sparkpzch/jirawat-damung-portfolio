@@ -27,8 +27,8 @@ export interface Experience {
 export const navLinks = [
   { label: "About", targetId: "about" },
   { label: "Experience", targetId: "experience" },
-  { label: "Skills", targetId: "skills" },
   { label: "Projects", targetId: "projects" },
+  { label: "Skills", targetId: "skills" },
   { label: "Contact", targetId: "contact" },
 ];
 

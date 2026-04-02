@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
+import Script from "next/script";
 import "./globals.css";
 import { LanguageProvider } from "./components/language-context";
 import { ParticleProvider } from "./components/particle-context";
@@ -40,7 +41,11 @@ export default function RootLayout({
   return (
     <html lang="en" className="scroll-smooth" suppressHydrationWarning>
       <head>
-        <script dangerouslySetInnerHTML={{ __html: initScript }} />
+        <Script
+          id="theme-lang-init"
+          strategy="beforeInteractive"
+          dangerouslySetInnerHTML={{ __html: initScript }}
+        />
       </head>
       <body
         className={`${inter.variable} antialiased transition-colors duration-300`}
