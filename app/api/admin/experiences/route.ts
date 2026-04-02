@@ -35,7 +35,10 @@ async function writeExperiences(experiences: Record<string, unknown>[]) {
 }
 
 // GET /api/admin/experiences — list all experiences
-export async function GET() {
+export async function GET(request: Request) {
+  const denied = checkAdminAuth(request);
+  if (denied) return denied;
+
   const experiences = await readExperiences();
   return NextResponse.json(experiences);
 }

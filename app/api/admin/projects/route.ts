@@ -36,7 +36,10 @@ async function writeProjects(projects: Record<string, unknown>[]) {
 }
 
 // GET /api/admin/projects — list all projects
-export async function GET() {
+export async function GET(request: Request) {
+  const denied = checkAdminAuth(request);
+  if (denied) return denied;
+
   const projects = await readProjects();
   return NextResponse.json(projects);
 }
