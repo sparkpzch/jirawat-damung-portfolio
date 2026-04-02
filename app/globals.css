@@ -1,27 +1,31 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #0a0a0a;
-  --muted: #717182;
+  --background: #f8fafc;
+  --foreground: #0f172a;
+  --muted: #64748b;
   --accent: #6d28d9;
-  --border: rgba(0, 0, 0, 0.1);
+  --accent-light: #8b5cf6;
+  --border: rgba(15, 23, 42, 0.08);
   --card-bg: #ffffff;
-  --tag-bg: #eceef2;
-  --section-bg: rgba(216, 218, 223, 0.3);
-  --projects-bg: rgba(113, 113, 130, 0.3);
+  --tag-bg: #f1f5f9;
+  --section-bg: transparent;
+  --projects-bg: transparent;
+  --spotlight: rgba(109, 40, 217, 0.06);
 }
 
 .dark {
-  --background: #0f0f14;
-  --foreground: #e4e4e7;
-  --muted: #a1a1aa;
+  --background: #0a0a0f;
+  --foreground: #e2e8f0;
+  --muted: #94a3b8;
   --accent: #c4b5fd;
-  --border: rgba(255, 255, 255, 0.1);
-  --card-bg: #1a1a22;
-  --tag-bg: #27272a;
-  --section-bg: rgba(39, 39, 42, 0.5);
-  --projects-bg: rgba(39, 39, 42, 0.5);
+  --accent-light: #a78bfa;
+  --border: rgba(148, 163, 184, 0.1);
+  --card-bg: #111118;
+  --tag-bg: #1e1e2a;
+  --section-bg: transparent;
+  --projects-bg: transparent;
+  --spotlight: rgba(196, 181, 253, 0.07);
 }
 
 @theme inline {
@@ -29,6 +33,7 @@
   --color-foreground: var(--foreground);
   --color-muted: var(--muted);
   --color-accent: var(--accent);
+  --color-accent-light: var(--accent-light);
   --color-border: var(--border);
   --color-card-bg: var(--card-bg);
   --color-tag-bg: var(--tag-bg);
@@ -47,12 +52,27 @@ body {
   font-family: var(--font-inter), Arial, Helvetica, sans-serif;
 }
 
+/* ─── Selection ─── */
+::selection {
+  background-color: var(--accent);
+  color: white;
+}
+
+/* ─── Mouse Spotlight (Brittany Chiang effect) ─── */
+.mouse-spotlight {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  transition: opacity 0.3s;
+}
+
 /* ─── Animations ─── */
 
 @keyframes fade-up {
   from {
     opacity: 0;
-    transform: translateY(30px);
+    transform: translateY(20px);
   }
   to {
     opacity: 1;
@@ -63,7 +83,7 @@ body {
 @keyframes slide-left {
   from {
     opacity: 0;
-    transform: translateX(-30px);
+    transform: translateX(-20px);
   }
   to {
     opacity: 1;
@@ -74,7 +94,7 @@ body {
 @keyframes slide-right {
   from {
     opacity: 0;
-    transform: translateX(30px);
+    transform: translateX(20px);
   }
   to {
     opacity: 1;
@@ -88,18 +108,18 @@ body {
     transform: translateY(0);
   }
   50% {
-    transform: translateY(-8px);
+    transform: translateY(-6px);
   }
 }
 
 .animate-fade-up {
-  animation: fade-up 0.6s ease-out both;
+  animation: fade-up 0.5s ease-out both;
 }
 .animate-slide-left {
-  animation: slide-left 0.6s ease-out both;
+  animation: slide-left 0.5s ease-out both;
 }
 .animate-slide-right {
-  animation: slide-right 0.6s ease-out both;
+  animation: slide-right 0.5s ease-out both;
 }
 .animate-float {
   animation: float 3s ease-in-out infinite;
@@ -114,6 +134,84 @@ body {
 .hover-lift:hover {
   transform: translateY(-4px);
   box-shadow: 0 12px 40px rgba(0, 0, 0, 0.08);
+}
+
+/* ─── Spotlight Card ─── */
+.spotlight-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 0.75rem;
+  border: 1px solid var(--border);
+  background: var(--card-bg);
+  transition: all 0.3s ease;
+}
+
+.spotlight-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  background: radial-gradient(
+    600px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+    var(--spotlight),
+    transparent 40%
+  );
+  transition: opacity 0.3s ease;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.spotlight-card:hover::before {
+  opacity: 1;
+}
+
+.spotlight-card:hover {
+  border-color: var(--accent);
+  border-color: color-mix(in srgb, var(--accent) 40%, transparent);
+}
+
+.spotlight-card > * {
+  position: relative;
+  z-index: 2;
+}
+
+/* ─── Nav indicator ─── */
+.nav-indicator {
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.nav-link {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.75rem 0;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  transition: color 0.25s ease;
+}
+
+.nav-link:hover {
+  color: var(--foreground);
+}
+
+.nav-link.active {
+  color: var(--foreground);
+}
+
+.nav-line {
+  width: 2rem;
+  height: 1px;
+  background: var(--muted);
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.nav-link:hover .nav-line,
+.nav-link.active .nav-line {
+  width: 4rem;
+  background: var(--foreground);
 }
 
 /* ─── Modal ─── */
@@ -179,4 +277,23 @@ body {
 .award-card-glow {
   background: var(--card-bg);
   animation: award-glow-pulse 3s ease-in-out infinite;
+}
+
+/* ─── Section spacing for scroll targets ─── */
+section[id] {
+  scroll-margin-top: 6rem;
+}
+
+/* ─── Subtle grain texture overlay ─── */
+.grain-overlay {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  opacity: 0.02;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+}
+
+.dark .grain-overlay {
+  opacity: 0.03;
 }

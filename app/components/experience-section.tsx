@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useRef, type MouseEvent } from "react";
 import Image from "next/image";
 import { AnimateOnScroll } from "./animate-on-scroll";
 import { DetailModal } from "./detail-modal";
@@ -15,7 +15,6 @@ import { useLanguage } from "./language-context";
 
 /* ─── Find a matching project for an experience entry ─── */
 function findProjectLinks(exp: Experience) {
-  // Match by shared image path or overlapping title keywords
   const match = projects.find(
     (p) =>
       p.image === exp.image ||
@@ -28,11 +27,9 @@ function findProjectLinks(exp: Experience) {
   return links;
 }
 
-/* ─── Single Timeline Entry ─── */
-function TimelineEntry({
+/* ─── Single Experience Card (spotlight hover) ─── */
+function ExperienceCard({
   exp,
-  isLast,
-  index,
   onSelect,
   onEdit,
   onDelete,
@@ -40,16 +37,14 @@ function TimelineEntry({
   locale,
 }: {
   exp: Experience;
-  isLast: boolean;
-  index: number;
   onSelect: () => void;
   onEdit: () => void;
   onDelete: () => void;
   t: (key: string) => string;
   locale: string;
 }) {
+  const cardRef = useRef<HTMLDivElement>(null);
   const id = exp.id.replace("exp-", "");
-  // English uses raw JSON (admin-editable), Thai uses translations
   const title = locale === "en" ? exp.title : t(`exp-${id}.title`);
   const org = locale === "en" ? exp.org : t(`exp-${id}.org`);
   const period = locale === "en" ? exp.period : t(`exp-${id}.period`);
@@ -60,96 +55,80 @@ function TimelineEntry({
       ? exp.award
       : t(`exp-${id}.award`)
     : undefined;
-  const isEven = index % 2 === 0;
+
+  const handleMouseMove = (e: MouseEvent) => {
+    const el = cardRef.current;
+    if (!el) return;
+    const rect = el.getBoundingClientRect();
+    el.style.setProperty("--mouse-x", `${e.clientX - rect.left}px`);
+    el.style.setProperty("--mouse-y", `${e.clientY - rect.top}px`);
+  };
 
   return (
-    <div className="relative flex gap-6">
-      {/* Timeline rail */}
-      <div className="flex flex-col items-center">
-        {/* Dot — golden for awarded entries */}
-        <div
-          className={`relative z-10 flex h-5 w-5 shrink-0 items-center justify-center rounded-full border-2 shadow-sm ${
-            exp.award
-              ? "border-amber-400 bg-amber-400/20 shadow-amber-400/30"
-              : "border-accent bg-background shadow-accent/20"
-          }`}
-        >
-          <div
-            className={`h-2.5 w-2.5 rounded-full ${
-              exp.award ? "bg-amber-400" : "bg-accent"
-            }`}
-          />
-        </div>
-        {/* Line */}
-        {!isLast && <div className="w-0.5 flex-1 bg-border" />}
-      </div>
+    <div className="relative">
+      <AdminCardActions onEdit={onEdit} onDelete={onDelete} />
+      <div
+        ref={cardRef}
+        onMouseMove={handleMouseMove}
+        onClick={onSelect}
+        className={`spotlight-card group cursor-pointer rounded-xl p-5 transition-all ${
+          exp.award
+            ? "border-amber-400/30 shadow-sm shadow-amber-400/10 hover:border-amber-400/50 award-card-glow"
+            : ""
+        }`}
+      >
+        <div className="flex gap-5">
+          {/* Date column */}
+          <div className="w-28 shrink-0 pt-0.5">
+            <span className="text-xs font-medium uppercase tracking-wide text-muted">
+              {period}
+            </span>
+          </div>
 
-      {/* Content */}
-      <div className={`pb-12 ${isLast ? "pb-0" : ""} flex-1`}>
-        {/* Date badge */}
-        <span className="inline-block rounded-full bg-tag-bg px-3 py-1 text-xs font-medium text-accent">
-          {period}
-        </span>
+          {/* Content */}
+          <div className="flex-1 min-w-0">
+            <h3 className="text-sm font-semibold leading-snug text-foreground group-hover:text-accent transition-colors">
+              {title}
+            </h3>
+            <p className="mt-0.5 text-xs font-medium text-accent/80">{org}</p>
+            <p className="mt-2 text-sm leading-relaxed text-muted line-clamp-3">
+              {description}
+            </p>
 
-        {/* Card — clickable */}
-        <div className="relative">
-          <AdminCardActions onEdit={onEdit} onDelete={onDelete} />
-          <button
-            onClick={onSelect}
-            className={`group mt-3 block w-full cursor-pointer overflow-hidden rounded-2xl border text-left transition-all hover:shadow-lg ${
-              exp.award
-                ? "border-amber-400/50 shadow-md shadow-amber-400/10 hover:border-amber-400/70 hover:shadow-amber-400/20 award-card-glow"
-                : "border-border bg-card-bg hover:border-accent/40 hover:shadow-accent/5"
-            }`}
-          >
-            {/* Image — scroll-revealed */}
-            <AnimateOnScroll
-              animation={isEven ? "slide-left" : "slide-right"}
-              delay={100}
-            >
-              <div className="relative h-44 w-full overflow-hidden sm:h-52">
-                <Image
-                  src={exp.image}
-                  alt={exp.title}
-                  fill
-                  sizes="(max-width: 768px) 100vw, 600px"
-                  className="object-cover transition-transform duration-500 group-hover:scale-105"
-                />
-                <div className="absolute inset-0 bg-linear-to-t from-card-bg/60 to-transparent" />
-                {/* Award badge overlay */}
-                {award && (
-                  <div className="absolute top-3 right-3 z-10">
-                    <span className="award-badge inline-flex items-center gap-1.5 rounded-full bg-linear-to-r from-amber-500 via-yellow-400 to-amber-500 px-3.5 py-1.5 text-xs font-bold text-amber-950 shadow-lg shadow-amber-500/30">
-                      {award}
-                    </span>
-                  </div>
-                )}
+            {/* Award */}
+            {award && (
+              <div className="mt-3">
+                <span className="award-badge inline-flex items-center gap-1.5 rounded-full bg-linear-to-r from-amber-500 via-yellow-400 to-amber-500 px-3 py-1 text-[11px] font-bold text-amber-950 shadow-sm">
+                  {award}
+                </span>
               </div>
-            </AnimateOnScroll>
+            )}
 
-            {/* Text */}
-            <div className="space-y-2 p-5">
-              <h3 className="text-lg font-semibold leading-snug tracking-tight">
-                {title}
-              </h3>
-              <p className="text-sm font-medium text-accent">{org}</p>
-              <p className="text-sm leading-6 text-muted line-clamp-2">
-                {description}
-              </p>
-              {exp.tags.length > 0 && (
-                <div className="flex flex-wrap gap-1.5 pt-1">
-                  {exp.tags.map((tag) => (
-                    <span
-                      key={tag}
-                      className="rounded-md border border-border px-2 py-0.5 text-xs font-medium"
-                    >
-                      {tag}
-                    </span>
-                  ))}
-                </div>
-              )}
-            </div>
-          </button>
+            {/* Tags */}
+            {exp.tags.length > 0 && (
+              <div className="mt-3 flex flex-wrap gap-1.5">
+                {exp.tags.map((tag) => (
+                  <span
+                    key={tag}
+                    className="rounded-full bg-accent/10 px-2.5 py-0.5 text-[11px] font-medium text-accent"
+                  >
+                    {tag}
+                  </span>
+                ))}
+              </div>
+            )}
+          </div>
+
+          {/* Thumbnail */}
+          <div className="relative hidden h-16 w-24 shrink-0 overflow-hidden rounded-lg sm:block">
+            <Image
+              src={exp.image}
+              alt={exp.title}
+              fill
+              sizes="96px"
+              className="object-cover transition-transform duration-300 group-hover:scale-110"
+            />
+          </div>
         </div>
       </div>
     </div>
@@ -185,23 +164,18 @@ export function ExperienceSection() {
 
   return (
     <>
-      <section id="experience" className="mx-auto max-w-6xl px-6 py-20 lg:px-8">
+      <section id="experience" className="mb-24">
         <AnimateOnScroll animation="fade-up">
-          <div className="text-center">
-            <h2 className="text-5xl tracking-tight">
-              {t("experience.heading")}
-            </h2>
-          </div>
+          <h2 className="mb-8 text-sm font-bold uppercase tracking-widest text-foreground lg:sr-only">
+            {t("experience.heading")}
+          </h2>
         </AnimateOnScroll>
 
-        {/* Vertical timeline */}
-        <div className="mx-auto mt-12 max-w-2xl">
+        <div className="flex flex-col gap-3">
           {experiences.map((exp, i) => (
-            <AnimateOnScroll key={exp.id} animation="fade-up" delay={i * 80}>
-              <TimelineEntry
+            <AnimateOnScroll key={exp.id} animation="fade-up" delay={i * 60}>
+              <ExperienceCard
                 exp={exp}
-                isLast={i === experiences.length - 1}
-                index={i}
                 onSelect={() => setSelected(exp)}
                 onEdit={() => handleEdit(exp)}
                 onDelete={() => handleDelete(exp.id)}
@@ -213,7 +187,7 @@ export function ExperienceSection() {
         </div>
 
         {isAdminMode() && (
-          <div className="mx-auto mt-4 max-w-2xl text-center">
+          <div className="mt-4 text-center">
             <AdminAddButton
               label="Add Experience"
               onClick={() => setAdminForm({ open: true })}
@@ -222,7 +196,7 @@ export function ExperienceSection() {
         )}
       </section>
 
-      {/* Detail modal — same style as Projects */}
+      {/* Detail modal */}
       <DetailModal
         isOpen={!!selected}
         onClose={() => setSelected(null)}

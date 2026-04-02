@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useRef, type MouseEvent } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { IconGitHub, IconArrowUpRight } from "./icons";
@@ -31,99 +31,206 @@ function ProjectCard({
   t: (key: string) => string;
   locale: Locale;
 }) {
+  const cardRef = useRef<HTMLDivElement>(null);
   const id = project.id.replace("proj-", "");
   const title = locale === "en" ? project.title : t(`proj-${id}.title`);
   const description =
     locale === "en" ? project.description : t(`proj-${id}.description`);
+
+  const handleMouseMove = (e: MouseEvent) => {
+    const el = cardRef.current;
+    if (!el) return;
+    const rect = el.getBoundingClientRect();
+    el.style.setProperty("--mouse-x", `${e.clientX - rect.left}px`);
+    el.style.setProperty("--mouse-y", `${e.clientY - rect.top}px`);
+  };
+
   return (
-    <div
-      className={`relative flex flex-1 flex-col overflow-hidden rounded-2xl border hover-lift ${
-        project.featured
-          ? "border-accent/40 bg-card-bg shadow-2xl shadow-accent/20 ring-1 ring-accent/30"
-          : "border-border bg-card-bg"
-      }`}
-    >
-      {project.featured && (
-        <div className="absolute top-4 right-4 z-20 pointer-events-none">
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-accent px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-white shadow-lg shadow-accent/40">
-            <span>✨</span> Interactive 3D - Experimental
-          </span>
-        </div>
-      )}
+    <div className="relative w-full">
       <AdminCardActions onEdit={onEdit} onDelete={onDelete} />
-
-      {/* Image — clickable */}
-      <button
-        onClick={onSelect}
-        className="relative h-48 w-full shrink-0 overflow-hidden cursor-pointer"
-        aria-label={`View details of ${project.title}`}
+      <div
+        ref={cardRef}
+        onMouseMove={handleMouseMove}
+        className={`spotlight-card group w-full rounded-xl transition-all ${
+          project.featured
+            ? "border-accent/30 ring-1 ring-accent/20 shadow-lg shadow-accent/10"
+            : ""
+        }`}
       >
-        <Image
-          src={project.image}
-          alt={project.title}
-          fill
-          sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
-          className="object-cover transition-transform duration-500 hover:scale-105"
-        />
-      </button>
+        {project.featured ? (
+          /* ── Featured card: horizontal layout ── */
+          <div className="flex flex-col sm:flex-row">
+            {/* Image — left side on sm+ */}
+            <button
+              onClick={onSelect}
+              className="relative h-44 w-full shrink-0 overflow-hidden rounded-t-xl sm:h-auto sm:w-[55%] sm:rounded-l-xl sm:rounded-tr-none cursor-pointer"
+              aria-label={`View details of ${project.title}`}
+            >
+              <Image
+                src={project.image}
+                alt={project.title}
+                fill
+                sizes="(max-width: 640px) 100vw, 330px"
+                className="object-cover transition-transform duration-500 group-hover:scale-105"
+              />
+              <div className="absolute inset-0 bg-linear-to-t from-card-bg/30 to-transparent sm:bg-linear-to-r" />
+            </button>
 
-      {/* Content — clickable */}
-      <button
-        onClick={onSelect}
-        className="flex flex-1 flex-col gap-5 px-6 pt-3 pb-0 text-left cursor-pointer"
-      >
-        <h3 className="text-center text-[22px] leading-8 tracking-tight">
-          {title}
-        </h3>
-        <p className="text-base leading-6 text-muted">{description}</p>
-        {project.tags.length > 0 && (
-          <div className="flex flex-wrap gap-2">
-            {project.tags.map((tag) => (
-              <span
-                key={tag}
-                className="rounded-lg border border-border px-2.5 py-0.5 text-xs font-medium"
-              >
-                {tag}
-              </span>
-            ))}
+            {/* Content — right side */}
+            <div className="flex flex-1 flex-col justify-between p-6">
+              <div>
+                {/* Badge */}
+                <span className="inline-flex items-center gap-1 rounded-full bg-accent px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white shadow-md shadow-accent/40">
+                  ✨ Interactive 3D — Experimental
+                </span>
+
+                <button
+                  onClick={onSelect}
+                  className="mt-3 block w-full text-left cursor-pointer"
+                >
+                  <h3 className="text-base font-semibold tracking-tight text-foreground group-hover:text-accent transition-colors">
+                    {title}
+                  </h3>
+                  <p className="mt-2 text-sm leading-relaxed text-muted">
+                    {description}
+                  </p>
+                </button>
+
+                {project.tags.length > 0 && (
+                  <div className="mt-3 flex flex-wrap gap-1.5">
+                    {project.tags.map((tag) => (
+                      <span
+                        key={tag}
+                        className="rounded-full bg-accent/10 px-2.5 py-0.5 text-[11px] font-medium text-accent"
+                      >
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
+                )}
+              </div>
+
+              <div className="mt-5 flex items-center gap-2">
+                {project.github && (
+                  <a
+                    href={project.github}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 rounded-lg border border-border px-3 py-1.5 text-xs font-medium text-muted transition-colors hover:text-foreground hover:bg-foreground/5"
+                  >
+                    <IconGitHub size={14} />
+                    {t("projects.github")}
+                  </a>
+                )}
+                {project.info && project.info.startsWith("/") ? (
+                  <Link
+                    href={project.info}
+                    className="inline-flex items-center gap-1.5 rounded-lg bg-accent px-4 py-2 text-xs font-medium text-white transition-colors hover:bg-accent/90"
+                  >
+                    <IconArrowUpRight size={14} className="text-white" />
+                    {t("projects.moreInformation")}
+                  </Link>
+                ) : project.info ? (
+                  <a
+                    href={project.info}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 rounded-lg bg-accent px-4 py-2 text-xs font-medium text-white transition-colors hover:bg-accent/90"
+                  >
+                    <IconArrowUpRight size={14} className="text-white" />
+                    {t("projects.moreInformation")}
+                  </a>
+                ) : null}
+              </div>
+            </div>
           </div>
-        )}
-      </button>
+        ) : (
+          /* ── Regular card: vertical layout ── */
+          <>
+            {/* Image */}
+            <button
+              onClick={onSelect}
+              className="relative h-40 w-full overflow-hidden rounded-t-xl cursor-pointer"
+              aria-label={`View details of ${project.title}`}
+            >
+              <Image
+                src={project.image}
+                alt={project.title}
+                fill
+                sizes="(max-width: 768px) 100vw, 300px"
+                className="object-cover transition-transform duration-500 group-hover:scale-105"
+              />
+              <div className="absolute inset-0 bg-linear-to-t from-card-bg/40 to-transparent" />
+            </button>
 
-      {/* Actions */}
-      <div className="flex items-center gap-2 px-6 py-3 mt-auto">
-        {project.github && (
-          <a
-            href={project.github}
-            className="flex flex-1 items-center justify-center gap-2 rounded-lg border border-border py-1.5 text-sm font-medium transition-colors hover:bg-foreground/5"
-          >
-            <IconGitHub size={16} />
-            {t("projects.github")}
-          </a>
+            {/* Content */}
+            <div className="flex flex-1 flex-col p-5">
+              <button
+                onClick={onSelect}
+                className="block w-full text-left cursor-pointer"
+              >
+                <h3 className="text-sm font-semibold tracking-tight text-foreground group-hover:text-accent transition-colors">
+                  {title}
+                </h3>
+                <p className="mt-2 text-sm leading-relaxed text-muted line-clamp-3">
+                  {description}
+                </p>
+              </button>
+
+              {/* Tags */}
+              {project.tags.length > 0 && (
+                <div className="mt-3 flex flex-wrap gap-1.5">
+                  {project.tags.map((tag) => (
+                    <span
+                      key={tag}
+                      className="rounded-full bg-accent/10 px-2.5 py-0.5 text-[11px] font-medium text-accent"
+                    >
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+              )}
+
+              {/* Actions */}
+              <div className="mt-auto pt-4 flex items-center gap-2">
+                {project.github && (
+                  <a
+                    href={project.github}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 rounded-lg border border-border px-3 py-1.5 text-xs font-medium text-muted transition-colors hover:text-foreground hover:bg-foreground/5"
+                  >
+                    <IconGitHub size={14} />
+                    {t("projects.github")}
+                  </a>
+                )}
+                {project.info && project.info.startsWith("/") ? (
+                  <Link
+                    href={project.info}
+                    className="inline-flex items-center gap-1.5 rounded-lg bg-accent px-3 py-1.5 text-xs font-medium text-white transition-colors hover:bg-accent/90"
+                  >
+                    <IconArrowUpRight size={14} className="text-white" />
+                    {project.github
+                      ? t("projects.moreInfo")
+                      : t("projects.moreInformation")}
+                  </Link>
+                ) : project.info ? (
+                  <a
+                    href={project.info}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 rounded-lg bg-accent px-3 py-1.5 text-xs font-medium text-white transition-colors hover:bg-accent/90"
+                  >
+                    <IconArrowUpRight size={14} className="text-white" />
+                    {project.github
+                      ? t("projects.moreInfo")
+                      : t("projects.moreInformation")}
+                  </a>
+                ) : null}
+              </div>
+            </div>
+          </>
         )}
-        {project.info && project.info.startsWith("/") ? (
-          <Link
-            href={project.info}
-            className="flex flex-1 items-center justify-center gap-2 rounded-lg bg-accent py-1.5 text-sm font-medium text-white transition-colors hover:bg-accent/90"
-          >
-            <IconArrowUpRight size={16} className="text-white" />
-            {project.github
-              ? t("projects.moreInfo")
-              : t("projects.moreInformation")}
-          </Link>
-        ) : project.info ? (
-          <a
-            href={project.info}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex flex-1 items-center justify-center gap-2 rounded-lg bg-accent py-1.5 text-sm font-medium text-white transition-colors hover:bg-accent/90"
-          >
-            <IconArrowUpRight size={16} className="text-white" />
-            {project.github
-              ? t("projects.moreInfo")
-              : t("projects.moreInformation")}
-          </a>
-        ) : null}
       </div>
     </div>
   );
@@ -158,45 +265,41 @@ export function ProjectsSection() {
 
   return (
     <>
-      <section id="projects" className="mx-auto max-w-6xl px-6 py-20 lg:px-8">
-        <div className="rounded-[20px] bg-projects-bg px-6 py-12 lg:px-12">
-          <AnimateOnScroll animation="fade-up">
-            <div className="text-center">
-              <h2 className="text-5xl tracking-tight">
-                {t("projects.heading")}
-              </h2>
-            </div>
-          </AnimateOnScroll>
+      <section id="projects" className="mb-24">
+        <AnimateOnScroll animation="fade-up">
+          <h2 className="mb-8 text-sm font-bold uppercase tracking-widest text-foreground lg:sr-only">
+            {t("projects.heading")}
+          </h2>
+        </AnimateOnScroll>
 
-          <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {projects.map((project, i) => (
-              <AnimateOnScroll
-                key={project.id}
-                className="flex"
-                animation="fade-up"
-                delay={i * 120}
-              >
-                <ProjectCard
-                  project={project}
-                  onSelect={() => setSelected(project)}
-                  onEdit={() => handleEdit(project)}
-                  onDelete={() => handleDelete(project.id)}
-                  t={t}
-                  locale={locale}
-                />
-              </AnimateOnScroll>
-            ))}
-          </div>
-
-          {isAdminMode() && (
-            <div className="mt-8 text-center">
-              <AdminAddButton
-                label="Add Project"
-                onClick={() => setAdminForm({ open: true })}
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+          {projects.map((project, i) => (
+            <AnimateOnScroll
+              key={project.id}
+              className={`flex ${project.featured ? "sm:col-span-2" : ""}`}
+              animation="fade-up"
+              delay={i * 80}
+            >
+              <ProjectCard
+                project={project}
+                onSelect={() => setSelected(project)}
+                onEdit={() => handleEdit(project)}
+                onDelete={() => handleDelete(project.id)}
+                t={t}
+                locale={locale}
               />
-            </div>
-          )}
+            </AnimateOnScroll>
+          ))}
         </div>
+
+        {isAdminMode() && (
+          <div className="mt-8 text-center">
+            <AdminAddButton
+              label="Add Project"
+              onClick={() => setAdminForm({ open: true })}
+            />
+          </div>
+        )}
       </section>
 
       {/* Detail modal */}

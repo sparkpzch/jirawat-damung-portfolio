@@ -9,10 +9,19 @@ import { LanguageToggle } from "./language-toggle";
 import { ParticleToggle } from "./particle-toggle";
 import { useLanguage } from "./language-context";
 
-export function Navbar() {
+export function MobileNav() {
   const [isOpen, setIsOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
   const { t } = useLanguage();
+
+  // Track scroll for backdrop blur
+  useEffect(() => {
+    const handleScroll = () => setScrolled(window.scrollY > 20);
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    handleScroll();
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
 
   // Close menu when clicking outside
   useEffect(() => {
@@ -39,34 +48,21 @@ export function Navbar() {
   return (
     <nav
       ref={menuRef}
-      className="sticky top-0 z-50 border-b border-border bg-background/80 backdrop-blur-md"
+      className={`fixed top-0 left-0 right-0 z-50 lg:hidden transition-all duration-300 ${
+        scrolled
+          ? "bg-background/80 backdrop-blur-lg border-b border-border"
+          : "bg-transparent"
+      }`}
     >
-      <div className="flex items-center justify-between px-6 py-4 lg:px-20">
+      <div className="flex items-center justify-between px-6 py-3">
         <SmoothScrollLink
           targetId="top"
-          className="text-xl font-semibold tracking-tight text-foreground"
+          className="text-sm font-bold tracking-tight text-foreground"
         >
           {t("nav.title")}
         </SmoothScrollLink>
 
-        {/* Desktop nav */}
-        <div className="hidden items-center gap-8 md:flex">
-          {navLinks.map((link) => (
-            <SmoothScrollLink
-              key={link.targetId}
-              targetId={link.targetId}
-              className="text-base font-medium text-foreground/80 transition-colors hover:text-foreground"
-            >
-              {t(navLabelKeyMap[link.label] ?? link.label)}
-            </SmoothScrollLink>
-          ))}
-          <ParticleToggle />
-          <LanguageToggle />
-          <DarkModeToggle />
-        </div>
-
-        {/* Mobile: particle toggle + language toggle + dark mode toggle + hamburger */}
-        <div className="flex items-center gap-3 md:hidden">
+        <div className="flex items-center gap-2">
           <ParticleToggle />
           <LanguageToggle />
           <DarkModeToggle />
@@ -74,10 +70,10 @@ export function Navbar() {
             onClick={() => setIsOpen((prev) => !prev)}
             aria-label={isOpen ? "Close menu" : "Open menu"}
             aria-expanded={isOpen}
-            className="flex h-10 w-10 items-center justify-center rounded-lg text-foreground transition-colors hover:bg-foreground/10"
+            className="flex h-9 w-9 items-center justify-center rounded-lg text-foreground transition-colors hover:bg-foreground/10"
           >
             <svg
-              className="h-6 w-6"
+              className="h-5 w-5"
               fill="none"
               viewBox="0 0 24 24"
               stroke="currentColor"
@@ -103,16 +99,16 @@ export function Navbar() {
 
       {/* Mobile menu panel */}
       <div
-        className={`overflow-hidden border-t border-border transition-all duration-300 ease-in-out md:hidden ${
-          isOpen ? "max-h-80 opacity-100" : "max-h-0 opacity-0 border-t-0"
+        className={`overflow-hidden transition-all duration-300 ease-in-out ${
+          isOpen ? "max-h-80 opacity-100" : "max-h-0 opacity-0"
         }`}
       >
-        <div className="flex flex-col gap-1 px-6 py-4">
+        <div className="flex flex-col gap-1 bg-background/95 backdrop-blur-lg px-6 py-4 border-t border-border">
           {navLinks.map((link) => (
             <SmoothScrollLink
               key={link.targetId}
               targetId={link.targetId}
-              className="rounded-lg px-4 py-3 text-base font-medium text-foreground/80 transition-colors hover:bg-foreground/5 hover:text-foreground"
+              className="rounded-lg px-4 py-2.5 text-sm font-medium text-muted transition-colors hover:bg-foreground/5 hover:text-foreground"
               onClick={() => setIsOpen(false)}
             >
               {t(navLabelKeyMap[link.label] ?? link.label)}
@@ -123,3 +119,6 @@ export function Navbar() {
     </nav>
   );
 }
+
+// Keep backward compatibility export
+export const Navbar = MobileNav;

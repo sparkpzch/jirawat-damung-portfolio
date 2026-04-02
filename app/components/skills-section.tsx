@@ -1,15 +1,50 @@
 "use client";
 
+import { useRef, type MouseEvent } from "react";
 import { AnimateOnScroll } from "./animate-on-scroll";
 import { skillCategories } from "../data/portfolio-data";
 import { skillCategoryKeyMap } from "../data/translations";
 import { useLanguage } from "./language-context";
 
-function SkillTag({ label }: { label: string }) {
+function SkillCategory({
+  title,
+  skills,
+  translatedTitle,
+}: {
+  title: string;
+  skills: string[];
+  translatedTitle: string;
+}) {
+  const cardRef = useRef<HTMLDivElement>(null);
+
+  const handleMouseMove = (e: MouseEvent) => {
+    const el = cardRef.current;
+    if (!el) return;
+    const rect = el.getBoundingClientRect();
+    el.style.setProperty("--mouse-x", `${e.clientX - rect.left}px`);
+    el.style.setProperty("--mouse-y", `${e.clientY - rect.top}px`);
+  };
+
   return (
-    <span className="inline-flex items-center rounded-lg bg-tag-bg px-3.5 py-1.5 text-sm font-medium text-accent">
-      {label}
-    </span>
+    <div
+      ref={cardRef}
+      onMouseMove={handleMouseMove}
+      className="spotlight-card group rounded-xl p-5"
+    >
+      <h3 className="text-xs font-bold uppercase tracking-widest text-accent">
+        {translatedTitle}
+      </h3>
+      <div className="mt-3 flex flex-wrap gap-2">
+        {skills.map((s) => (
+          <span
+            key={s}
+            className="inline-flex items-center rounded-full bg-tag-bg px-3 py-1 text-xs font-medium text-foreground/80 transition-colors group-hover:text-foreground"
+          >
+            {s}
+          </span>
+        ))}
+      </div>
+    </div>
   );
 }
 
@@ -17,26 +52,21 @@ export function SkillsSection() {
   const { t } = useLanguage();
 
   return (
-    <section id="skills" className="mx-auto max-w-6xl px-6 py-20 lg:px-8">
+    <section id="skills" className="mb-24">
       <AnimateOnScroll animation="fade-up">
-        <div className="text-center">
-          <h2 className="text-5xl tracking-tight">{t("skills.heading")}</h2>
-        </div>
+        <h2 className="mb-8 text-sm font-bold uppercase tracking-widest text-foreground lg:sr-only">
+          {t("skills.heading")}
+        </h2>
       </AnimateOnScroll>
 
-      <div className="mt-10 grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
         {skillCategories.map((cat, i) => (
-          <AnimateOnScroll key={cat.title} animation="fade-up" delay={i * 100}>
-            <div className="rounded-xl border border-border bg-card-bg px-6 py-6 hover-lift">
-              <h3 className="text-2xl tracking-tight text-accent">
-                {t(skillCategoryKeyMap[cat.title] ?? cat.title)}
-              </h3>
-              <div className="mt-4 flex flex-wrap gap-2">
-                {cat.skills.map((s) => (
-                  <SkillTag key={s} label={s} />
-                ))}
-              </div>
-            </div>
+          <AnimateOnScroll key={cat.title} animation="fade-up" delay={i * 60}>
+            <SkillCategory
+              title={cat.title}
+              skills={cat.skills}
+              translatedTitle={t(skillCategoryKeyMap[cat.title] ?? cat.title)}
+            />
           </AnimateOnScroll>
         ))}
       </div>
