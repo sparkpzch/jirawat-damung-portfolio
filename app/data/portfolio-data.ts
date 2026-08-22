@@ -118,7 +118,7 @@ export const projects: Project[] = [
     title: "Aunda — AI Penetration Testing Agent",
     description:
       "An autonomous, privacy-first penetration testing agent built during a research internship at Kanagawa Institute of Technology. Fine-tuned Qwen3.5-9B (QLoRA) on 13,708 citation-traceable security records from ExploitDB, Nuclei, MITRE ATT&CK, and PayloadsAllTheThings, then paired it with a Kali Linux CLI harness that gates every command behind explicit human approval, blocks destructive commands, and cross-checks claimed findings against real output to catch hallucinations. Runs fully locally with no data sent to any cloud LLM, and is benchmarked against base and frontier models using a self-hosted 9-flag CTF range.",
-    image: "/images/project-aunda.png",
+    image: "/images/AundaLOGO.png",
     tags: ["Python", "LLM Fine-Tuning", "Kali Linux", "Penetration Testing"],
     info: "https://github.com/sparkpzch/Aunda-Pentester",
     featured: true,

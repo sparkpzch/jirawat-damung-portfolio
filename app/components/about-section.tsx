@@ -1,9 +1,90 @@
 "use client";
 
+import { useState } from "react";
 import Image from "next/image";
 import { Icon } from "./icons";
 import { AnimateOnScroll } from "./animate-on-scroll";
 import { useLanguage } from "./language-context";
+
+const profilePhotos = [
+  "/images/Me.JPG",
+  "/images/Presentation.JPG",
+  "/images/Vut1.JPG",
+  "/images/Profile-Picture-3.png",
+  "/images/Internship2.jpg",
+];
+
+function ProfileGallery() {
+  const [index, setIndex] = useState(0);
+
+  const goPrev = () =>
+    setIndex((i) => (i > 0 ? i - 1 : profilePhotos.length - 1));
+  const goNext = () =>
+    setIndex((i) => (i < profilePhotos.length - 1 ? i + 1 : 0));
+
+  return (
+    <div className="relative aspect-[37/40] w-full max-w-xs overflow-hidden rounded-2xl group">
+      <Image
+        src={profilePhotos[index]}
+        alt="Jirawat Damung"
+        fill
+        className="object-cover"
+      />
+
+      {/* Navigation arrows */}
+      <button
+        onClick={goPrev}
+        aria-label="Previous photo"
+        className="absolute left-2 top-1/2 -translate-y-1/2 z-10 flex h-8 w-8 items-center justify-center rounded-full bg-black/50 text-white backdrop-blur-sm transition-all hover:bg-black/70 opacity-0 group-hover:opacity-100 max-sm:opacity-100"
+      >
+        <svg
+          width="16"
+          height="16"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2.5"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        >
+          <path d="M15 18l-6-6 6-6" />
+        </svg>
+      </button>
+      <button
+        onClick={goNext}
+        aria-label="Next photo"
+        className="absolute right-2 top-1/2 -translate-y-1/2 z-10 flex h-8 w-8 items-center justify-center rounded-full bg-black/50 text-white backdrop-blur-sm transition-all hover:bg-black/70 opacity-0 group-hover:opacity-100 max-sm:opacity-100"
+      >
+        <svg
+          width="16"
+          height="16"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2.5"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        >
+          <path d="M9 18l6-6-6-6" />
+        </svg>
+      </button>
+
+      {/* Dot indicators */}
+      <div className="absolute bottom-3 left-1/2 -translate-x-1/2 z-10 flex gap-1.5">
+        {profilePhotos.map((_, i) => (
+          <button
+            key={i}
+            onClick={() => setIndex(i)}
+            aria-label={`Go to photo ${i + 1}`}
+            className={`h-2 w-2 rounded-full transition-all ${
+              i === index ? "bg-white w-4" : "bg-white/50 hover:bg-white/80"
+            }`}
+          />
+        ))}
+      </div>
+    </div>
+  );
+}
 
 export function AboutSection() {
   const { t } = useLanguage();
@@ -26,15 +107,10 @@ export function AboutSection() {
         </div>
       </AnimateOnScroll>
 
-      {/* Profile picture */}
+      {/* Profile picture gallery */}
       <AnimateOnScroll animation="fade-up" delay={100}>
-        <div className="relative mt-8 aspect-[37/40] w-full max-w-xs overflow-hidden rounded-2xl">
-          <Image
-            src="/images/Me.JPG"
-            alt="Jirawat Damung"
-            fill
-            className="object-cover"
-          />
+        <div className="mt-8">
+          <ProfileGallery />
         </div>
       </AnimateOnScroll>
 
