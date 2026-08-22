@@ -224,7 +224,13 @@ export const experiences: Experience[] = [
     description:
       "Completed a research internship at Kanagawa Institute of Technology building Aunda, a local AI agent for automated penetration testing. Fine-tuned Qwen3.5-9B via QLoRA on 13,708 citation-traceable security records and built a Kali Linux CLI harness with human approval gates and anti-hallucination checks.",
     tags: ["Python", "LLM Fine-Tuning", "Kali Linux", "Penetration Testing"],
-    image: "/images/project-aunda.png",
+    image: "/images/Intern.jpg",
+    images: [
+      "/images/Intern.jpg",
+      "/images/Vut2.jpg",
+      "/images/Presentation.JPG",
+      "/images/Vut1.JPG",
+    ],
     award: "",
   },
   {

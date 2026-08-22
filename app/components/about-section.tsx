@@ -30,7 +30,7 @@ export function AboutSection() {
       <AnimateOnScroll animation="fade-up" delay={100}>
         <div className="relative mt-8 aspect-[37/40] w-full max-w-xs overflow-hidden rounded-2xl">
           <Image
-            src="/images/Profile-Picture-3.png"
+            src="/images/Me.JPG"
             alt="Jirawat Damung"
             fill
             className="object-cover"
