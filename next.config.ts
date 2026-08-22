@@ -35,8 +35,9 @@ const securityHeaders = [
 ];
 
 const nextConfig: NextConfig = {
-  // Enable standalone output for Docker builds
-  output: "standalone",
+  // Enable standalone output for Docker builds — but not on Vercel, whose
+  // own build pipeline conflicts with it (fails tracing .next/next-server.js.nft.json)
+  output: process.env.VERCEL ? undefined : "standalone",
 
   // Security headers
   async headers() {
