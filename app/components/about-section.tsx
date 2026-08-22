@@ -21,7 +21,8 @@ export function AboutSection() {
       <AnimateOnScroll animation="fade-up" delay={50}>
         <div className="space-y-4 text-base leading-relaxed text-muted">
           <p dangerouslySetInnerHTML={{ __html: t("about.bio1") }} />
-          <p>{t("about.bio2")}</p>
+          <p dangerouslySetInnerHTML={{ __html: t("about.bio2") }} />
+          <p dangerouslySetInnerHTML={{ __html: t("about.bio3") }} />
         </div>
       </AnimateOnScroll>
 
@@ -59,7 +60,7 @@ export function AboutSection() {
                     {t("about.year")}
                   </span>
                   <span className="inline-flex items-center rounded-full bg-tag-bg px-2.5 py-1 text-[11px] font-medium text-accent">
-                    GPA 3.67
+                    GPA 3.68
                   </span>
                 </div>
               </div>
@@ -95,6 +96,9 @@ export function AboutSection() {
                   </span>
                   <span className="inline-flex w-fit items-center rounded-full bg-tag-bg px-2.5 py-1 text-[11px] font-medium text-accent">
                     {t("about.thai")}
+                  </span>
+                  <span className="inline-flex w-fit items-center rounded-full bg-tag-bg px-2.5 py-1 text-[11px] font-medium text-accent">
+                    {t("about.japanese")}
                   </span>
                 </div>
               </div>

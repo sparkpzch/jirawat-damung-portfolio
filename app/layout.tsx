@@ -13,7 +13,7 @@ const inter = Inter({
 export const metadata: Metadata = {
   title: "Jirawat Damung - Portfolio",
   description:
-    "Portfolio of Jirawat Damung, a Full-Stack Developer specializing in Next.js, Unity, and AI integration.",
+    "Portfolio of Jirawat Damung, a Software Engineer and AI Researcher specializing in Next.js, Unity, and AI integration.",
   other: {
     "darkreader-lock": "true",
   },

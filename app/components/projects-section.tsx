@@ -80,9 +80,11 @@ function ProjectCard({
             <div className="flex flex-1 flex-col justify-between p-6">
               <div>
                 {/* Badge */}
-                <span className="inline-flex items-center gap-1 rounded-full bg-accent px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white shadow-md shadow-accent/40">
-                  ✨ Interactive 3D — Experimental
-                </span>
+                {project.badge && (
+                  <span className="inline-flex items-center gap-1 rounded-full bg-accent px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white shadow-md shadow-accent/40">
+                    {project.badge}
+                  </span>
+                )}
 
                 <button
                   onClick={onSelect}

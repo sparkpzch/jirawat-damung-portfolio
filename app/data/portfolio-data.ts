@@ -8,6 +8,7 @@ export interface Project {
   github?: string;
   info?: string;
   featured?: boolean;
+  badge?: string;
   prizeLinks?: { label: string; href: string }[];
 }
 
@@ -73,15 +74,19 @@ export const highlights = [
 
 export const skillCategories = [
   {
-    title: "Languages",
-    skills: ["JavaScript", "TypeScript", "C#", "Python"],
+    title: "Web Development & Frameworks",
+    skills: [
+      "JavaScript",
+      "TypeScript",
+      "Next.js",
+      "React",
+      "Node.js",
+      "PostgreSQL",
+      "MySQL",
+    ],
   },
   {
-    title: "Frameworks & Databases",
-    skills: ["Next.js", "React", "Node.js", "PostgreSQL", "MySQL"],
-  },
-  {
-    title: "DevOps & Tools",
+    title: "DevOps & Infrastructure",
     skills: [
       "Docker",
       "AWS",
@@ -89,24 +94,36 @@ export const skillCategories = [
       "Firebase",
       "Git",
       "CI/CD",
-      "Linux",
+      "Cloudflare",
+      "NeonDB",
     ],
   },
   {
-    title: "Interactive/Game",
-    skills: ["Unity", "Unreal Engine", "Lua"],
+    title: "Game & Interactive Media",
+    skills: ["C#", "Unity", "Unreal Engine", "Lua"],
   },
   {
-    title: "AI/ML",
-    skills: ["PyTorch", "TensorFlow", "Ollama", "LMStudio"],
+    title: "AI & Machine Learning",
+    skills: ["Python", "PyTorch", "TensorFlow", "Ollama", "LMStudio"],
   },
   {
-    title: "Security & Networking",
-    skills: ["Network Security", "Penetration Testing"],
+    title: "Cybersecurity & Networking",
+    skills: ["Network Security", "Penetration Testing", "Kali Linux", "Linux"],
   },
 ];
 
 export const projects: Project[] = [
+  {
+    id: "proj-9",
+    title: "Aunda — AI Penetration Testing Agent",
+    description:
+      "An autonomous, privacy-first penetration testing agent built during a research internship at Kanagawa Institute of Technology. Fine-tuned Qwen3.5-9B (QLoRA) on 13,708 citation-traceable security records from ExploitDB, Nuclei, MITRE ATT&CK, and PayloadsAllTheThings, then paired it with a Kali Linux CLI harness that gates every command behind explicit human approval, blocks destructive commands, and cross-checks claimed findings against real output to catch hallucinations. Runs fully locally with no data sent to any cloud LLM, and is benchmarked against base and frontier models using a self-hosted 9-flag CTF range.",
+    image: "/images/project-aunda.png",
+    tags: ["Python", "LLM Fine-Tuning", "Kali Linux", "Penetration Testing"],
+    info: "https://github.com/sparkpzch/Aunda-Pentester",
+    featured: true,
+    badge: "🔐 AI Security Research",
+  },
   {
     id: "proj-8",
     title: "3D Isometric Room",
@@ -116,6 +133,7 @@ export const projects: Project[] = [
     tags: ["Blender", "Three.js"],
     info: "/3disometric",
     featured: true,
+    badge: "✨ Interactive 3D — Experimental",
   },
   {
     id: "proj-1",
@@ -199,16 +217,15 @@ export const projects: Project[] = [
 
 export const experiences: Experience[] = [
   {
-    id: "exp-1",
-    title: "IEEE ChatGPT4PCG Competition — Global 3rd Place",
-    org: "IEEE Conference on Games (CoG)",
-    period: "Apr 2024 – Aug 2024",
+    id: "exp-8",
+    title: "Research Intern — Aunda AI Penetration Testing Agent",
+    org: "Kanagawa Institute of Technology",
+    period: "Jun 2026 – Jul 2026",
     description:
-      "Ranked 3rd worldwide among international researchers in the IEEE ChatGPT4PCG Competition. Demonstrated advanced prompt engineering skills to control Large Language Models for precise procedural content generation.",
-    tags: ["Python", "Large Language Models"],
-    image: "/images/project-chatgpt4pcg.png",
-    images: ["/images/project-chatgpt4pcg.png", "/images/IEEE2.png"],
-    award: "🥉 Global 3rd Place — Among International Researchers",
+      "Completed a research internship at Kanagawa Institute of Technology building Aunda, a local AI agent for automated penetration testing. Fine-tuned Qwen3.5-9B via QLoRA on 13,708 citation-traceable security records and built a Kali Linux CLI harness with human approval gates and anti-hallucination checks.",
+    tags: ["Python", "LLM Fine-Tuning", "Kali Linux", "Penetration Testing"],
+    image: "/images/project-aunda.png",
+    award: "",
   },
   {
     id: "exp-2",
@@ -255,17 +272,6 @@ export const experiences: Experience[] = [
     award: "",
   },
   {
-    id: "exp-5",
-    title: "GRCC Racer GP Autonomous AI Car Race — Best Safety Award",
-    org: "Bangkok University x Kanagawa Institute of Technology",
-    period: "Jun 2024 – Aug 2024",
-    description:
-      "Developed an autonomous racing car using the DonkeyCar AI framework. Won Best Safety Award for obstacle avoidance and vehicle stability.",
-    tags: ["Python", "DonkeyCar"],
-    image: "/images/AICar.jpg",
-    award: "",
-  },
-  {
     id: "exp-6",
     title: "Full-Stack Developer — Stin-Counseling",
     org: "Chulalongkorn Hospital Thai Red Cross Society",
@@ -285,7 +291,29 @@ export const experiences: Experience[] = [
       "Created a medical simulation game in Unity for nursing training. Designed interactive scenarios and performance evaluation systems.",
     tags: ["Unity", "C#"],
     image: "/images/project-good-nurse.png",
+  },
+  {
+    id: "exp-5",
+    title: "GRCC Racer GP Autonomous AI Car Race — Best Safety Award",
+    org: "Bangkok University x Kanagawa Institute of Technology",
+    period: "Jun 2024 – Aug 2024",
+    description:
+      "Developed an autonomous racing car using the DonkeyCar AI framework. Won Best Safety Award for obstacle avoidance and vehicle stability.",
+    tags: ["Python", "DonkeyCar"],
+    image: "/images/AICar.jpg",
     award: "",
+  },
+  {
+    id: "exp-1",
+    title: "IEEE ChatGPT4PCG Competition — Global 3rd Place",
+    org: "IEEE Conference on Games (CoG)",
+    period: "Apr 2024 – Aug 2024",
+    description:
+      "Ranked 3rd worldwide among international researchers in the IEEE ChatGPT4PCG Competition. Demonstrated advanced prompt engineering skills to control Large Language Models for precise procedural content generation.",
+    tags: ["Python", "Large Language Models"],
+    image: "/images/project-chatgpt4pcg.png",
+    images: ["/images/project-chatgpt4pcg.png", "/images/IEEE2.png"],
+    award: "🥉 Global 3rd Place — Among International Researchers",
   },
 ];
 

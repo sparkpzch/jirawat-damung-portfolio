@@ -238,13 +238,6 @@ export default function Home() {
           <ProjectsSection />
           <SkillsSection />
           <ContactSection />
-
-          {/* Footer */}
-          <footer className="pb-16 pt-12 text-sm leading-relaxed text-muted">
-            <p>
-              Designed & built with Next.js, Tailwind CSS, and deployed on Vercel.
-            </p>
-          </footer>
         </main>
       </div>
 
