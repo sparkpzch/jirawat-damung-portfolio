@@ -245,19 +245,19 @@ export const experienceGroups: ExperienceGroup[] = [
     id: "cosi",
     label: "Center of Specialty Innovation (CoSI)",
     org: "Bangkok University",
-    duration: "2 yrs",
+    duration: "2 Years of Experience",
   },
   {
     id: "internship",
     label: "Research Internship",
     org: "Kanagawa Institute of Technology, Japan",
-    duration: "2 mo",
+    duration: "2 Months of Experience",
   },
   {
     id: "outsource",
     label: "Outsourced Client Projects",
     org: "Chulalongkorn Hospital · Novartis",
-    duration: "2 yrs",
+    duration: "2 Years of Experience",
   },
   {
     id: "competitions",

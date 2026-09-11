@@ -180,7 +180,7 @@ function ExperienceGroupHeader({
     locale === "en" ? group.duration : t(`expgroup-${group.id}.duration`);
 
   return (
-    <div className="mb-3 flex items-baseline justify-between gap-3">
+    <div className="mb-3 flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1.5">
       <div className="min-w-0">
         <h3 className="text-xs font-bold uppercase tracking-wider text-foreground">
           {label}
@@ -215,12 +215,7 @@ export function ExperienceSection() {
 
   const handleEdit = (exp: Experience) => {
     // eslint-disable-next-line @typescript-eslint/no-unused-vars
-    const {
-      images: _images,
-      prizeLinks: _prizeLinks,
-      links: _links,
-      ...rest
-    } = exp;
+    const { images: _images, prizeLinks: _prizeLinks, links: _links, ...rest } = exp;
     setAdminForm({
       open: true,
       initial: {

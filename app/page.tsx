@@ -37,9 +37,9 @@ export default function Home() {
       <MobileNav />
 
       {/* `relative` lifts text above the fixed canvas without a stacking context that would trap modals */}
-      <div className="relative mx-auto max-w-screen-xl px-6 md:px-12 lg:flex lg:items-start lg:justify-between lg:gap-4 lg:px-24">
+      <div className="relative mx-auto max-w-screen-xl px-6 md:px-12 lg:grid lg:grid-cols-[minmax(0,3fr)_minmax(0,7fr)] lg:items-start lg:gap-12 xl:px-24">
         {/* ─── Left Panel (sticky on desktop) ─── */}
-        <header className="hidden lg:sticky lg:top-0 lg:flex lg:max-h-screen lg:w-[480px] lg:shrink-0 lg:flex-col lg:justify-between lg:py-24">
+        <header className="hidden lg:sticky lg:top-0 lg:flex lg:max-h-screen lg:flex-col lg:justify-between lg:overflow-y-auto lg:py-16 lg:[scrollbar-width:thin]">
           <div>
             {/* Profile picture; the particle "Jirawat" is drawn into the empty slot beside it */}
             <div className="mb-6 flex items-center gap-6">
@@ -74,7 +74,7 @@ export default function Home() {
             </p>
 
             {/* Navigation */}
-            <nav className="mt-16" aria-label="In-page navigation">
+            <nav className="mt-12" aria-label="In-page navigation">
               <ul className="flex flex-col">
                 {navLinks.map((link) => (
                   <li key={link.targetId}>
@@ -125,7 +125,7 @@ export default function Home() {
             </div>
 
             {/* Social links + toggles */}
-            <div className="flex items-center gap-5">
+            <div className="flex flex-wrap items-center gap-5">
               {socialLinks.map((link) => (
                 <a
                   key={link.label}
@@ -242,7 +242,7 @@ export default function Home() {
         </div>
 
         {/* ─── Right Panel (scrollable content) ─── */}
-        <main className="lg:w-full lg:max-w-[600px] lg:py-24">
+        <main className="lg:py-24">
           <AboutSection />
           <ExperienceSection />
           <ProjectsSection />
