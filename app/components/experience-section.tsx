@@ -215,7 +215,12 @@ export function ExperienceSection() {
 
   const handleEdit = (exp: Experience) => {
     // eslint-disable-next-line @typescript-eslint/no-unused-vars
-    const { images: _images, prizeLinks: _prizeLinks, ...rest } = exp;
+    const {
+      images: _images,
+      prizeLinks: _prizeLinks,
+      links: _links,
+      ...rest
+    } = exp;
     setAdminForm({
       open: true,
       initial: {
@@ -316,7 +321,7 @@ export function ExperienceSection() {
               : t(`exp-${selected.id.replace("exp-", "")}.period`)
             : undefined
         }
-        links={selected ? findProjectLinks(selected) : []}
+        links={selected ? (selected.links ?? findProjectLinks(selected)) : []}
         extraLinks={selected?.prizeLinks}
       />
 

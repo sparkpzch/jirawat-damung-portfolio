@@ -37,8 +37,8 @@ export default function IsometricPage() {
     // ── Scene ──
     const scene = new THREE.Scene();
     scene.background = isDark()
-      ? new THREE.Color(0x0f0f14)
-      : new THREE.Color(0xf5f5f7);
+      ? new THREE.Color(0x03060c)
+      : new THREE.Color(0xf4f8ff);
 
     // ── Camera (isometric-like perspective) ──
     const camera = new THREE.PerspectiveCamera(
@@ -125,8 +125,8 @@ export default function IsometricPage() {
     const gridHelper = new THREE.GridHelper(
       10,
       10,
-      isDark() ? 0x333344 : 0xccccdd,
-      isDark() ? 0x222233 : 0xddddee,
+      isDark() ? 0x134e4a : 0xbfd4ff,
+      isDark() ? 0x0b1a2c : 0xdce8ff,
     );
     gridHelper.position.y = -0.01;
     scene.add(gridHelper);
@@ -215,14 +215,14 @@ export default function IsometricPage() {
     // ── Theme observer ──
     const observer = new MutationObserver(() => {
       scene.background = isDark()
-        ? new THREE.Color(0x0f0f14)
-        : new THREE.Color(0xf5f5f7);
+        ? new THREE.Color(0x03060c)
+        : new THREE.Color(0xf4f8ff);
       scene.remove(gridHelper);
       const newGrid = new THREE.GridHelper(
         10,
         10,
-        isDark() ? 0x333344 : 0xccccdd,
-        isDark() ? 0x222233 : 0xddddee,
+        isDark() ? 0x134e4a : 0xbfd4ff,
+        isDark() ? 0x0b1a2c : 0xdce8ff,
       );
       newGrid.position.y = -0.01;
       scene.add(newGrid);

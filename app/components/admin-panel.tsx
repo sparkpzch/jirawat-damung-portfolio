@@ -334,7 +334,7 @@ export function AdminFormModal({
                     onClick={() => setEditLocale("en")}
                     className={`rounded-md px-3 py-1 text-xs font-semibold transition-colors ${
                       editLocale === "en"
-                        ? "bg-accent text-white"
+                        ? "bg-accent text-accent-foreground"
                         : "text-muted hover:text-foreground"
                     }`}
                   >
@@ -345,7 +345,7 @@ export function AdminFormModal({
                     onClick={() => setEditLocale("th")}
                     className={`rounded-md px-3 py-1 text-xs font-semibold transition-colors ${
                       editLocale === "th"
-                        ? "bg-accent text-white"
+                        ? "bg-accent text-accent-foreground"
                         : "text-muted hover:text-foreground"
                     }`}
                   >
@@ -469,7 +469,7 @@ export function AdminFormModal({
             <button
               type="submit"
               disabled={saving}
-              className="rounded-lg bg-accent px-5 py-2 text-sm font-medium text-white transition-colors hover:bg-accent/90 disabled:opacity-50"
+              className="rounded-lg bg-accent px-5 py-2 text-sm font-medium text-accent-foreground transition-colors hover:bg-accent/90 disabled:opacity-50"
             >
               {saving ? "Saving..." : isEditing ? "Save Changes" : "Add"}
             </button>

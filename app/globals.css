@@ -1,31 +1,44 @@
 @import "tailwindcss";
 
 :root {
-  --background: #f8fafc;
-  --foreground: #0f172a;
-  --muted: #64748b;
-  --accent: #6d28d9;
-  --accent-light: #8b5cf6;
-  --border: rgba(15, 23, 42, 0.08);
-  --card-bg: #ffffff;
-  --tag-bg: #f1f5f9;
+  --background: #f4f8ff;
+  --foreground: #0a1a38;
+  --muted: #4b5d7a;
+  --accent: #1d4ed8;
+  --accent-light: #3b82f6;
+  --accent-2: #0ea5e9;
+  --accent-foreground: #ffffff;
+  --border: rgba(29, 78, 216, 0.12);
+  --card-bg: rgba(255, 255, 255, 0.82);
+  --tag-bg: #e3edff;
   --section-bg: transparent;
   --projects-bg: transparent;
-  --spotlight: rgba(109, 40, 217, 0.06);
+  --spotlight: rgba(29, 78, 216, 0.07);
+  --aurora-1: rgba(59, 130, 246, 0.2);
+  --aurora-2: rgba(14, 165, 233, 0.16);
+  --aurora-3: rgba(147, 197, 253, 0.28);
+  --grid-line: rgba(29, 78, 216, 0.05);
 }
 
+/* Mint is a light accent, so anything placed on it takes dark text. */
 .dark {
-  --background: #0a0a0f;
-  --foreground: #e2e8f0;
-  --muted: #94a3b8;
-  --accent: #c4b5fd;
-  --accent-light: #a78bfa;
-  --border: rgba(148, 163, 184, 0.1);
-  --card-bg: #111118;
-  --tag-bg: #1e1e2a;
+  --background: #03060c;
+  --foreground: #e4efff;
+  --muted: #8a9fbd;
+  --accent: #5eead4;
+  --accent-light: #99f6e4;
+  --accent-2: #3b82f6;
+  --accent-foreground: #032420;
+  --border: rgba(94, 234, 212, 0.12);
+  --card-bg: rgba(7, 13, 25, 0.8);
+  --tag-bg: #0b1a2c;
   --section-bg: transparent;
   --projects-bg: transparent;
-  --spotlight: rgba(196, 181, 253, 0.07);
+  --spotlight: rgba(94, 234, 212, 0.06);
+  --aurora-1: rgba(37, 99, 235, 0.26);
+  --aurora-2: rgba(45, 212, 191, 0.13);
+  --aurora-3: rgba(30, 58, 138, 0.35);
+  --grid-line: rgba(94, 234, 212, 0.035);
 }
 
 @theme inline {
@@ -34,6 +47,8 @@
   --color-muted: var(--muted);
   --color-accent: var(--accent);
   --color-accent-light: var(--accent-light);
+  --color-accent-2: var(--accent-2);
+  --color-accent-foreground: var(--accent-foreground);
   --color-border: var(--border);
   --color-card-bg: var(--card-bg);
   --color-tag-bg: var(--tag-bg);
@@ -55,7 +70,71 @@ body {
 /* ─── Selection ─── */
 ::selection {
   background-color: var(--accent);
-  color: white;
+  color: var(--accent-foreground);
+}
+
+/* ─── Ambient backdrop: drifting light pools over a faint grid ─── */
+.aurora-bg {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  background: radial-gradient(
+    ellipse 120% 60% at 50% 115%,
+    var(--aurora-3),
+    transparent 70%
+  );
+}
+
+.aurora-bg::before,
+.aurora-bg::after {
+  content: "";
+  position: absolute;
+  width: 75vmax;
+  height: 75vmax;
+  border-radius: 50%;
+  will-change: transform;
+}
+
+.aurora-bg::before {
+  top: -30vmax;
+  left: -20vmax;
+  background: radial-gradient(circle, var(--aurora-1), transparent 68%);
+  animation: aurora-drift-a 28s ease-in-out infinite alternate;
+}
+
+.aurora-bg::after {
+  right: -25vmax;
+  bottom: -35vmax;
+  background: radial-gradient(circle, var(--aurora-2), transparent 68%);
+  animation: aurora-drift-b 34s ease-in-out infinite alternate;
+}
+
+.aurora-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(
+    ellipse 80% 70% at 50% 35%,
+    #000 25%,
+    transparent 80%
+  );
+}
+
+@keyframes aurora-drift-a {
+  to {
+    transform: translate3d(14vmax, 10vmax, 0) scale(1.15);
+  }
+}
+
+@keyframes aurora-drift-b {
+  to {
+    transform: translate3d(-12vmax, -14vmax, 0) scale(0.92);
+  }
 }
 
 /* ─── Mouse Spotlight (Brittany Chiang effect) ─── */
@@ -284,6 +363,19 @@ section[id] {
   scroll-margin-top: 6rem;
 }
 
+/* ─── Justified body copy (research-paper style) ─── */
+.prose-justify {
+  text-align: justify;
+  text-justify: inter-word;
+  -webkit-hyphens: auto;
+  hyphens: auto;
+}
+
+/* Thai has no spaces between words, so stretching only at spaces opens huge gaps; spread across characters instead. */
+:lang(th) .prose-justify {
+  text-justify: inter-character;
+}
+
 /* ─── Subtle grain texture overlay ─── */
 .grain-overlay {
   pointer-events: none;
@@ -296,4 +388,19 @@ section[id] {
 
 .dark .grain-overlay {
   opacity: 0.03;
+}
+
+/* ─── Reduced motion (kept last so it overrides the animations above) ─── */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .aurora-bg::before,
+  .aurora-bg::after,
+  .animate-float,
+  .award-badge,
+  .award-card-glow {
+    animation: none;
+  }
 }

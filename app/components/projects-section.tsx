@@ -81,7 +81,7 @@ function ProjectCard({
               <div>
                 {/* Badge */}
                 {project.badge && (
-                  <span className="inline-flex items-center gap-1 rounded-full bg-accent px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white shadow-md shadow-accent/40">
+                  <span className="inline-flex items-center gap-1 rounded-full bg-accent px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-accent-foreground shadow-md shadow-accent/40">
                     {project.badge}
                   </span>
                 )}
@@ -127,9 +127,9 @@ function ProjectCard({
                 {project.info && project.info.startsWith("/") ? (
                   <Link
                     href={project.info}
-                    className="inline-flex items-center gap-1.5 rounded-lg bg-accent px-4 py-2 text-xs font-medium text-white transition-colors hover:bg-accent/90"
+                    className="inline-flex items-center gap-1.5 rounded-lg bg-accent px-4 py-2 text-xs font-medium text-accent-foreground transition-colors hover:bg-accent/90"
                   >
-                    <IconArrowUpRight size={14} className="text-white" />
+                    <IconArrowUpRight size={14} className="text-accent-foreground" />
                     {t("projects.moreInformation")}
                   </Link>
                 ) : project.info ? (
@@ -137,9 +137,9 @@ function ProjectCard({
                     href={project.info}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 rounded-lg bg-accent px-4 py-2 text-xs font-medium text-white transition-colors hover:bg-accent/90"
+                    className="inline-flex items-center gap-1.5 rounded-lg bg-accent px-4 py-2 text-xs font-medium text-accent-foreground transition-colors hover:bg-accent/90"
                   >
-                    <IconArrowUpRight size={14} className="text-white" />
+                    <IconArrowUpRight size={14} className="text-accent-foreground" />
                     {t("projects.moreInformation")}
                   </a>
                 ) : null}
@@ -209,9 +209,9 @@ function ProjectCard({
                 {project.info && project.info.startsWith("/") ? (
                   <Link
                     href={project.info}
-                    className="inline-flex items-center gap-1.5 rounded-lg bg-accent px-3 py-1.5 text-xs font-medium text-white transition-colors hover:bg-accent/90"
+                    className="inline-flex items-center gap-1.5 rounded-lg bg-accent px-3 py-1.5 text-xs font-medium text-accent-foreground transition-colors hover:bg-accent/90"
                   >
-                    <IconArrowUpRight size={14} className="text-white" />
+                    <IconArrowUpRight size={14} className="text-accent-foreground" />
                     {project.github
                       ? t("projects.moreInfo")
                       : t("projects.moreInformation")}
@@ -221,9 +221,9 @@ function ProjectCard({
                     href={project.info}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 rounded-lg bg-accent px-3 py-1.5 text-xs font-medium text-white transition-colors hover:bg-accent/90"
+                    className="inline-flex items-center gap-1.5 rounded-lg bg-accent px-3 py-1.5 text-xs font-medium text-accent-foreground transition-colors hover:bg-accent/90"
                   >
-                    <IconArrowUpRight size={14} className="text-white" />
+                    <IconArrowUpRight size={14} className="text-accent-foreground" />
                     {project.github
                       ? t("projects.moreInfo")
                       : t("projects.moreInformation")}

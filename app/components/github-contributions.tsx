@@ -10,8 +10,8 @@ import { useLanguage } from "./language-context";
 const GITHUB_USERNAME = "sparkpzch";
 
 const CONTRIBUTION_COLORS = {
-  light: ["#ebedf0", "#9be9a8", "#40c463", "#30a14e", "#216e39"],
-  dark: ["#161b22", "#0e4429", "#006d32", "#26a641", "#39d353"],
+  light: ["#e3edff", "#a5c8ff", "#5b9bf5", "#2563eb", "#1e3a8a"],
+  dark: ["#0b1a2c", "#0f4c4a", "#14857a", "#2dd4bf", "#99f6e4"],
 } as const;
 
 const CELL_SIZE = 11;

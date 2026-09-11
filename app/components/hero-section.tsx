@@ -41,7 +41,7 @@ export function HeroSection() {
       <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
         <SmoothScrollLink
           targetId="projects"
-          className="rounded-lg bg-accent px-6 py-2.5 text-sm font-medium text-white transition-colors hover:bg-accent/90"
+          className="rounded-lg bg-accent px-6 py-2.5 text-sm font-medium text-accent-foreground transition-colors hover:bg-accent/90"
         >
           {t("hero.viewWork")}
         </SmoothScrollLink>

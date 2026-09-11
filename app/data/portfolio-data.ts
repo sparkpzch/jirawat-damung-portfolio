@@ -43,6 +43,8 @@ export interface Experience {
   images?: string[];
   award?: string;
   prizeLinks?: { label: string; href: string }[];
+  /** Takes precedence over links inferred from a matching project entry. */
+  links?: { label: string; href: string }[];
 }
 
 export const navLinks = [
@@ -283,6 +285,9 @@ export const experiences: Experience[] = [
       "/images/Vut1.JPG",
     ],
     award: "",
+    links: [
+      { label: "GitHub", href: "https://github.com/sparkpzch/Aunda-Pentester" },
+    ],
   },
   {
     id: "exp-2",
@@ -343,6 +348,12 @@ export const experiences: Experience[] = [
     image: "/images/NovartisLOGO.png",
     imageFit: "contain",
     award: "",
+    links: [
+      {
+        label: "Visit",
+        href: "https://novarquiz-website--novartis-decisionlab.us-east4.hosted.app/",
+      },
+    ],
   },
   {
     id: "exp-6",

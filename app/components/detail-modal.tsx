@@ -309,7 +309,7 @@ function DetailModalContent({
                     className={`inline-flex items-center gap-2 rounded-lg px-5 py-2.5 text-sm font-medium transition-colors ${
                       isPrize
                         ? "bg-linear-to-r from-amber-500 via-yellow-400 to-amber-500 text-amber-950 hover:from-amber-600 hover:via-yellow-500 hover:to-amber-600 shadow-md shadow-amber-500/20"
-                        : "bg-accent text-white hover:bg-accent/90"
+                        : "bg-accent text-accent-foreground hover:bg-accent/90"
                     }`}
                   >
                     {isPrize && <span className="text-base">🏆</span>}

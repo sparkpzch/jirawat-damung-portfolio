@@ -26,6 +26,9 @@ export default function Home() {
 
   return (
     <div className="relative min-h-screen bg-background font-sans">
+      <div className="aurora-bg" aria-hidden="true">
+        <div className="aurora-grid" />
+      </div>
       <ParticleBackground />
       <MouseSpotlight />
       <div className="grain-overlay" aria-hidden="true" />
@@ -33,19 +36,23 @@ export default function Home() {
       {/* Mobile nav */}
       <MobileNav />
 
-      <div className="mx-auto max-w-screen-xl px-6 md:px-12 lg:flex lg:items-start lg:justify-between lg:gap-4 lg:px-24">
+      {/* `relative` lifts text above the fixed canvas without a stacking context that would trap modals */}
+      <div className="relative mx-auto max-w-screen-xl px-6 md:px-12 lg:flex lg:items-start lg:justify-between lg:gap-4 lg:px-24">
         {/* ─── Left Panel (sticky on desktop) ─── */}
         <header className="hidden lg:sticky lg:top-0 lg:flex lg:max-h-screen lg:w-[480px] lg:shrink-0 lg:flex-col lg:justify-between lg:py-24">
           <div>
-            {/* Profile picture */}
-            <div className="relative mb-6 h-20 w-20 overflow-hidden rounded-full animate-float">
-              <Image
-                src="/images/profile-icon.png"
-                alt="Jirawat Damung"
-                fill
-                className="object-cover"
-                priority
-              />
+            {/* Profile picture; the particle "Jirawat" is drawn into the empty slot beside it */}
+            <div className="mb-6 flex items-center gap-6">
+              <div className="relative h-20 w-20 shrink-0 overflow-hidden rounded-full animate-float">
+                <Image
+                  src="/images/profile-icon.png"
+                  alt="Jirawat Damung"
+                  fill
+                  className="object-cover"
+                  priority
+                />
+              </div>
+              <div data-particle-anchor aria-hidden="true" className="h-20 min-w-0 flex-1" />
             </div>
 
             {/* Name */}
@@ -90,7 +97,7 @@ export default function Home() {
             <div className="flex flex-wrap items-center gap-3">
               <SmoothScrollLink
                 targetId="projects"
-                className="rounded-lg bg-accent px-5 py-2 text-sm font-medium text-white transition-colors hover:bg-accent/90"
+                className="rounded-lg bg-accent px-5 py-2 text-sm font-medium text-accent-foreground transition-colors hover:bg-accent/90"
               >
                 {t("hero.viewWork")}
               </SmoothScrollLink>
@@ -143,14 +150,17 @@ export default function Home() {
 
         {/* ─── Mobile Hero (visible only on mobile/tablet) ─── */}
         <div className="pt-20 pb-12 lg:hidden">
-          <div className="relative mb-6 h-20 w-20 overflow-hidden rounded-full animate-float">
-            <Image
-              src="/images/profile-icon.png"
-              alt="Jirawat Damung"
-              fill
-              className="object-cover"
-              priority
-            />
+          <div className="mb-6 flex items-center gap-6">
+            <div className="relative h-20 w-20 shrink-0 overflow-hidden rounded-full animate-float">
+              <Image
+                src="/images/profile-icon.png"
+                alt="Jirawat Damung"
+                fill
+                className="object-cover"
+                priority
+              />
+            </div>
+            <div data-particle-anchor aria-hidden="true" className="h-20 min-w-0 flex-1" />
           </div>
 
           <h1 className="text-4xl font-bold leading-tight tracking-tight">
@@ -171,7 +181,7 @@ export default function Home() {
           <div className="mt-6 flex flex-wrap items-center gap-3">
             <SmoothScrollLink
               targetId="projects"
-              className="rounded-lg bg-accent px-5 py-2 text-sm font-medium text-white transition-colors hover:bg-accent/90"
+              className="rounded-lg bg-accent px-5 py-2 text-sm font-medium text-accent-foreground transition-colors hover:bg-accent/90"
             >
               {t("hero.viewWork")}
             </SmoothScrollLink>
