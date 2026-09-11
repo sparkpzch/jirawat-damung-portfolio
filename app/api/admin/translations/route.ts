@@ -30,26 +30,27 @@ export async function PUT(request: Request) {
     for (const [key, value] of Object.entries(keys)) {
       if (!value.trim()) continue;
 
-      // Escape special characters for the replacement value
-      const escaped = value
-        .replace(/\\/g, "\\\\")
-        .replace(/"/g, '\\"')
-        .replace(/\n/g, "\\n");
+      // Escape the value as a JSON string literal (handles quotes, backslashes,
+      // newlines, and control characters), then strip the surrounding quotes
+      // JSON.stringify adds since the regex below supplies its own.
+      const escaped = JSON.stringify(value).slice(1, -1);
+      // Also escape "$" so it can't be misread as a replacement pattern
+      // (e.g. "$&", "$1") by String.prototype.replace.
+      const escapedForReplacement = escaped.replace(/\$/g, "$$$$");
 
       // Match the key in the file and replace its value
       // Handles both single-line: "key": "value",
       // and multi-line:  "key":\n    "value",
-      const singleLineRegex = new RegExp(
-        `("${key.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}":\\s*)"([^"]*)"`,
-      );
+      const keyPattern = key.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+      const singleLineRegex = new RegExp(`("${keyPattern}":\\s*)"([^"]*)"`);
       const multiLineRegex = new RegExp(
-        `("${key.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}":\\s*\\n\\s*)"([^"]*)"`,
+        `("${keyPattern}":\\s*\\n\\s*)"([^"]*)"`,
       );
 
       if (multiLineRegex.test(content)) {
-        content = content.replace(multiLineRegex, `$1"${escaped}"`);
+        content = content.replace(multiLineRegex, `$1"${escapedForReplacement}"`);
       } else if (singleLineRegex.test(content)) {
-        content = content.replace(singleLineRegex, `$1"${escaped}"`);
+        content = content.replace(singleLineRegex, `$1"${escapedForReplacement}"`);
       }
       // If key not found, skip (don't add new keys via admin)
     }

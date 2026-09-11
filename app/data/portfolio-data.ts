@@ -12,14 +12,34 @@ export interface Project {
   prizeLinks?: { label: string; href: string }[];
 }
 
+/** Groups experiences by where/how the work happened, so the timeline can
+ *  show a per-group duration summary instead of one long undifferentiated list. */
+export type ExperienceGroupId =
+  | "cosi"
+  | "internship"
+  | "outsource"
+  | "competitions";
+
+export interface ExperienceGroup {
+  id: ExperienceGroupId;
+  label: string;
+  org: string;
+  duration: string;
+}
+
 export interface Experience {
   id: string;
+  groupId: ExperienceGroupId;
   title: string;
   org: string;
   period: string;
   description: string;
   tags: string[];
   image: string;
+  /** "contain" for wordmark/logo images that would lose their subject to an
+   *  object-cover crop (e.g. a wide client logo); defaults to "cover" for
+   *  regular screenshots and photos. */
+  imageFit?: "cover" | "contain";
   images?: string[];
   award?: string;
   prizeLinks?: { label: string; href: string }[];
@@ -215,9 +235,40 @@ export const projects: Project[] = [
   },
 ];
 
+/** Duration badges are curated by hand rather than derived from `period`
+ *  strings — periods overlap across an academic term, so a parsed sum
+ *  would misstate the real time invested. Update alongside the entries below. */
+export const experienceGroups: ExperienceGroup[] = [
+  {
+    id: "cosi",
+    label: "Center of Specialty Innovation (CoSI)",
+    org: "Bangkok University",
+    duration: "2 yrs",
+  },
+  {
+    id: "internship",
+    label: "Research Internship",
+    org: "Kanagawa Institute of Technology, Japan",
+    duration: "2 mo",
+  },
+  {
+    id: "outsource",
+    label: "Outsourced Client Projects",
+    org: "Chulalongkorn Hospital · Novartis",
+    duration: "2 yrs",
+  },
+  {
+    id: "competitions",
+    label: "Competitions & Recognition",
+    org: "Independent research and contests",
+    duration: "Awards",
+  },
+];
+
 export const experiences: Experience[] = [
   {
     id: "exp-8",
+    groupId: "internship",
     title: "Research Intern — Aunda AI Penetration Testing Agent",
     org: "Kanagawa Institute of Technology",
     period: "Jun 2026 – Jul 2026",
@@ -235,6 +286,7 @@ export const experiences: Experience[] = [
   },
   {
     id: "exp-2",
+    groupId: "cosi",
     title: "Research Assistant — School of Survival (Dentsu)",
     org: "CoSI, Bangkok University",
     period: "Nov 2023 – Apr 2025",
@@ -257,6 +309,7 @@ export const experiences: Experience[] = [
   },
   {
     id: "exp-3",
+    groupId: "cosi",
     title: "Research Assistant — Center of Specialty Innovation (CoSI)",
     org: "CoSI, Bangkok University",
     period: "Nov 2023 – Apr 2025",
@@ -268,6 +321,7 @@ export const experiences: Experience[] = [
   },
   {
     id: "exp-4",
+    groupId: "cosi",
     title: "Research Assistant — CoSI Drone Pilot (DTI)",
     org: "CoSI, Bangkok University",
     period: "Mar 2024 – Jan 2025",
@@ -278,7 +332,21 @@ export const experiences: Experience[] = [
     award: "",
   },
   {
+    id: "exp-9",
+    groupId: "outsource",
+    title: "Full-Stack Developer — NovarQuiz",
+    org: "Novartis (via Bangkok University outsourced project)",
+    period: "Apr 2026 – Present",
+    description:
+      "Built NovarQuiz, a branching-logic quiz platform for healthcare-professional engagement, on Next.js and React with PostgreSQL for persistent content and Firebase Realtime Database for live host-led sessions. Implemented real-time leaderboards, an admin analytics dashboard, and rate-limited API routes secured with Firebase Auth and signed session cookies.",
+    tags: ["Next.js", "React", "PostgreSQL", "Firebase"],
+    image: "/images/NovartisLOGO.png",
+    imageFit: "contain",
+    award: "",
+  },
+  {
     id: "exp-6",
+    groupId: "outsource",
     title: "Full-Stack Developer — Stin-Counseling",
     org: "Chulalongkorn Hospital Thai Red Cross Society",
     period: "Jun 2024 – Nov 2024",
@@ -290,6 +358,7 @@ export const experiences: Experience[] = [
   },
   {
     id: "exp-7",
+    groupId: "outsource",
     title: "Game Developer — Good Nurse",
     org: "Chulalongkorn Hospital Thai Red Cross Society",
     period: "Apr 2024 – Oct 2024",
@@ -300,6 +369,7 @@ export const experiences: Experience[] = [
   },
   {
     id: "exp-5",
+    groupId: "competitions",
     title: "GRCC Racer GP Autonomous AI Car Race — Best Safety Award",
     org: "Bangkok University x Kanagawa Institute of Technology",
     period: "Jun 2024 – Aug 2024",
@@ -311,6 +381,7 @@ export const experiences: Experience[] = [
   },
   {
     id: "exp-1",
+    groupId: "competitions",
     title: "IEEE ChatGPT4PCG Competition — Global 3rd Place",
     org: "IEEE Conference on Games (CoG)",
     period: "Apr 2024 – Aug 2024",

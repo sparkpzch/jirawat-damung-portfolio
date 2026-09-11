@@ -1,10 +1,16 @@
 "use client";
 
-import { useState, useRef, type MouseEvent } from "react";
+import { useMemo, useState, useRef, type MouseEvent } from "react";
 import Image from "next/image";
 import { AnimateOnScroll } from "./animate-on-scroll";
 import { DetailModal } from "./detail-modal";
-import { experiences, projects, type Experience } from "../data/portfolio-data";
+import {
+  experiences,
+  experienceGroups,
+  projects,
+  type Experience,
+  type ExperienceGroup,
+} from "../data/portfolio-data";
 import {
   AdminCardActions,
   AdminAddButton,
@@ -12,6 +18,17 @@ import {
   isAdminMode,
 } from "./admin-panel";
 import { useLanguage } from "./language-context";
+
+/** Buckets experiences under their group, preserving each group's declared
+ *  order and dropping any group that currently has no entries. */
+function groupExperiences(items: Experience[], groups: ExperienceGroup[]) {
+  return groups
+    .map((group) => ({
+      group,
+      items: items.filter((exp) => exp.groupId === group.id),
+    }))
+    .filter((bucket) => bucket.items.length > 0);
+}
 
 /* ─── Find a matching project for an experience entry ─── */
 function findProjectLinks(exp: Experience) {
@@ -125,17 +142,54 @@ function ExperienceCard({
           </div>
 
           {/* Thumbnail */}
-          <div className="relative hidden h-16 w-24 shrink-0 overflow-hidden rounded-lg sm:block">
+          <div
+            className={`relative hidden h-16 w-24 shrink-0 overflow-hidden rounded-lg sm:block ${
+              exp.imageFit === "contain" ? "bg-white p-2" : ""
+            }`}
+          >
             <Image
               src={exp.image}
               alt={exp.title}
               fill
               sizes="96px"
-              className="object-cover transition-transform duration-300 group-hover:scale-110"
+              className={`transition-transform duration-300 group-hover:scale-110 ${
+                exp.imageFit === "contain" ? "object-contain" : "object-cover"
+              }`}
             />
           </div>
         </div>
       </div>
+    </div>
+  );
+}
+
+/* ─── Group header: org name + total time invested ─── */
+function ExperienceGroupHeader({
+  group,
+  t,
+  locale,
+}: {
+  group: ExperienceGroup;
+  t: (key: string) => string;
+  locale: string;
+}) {
+  const label =
+    locale === "en" ? group.label : t(`expgroup-${group.id}.label`);
+  const org = locale === "en" ? group.org : t(`expgroup-${group.id}.org`);
+  const duration =
+    locale === "en" ? group.duration : t(`expgroup-${group.id}.duration`);
+
+  return (
+    <div className="mb-3 flex items-baseline justify-between gap-3">
+      <div className="min-w-0">
+        <h3 className="text-xs font-bold uppercase tracking-wider text-foreground">
+          {label}
+        </h3>
+        <p className="mt-0.5 text-[11px] text-muted">{org}</p>
+      </div>
+      <span className="shrink-0 rounded-full bg-accent/10 px-2.5 py-1 text-[11px] font-semibold text-accent">
+        {duration}
+      </span>
     </div>
   );
 }
@@ -148,6 +202,11 @@ export function ExperienceSection() {
     initial?: Record<string, string>;
   }>({ open: false });
   const { t, locale } = useLanguage();
+
+  const groupedExperiences = useMemo(
+    () => groupExperiences(experiences, experienceGroups),
+    [],
+  );
 
   const handleDelete = async (id: string) => {
     await fetch(`/api/admin/experiences?id=${id}`, { method: "DELETE" });
@@ -176,22 +235,37 @@ export function ExperienceSection() {
           </h2>
         </AnimateOnScroll>
 
-        <div className="relative flex flex-col gap-3 pl-8">
-          {/* Timeline vertical line */}
-          <div
-            aria-hidden="true"
-            className="absolute left-[14px] top-4 bottom-4 w-px bg-gradient-to-b from-transparent via-accent/30 to-transparent"
-          />
-          {experiences.map((exp, i) => (
-            <AnimateOnScroll key={exp.id} animation="fade-up" delay={i * 60}>
-              <ExperienceCard
-                exp={exp}
-                onSelect={() => setSelected(exp)}
-                onEdit={() => handleEdit(exp)}
-                onDelete={() => handleDelete(exp.id)}
-                t={t}
-                locale={locale}
-              />
+        <div className="flex flex-col gap-8">
+          {groupedExperiences.map(({ group, items }, groupIndex) => (
+            <AnimateOnScroll
+              key={group.id}
+              animation="fade-up"
+              delay={groupIndex * 60}
+            >
+              <ExperienceGroupHeader group={group} t={t} locale={locale} />
+              <div className="relative flex flex-col gap-3 pl-8">
+                {/* Timeline vertical line, scoped to this group */}
+                <div
+                  aria-hidden="true"
+                  className="absolute left-[14px] top-4 bottom-4 w-px bg-gradient-to-b from-transparent via-accent/30 to-transparent"
+                />
+                {items.map((exp, i) => (
+                  <AnimateOnScroll
+                    key={exp.id}
+                    animation="fade-up"
+                    delay={i * 60}
+                  >
+                    <ExperienceCard
+                      exp={exp}
+                      onSelect={() => setSelected(exp)}
+                      onEdit={() => handleEdit(exp)}
+                      onDelete={() => handleDelete(exp.id)}
+                      t={t}
+                      locale={locale}
+                    />
+                  </AnimateOnScroll>
+                ))}
+              </div>
             </AnimateOnScroll>
           ))}
         </div>
@@ -226,6 +300,7 @@ export function ExperienceSection() {
         }
         image={selected?.image ?? ""}
         images={selected?.images}
+        imageFit={selected?.imageFit}
         description={
           selected
             ? locale === "en"

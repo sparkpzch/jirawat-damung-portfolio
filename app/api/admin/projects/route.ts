@@ -1,39 +1,14 @@
 import { NextResponse } from "next/server";
-import { readFile, writeFile } from "fs/promises";
-import path from "path";
 import { checkAdminAuth } from "../auth";
+import { readDataArray, writeDataArray } from "../data-file";
 
-const DATA_PATH = path.join(process.cwd(), "app/data/portfolio-data.ts");
-
-/** Extract the `projects` array from the TypeScript source */
-async function readProjects() {
-  const content = await readFile(DATA_PATH, "utf-8");
-  const match = content.match(
-    /export\s+const\s+projects:\s*Project\[\]\s*=\s*(\[[\s\S]*?\n\];)/,
-  );
-  if (!match)
-    throw new Error("Could not parse projects from portfolio-data.ts");
-  // Use Function constructor to evaluate the array literal safely
-  return JSON.parse(
-    match[1]
-      .replace(/,(\s*[\]}])/g, "$1") // strip trailing commas
-      .replace(/'/g, '"'), // normalise quotes
-  );
+interface StoredProject extends Record<string, unknown> {
+  id: string;
 }
 
-/** Write the `projects` array back into the TypeScript source */
-async function writeProjects(projects: Record<string, unknown>[]) {
-  let content = await readFile(DATA_PATH, "utf-8");
-  const serialized = JSON.stringify(projects, null, 2)
-    .replace(/\n/g, "\n  ") // indent body to match file style
-    .replace(/^/, "  ") // indent opening bracket
-    .replace(/\n  \]$/, "\n]"); // un-indent closing bracket
-  content = content.replace(
-    /export\s+const\s+projects:\s*Project\[\]\s*=\s*\[[\s\S]*?\n\];/,
-    `export const projects: Project[] = ${serialized.trimStart()};`,
-  );
-  await writeFile(DATA_PATH, content, "utf-8");
-}
+const readProjects = () => readDataArray<StoredProject>("projects");
+const writeProjects = (projects: StoredProject[]) =>
+  writeDataArray("projects", "Project", projects);
 
 // GET /api/admin/projects — list all projects
 export async function GET(request: Request) {
@@ -75,7 +50,7 @@ export async function PUT(request: Request) {
 
   const body = await request.json();
   const projects = await readProjects();
-  const index = projects.findIndex((p: { id: string }) => p.id === body.id);
+  const index = projects.findIndex((p) => p.id === body.id);
 
   if (index === -1) {
     return NextResponse.json({ error: "Project not found" }, { status: 404 });
@@ -96,7 +71,7 @@ export async function DELETE(request: Request) {
   const id = searchParams.get("id");
   const projects = await readProjects();
 
-  const filtered = projects.filter((p: { id: string }) => p.id !== id);
+  const filtered = projects.filter((p) => p.id !== id);
   await writeProjects(filtered);
 
   return NextResponse.json({ success: true });

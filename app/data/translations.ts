@@ -41,6 +41,18 @@ const en: TranslationMap = {
 
   // ── Experience ──
   "experience.heading": "Experience",
+  "expgroup-cosi.label": "Center of Specialty Innovation (CoSI)",
+  "expgroup-cosi.org": "Bangkok University",
+  "expgroup-cosi.duration": "2 yrs",
+  "expgroup-internship.label": "Research Internship",
+  "expgroup-internship.org": "Kanagawa Institute of Technology, Japan",
+  "expgroup-internship.duration": "2 mo",
+  "expgroup-outsource.label": "Outsourced Client Projects",
+  "expgroup-outsource.org": "Chulalongkorn Hospital · Novartis",
+  "expgroup-outsource.duration": "2 yrs",
+  "expgroup-competitions.label": "Competitions & Recognition",
+  "expgroup-competitions.org": "Independent research and contests",
+  "expgroup-competitions.duration": "Awards",
   "exp-8.title": "Research Intern — Aunda AI Penetration Testing Agent",
   "exp-8.org": "Kanagawa Institute of Technology",
   "exp-8.period": "Jun 2026 – Jul 2026",
@@ -68,21 +80,26 @@ const en: TranslationMap = {
   "exp-4.period": "Mar 2024 – Jan 2025",
   "exp-4.description":
     "Developed a VR drone flight simulator in Unity/C# in collaboration with the Defence Technology Institute (DTI). Programmed circular flight trajectories using Polar Coordinate systems.",
-  "exp-5.title": "GRCC Racer GP Autonomous AI Car Race — รางวัล Best Safety",
-  "exp-5.org": "มหาวิทยาลัยกรุงเทพ x สถาบันเทคโนโลยีคานากาวะ",
-  "exp-5.period": "มิ.ย. 2567 – ส.ค. 2567",
-  "exp-5.description":
-    "พัฒนารถแข่งอัตโนมัติโดยใช้ DonkeyCar AI framework ได้รับรางวัล Best Safety Award สำหรับการหลบหลีกสิ่งกีดขวางและความเสถียรของรถ",
+  "exp-9.title": "Full-Stack Developer — NovarQuiz",
+  "exp-9.org": "Novartis (via Bangkok University outsourced project)",
+  "exp-9.period": "Apr 2026 – Present",
+  "exp-9.description":
+    "Built NovarQuiz, a branching-logic quiz platform for healthcare-professional engagement, on Next.js and React with PostgreSQL for persistent content and Firebase Realtime Database for live host-led sessions. Implemented real-time leaderboards, an admin analytics dashboard, and rate-limited API routes secured with Firebase Auth and signed session cookies.",
   "exp-6.title": "Full-Stack Developer — Stin-Counseling",
-  "exp-6.org": "โรงพยาบาลจุฬาลงกรณ์สภากาชาดไทย",
-  "exp-6.period": "มิ.ย. 2567 – พ.ย. 2567",
+  "exp-6.org": "Chulalongkorn Hospital Thai Red Cross Society",
+  "exp-6.period": "Jun 2024 – Nov 2024",
   "exp-6.description":
-    "ออกแบบและพัฒนาแพลตฟอร์มให้คำปรึกษาสุขภาพจิตโดยใช้ Next.js, Node.js และ AWS (RDS, S3, Amplify) พร้อม CI/CD ผ่าน GitHub Actions",
+    "Designed and developed a mental health counseling platform using Next.js, Node.js, and AWS (RDS, S3, Amplify) with CI/CD via GitHub Actions.",
   "exp-7.title": "Game Developer — Good Nurse",
-  "exp-7.org": "โรงพยาบาลจุฬาลงกรณ์ สภากาชาดไทย",
-  "exp-7.period": "เม.ย. 2567 – ต.ค. 2567",
+  "exp-7.org": "Chulalongkorn Hospital Thai Red Cross Society",
+  "exp-7.period": "Apr 2024 – Oct 2024",
   "exp-7.description":
-    "สร้างเกมจำลองทางการแพทย์ใน Unity สำหรับฝึกอบรมพยาบาล ออกแบบสถานการณ์เชิงโต้ตอบและระบบประเมินผล",
+    "Created a medical simulation game in Unity for nursing training. Designed interactive scenarios and performance evaluation systems.",
+  "exp-5.title": "GRCC Racer GP Autonomous AI Car Race — Best Safety Award",
+  "exp-5.org": "Bangkok University x Kanagawa Institute of Technology",
+  "exp-5.period": "Jun 2024 – Aug 2024",
+  "exp-5.description":
+    "Developed an autonomous racing car using the DonkeyCar AI framework. Won Best Safety Award for obstacle avoidance and vehicle stability.",
 
   // ── Skills ──
   "skills.heading": "Skills & Technologies",
@@ -187,6 +204,18 @@ const th: TranslationMap = {
 
   // ── Experience ──
   "experience.heading": "ประสบการณ์",
+  "expgroup-cosi.label": "ศูนย์นวัตกรรมเฉพาะทาง (CoSI)",
+  "expgroup-cosi.org": "มหาวิทยาลัยกรุงเทพ",
+  "expgroup-cosi.duration": "2 ปี",
+  "expgroup-internship.label": "นักศึกษาฝึกงานวิจัย",
+  "expgroup-internship.org": "สถาบันเทคโนโลยีคานากาวะ ประเทศญี่ปุ่น",
+  "expgroup-internship.duration": "2 เดือน",
+  "expgroup-outsource.label": "โปรเจกต์ Outsource ให้ลูกค้าภายนอก",
+  "expgroup-outsource.org": "โรงพยาบาลจุฬาลงกรณ์ · Novartis",
+  "expgroup-outsource.duration": "2 ปี",
+  "expgroup-competitions.label": "การแข่งขันและรางวัล",
+  "expgroup-competitions.org": "งานวิจัยและการแข่งขันส่วนตัว",
+  "expgroup-competitions.duration": "รางวัล",
   "exp-8.title": "นักศึกษาฝึกงานวิจัย — โปรเจกต์ Aunda (AI Penetration Testing Agent)",
   "exp-8.org": "สถาบันเทคโนโลยีคานากาวะ",
   "exp-8.period": "มิ.ย. 2569 – ก.ค. 2569",
@@ -216,6 +245,11 @@ const th: TranslationMap = {
   "exp-4.period": "มี.ค. 2567 – ม.ค. 2568",
   "exp-4.description":
     "พัฒนาเครื่องจำลองการบินโดรน VR ด้วย Unity ร่วมกับสถาบันเทคโนโลยีป้องกันประเทศ (DTI) โดยหน้าที่ของผมคือเขียนโปรแกรมเส้นทางบินวงกลมโดยใช้ Polar Coordinate",
+  "exp-9.title": "Full-Stack Developer — NovarQuiz",
+  "exp-9.org": "Novartis (โปรเจกต์ Outsource ผ่านมหาวิทยาลัยกรุงเทพ)",
+  "exp-9.period": "เม.ย. 2569 – ปัจจุบัน",
+  "exp-9.description":
+    "พัฒนา NovarQuiz แพลตฟอร์มควิซแบบแตกกิ่งเนื้อหา (branching logic) สำหรับสร้าง engagement กับบุคลากรทางการแพทย์ ด้วย Next.js และ React โดยใช้ PostgreSQL เก็บข้อมูลถาวรและ Firebase Realtime Database สำหรับเซสชันสดที่มีผู้ดำเนินรายการ พร้อมระบบกระดานผู้นำแบบเรียลไทม์ แดชบอร์ดวิเคราะห์ข้อมูลสำหรับแอดมิน และ API ที่มี rate limit และยืนยันตัวตนด้วย Firebase Auth ร่วมกับ session cookie แบบเซ็นชื่อ",
   "exp-5.title": "GRCC Racer GP Autonomous AI Car Race — รางวัล Best Safety",
   "exp-5.org": "มหาวิทยาลัยกรุงเทพ x สถาบันเทคโนโลยีคานากาวะ",
   "exp-5.period": "มิ.ย. 2567 – ส.ค. 2567",

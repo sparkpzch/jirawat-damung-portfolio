@@ -13,6 +13,7 @@ interface DetailModalProps {
   description: string;
   tags: string[];
   period?: string;
+  imageFit?: "cover" | "contain";
   links?: { label: string; href: string }[];
   extraLinks?: { label: string; href: string }[];
 }
@@ -52,6 +53,7 @@ function DetailModalContent({
   images,
   description,
   tags,
+  imageFit = "cover",
   links,
   extraLinks,
 }: DetailModalProps) {
@@ -172,7 +174,9 @@ function DetailModalContent({
         {/* Image / Image Carousel */}
         {imageList.length > 0 && (
           <div
-            className="relative h-48 sm:h-72 w-full overflow-hidden group shrink-0"
+            className={`relative h-48 sm:h-72 w-full overflow-hidden group shrink-0 ${
+              imageFit === "contain" ? "bg-white p-8" : ""
+            }`}
             onTouchStart={hasMultipleImages ? handleTouchStart : undefined}
             onTouchMove={hasMultipleImages ? handleTouchMove : undefined}
             onTouchEnd={hasMultipleImages ? handleTouchEnd : undefined}
@@ -188,7 +192,9 @@ function DetailModalContent({
                 alt={`${title} - image ${currentImageIndex + 1}`}
                 fill
                 sizes="(max-width: 640px) 100vw, 512px"
-                className="object-cover select-none pointer-events-none"
+                className={`select-none pointer-events-none ${
+                  imageFit === "contain" ? "object-contain" : "object-cover"
+                }`}
                 draggable={false}
               />
             </div>

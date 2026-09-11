@@ -2,6 +2,7 @@
 
 import { useState, useCallback, useEffect, type FormEvent } from "react";
 import { getTranslation } from "../data/translations";
+import { experienceGroups, type ExperienceGroupId } from "../data/portfolio-data";
 
 /* ─── Types ─── */
 interface ProjectForm {
@@ -16,6 +17,7 @@ interface ProjectForm {
 
 interface ExperienceForm {
   id?: string;
+  groupId: ExperienceGroupId;
   title: string;
   org: string;
   period: string;
@@ -37,6 +39,7 @@ const emptyProject: ProjectForm = {
 };
 
 const emptyExperience: ExperienceForm = {
+  groupId: experienceGroups[0].id,
   title: "",
   org: "",
   period: "",
@@ -182,6 +185,7 @@ export function AdminFormModal({
     const id = initial.id.replace("exp-", "");
     setThForm({
       id: initial.id,
+      groupId: (initial as ExperienceForm).groupId ?? experienceGroups[0].id,
       title: getTranslation("th", `exp-${id}.title`),
       org: getTranslation("th", `exp-${id}.org`),
       period: getTranslation("th", `exp-${id}.period`),
@@ -425,6 +429,20 @@ export function AdminFormModal({
               )}
 
               {/* Shared fields (same for both languages) */}
+              <FormSelect
+                label="Group"
+                value={experienceForm.groupId}
+                onChange={(v) =>
+                  setExperienceForm((f) => ({
+                    ...f,
+                    groupId: v as ExperienceGroupId,
+                  }))
+                }
+                options={experienceGroups.map((g) => ({
+                  value: g.id,
+                  label: g.label,
+                }))}
+              />
               <FormField
                 label="Image Path"
                 value={experienceForm.image}
@@ -500,6 +518,35 @@ function FormField({
         placeholder={placeholder}
         className="mt-1 w-full rounded-lg border border-border bg-card-bg px-3 py-2 text-sm text-foreground outline-none transition-colors focus:border-accent"
       />
+    </div>
+  );
+}
+
+function FormSelect({
+  label,
+  value,
+  onChange,
+  options,
+}: {
+  label: string;
+  value: string;
+  onChange: (v: string) => void;
+  options: { value: string; label: string }[];
+}) {
+  return (
+    <div>
+      <label className="block text-sm font-medium text-muted">{label}</label>
+      <select
+        value={value}
+        onChange={(e) => onChange(e.target.value)}
+        className="mt-1 w-full rounded-lg border border-border bg-card-bg px-3 py-2 text-sm text-foreground outline-none transition-colors focus:border-accent"
+      >
+        {options.map((opt) => (
+          <option key={opt.value} value={opt.value}>
+            {opt.label}
+          </option>
+        ))}
+      </select>
     </div>
   );
 }
