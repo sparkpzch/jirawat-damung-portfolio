@@ -160,7 +160,7 @@ export default function Home() {
                 priority
               />
             </div>
-            <div data-particle-anchor aria-hidden="true" className="h-20 min-w-0 flex-1" />
+            <div data-particle-anchor="pinned" aria-hidden="true" className="h-20 min-w-0 flex-1" />
           </div>
 
           <h1 className="text-4xl font-bold leading-tight tracking-tight">

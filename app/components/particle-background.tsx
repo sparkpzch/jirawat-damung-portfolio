@@ -133,10 +133,29 @@ function makeSprites(palette: Palette) {
   );
 }
 
-function readAnchor() {
+interface AnchorBox {
+  left: number;
+  top: number;
+  width: number;
+  height: number;
+}
+
+/**
+ * A slot marked `data-particle-anchor="pinned"` keeps its top-of-page position
+ * after it scrolls away (the mobile hero), so the word stays on screen and
+ * scatters with scroll the way it does beside the sticky desktop panel.
+ */
+function readAnchor(): AnchorBox | null {
   for (const el of document.querySelectorAll<HTMLElement>(ANCHOR_SELECTOR)) {
     const rect = el.getBoundingClientRect();
-    if (rect.width > 0 && rect.height > 0) return rect;
+    if (rect.width === 0 || rect.height === 0) continue;
+    const pinned = el.dataset.particleAnchor === "pinned";
+    return {
+      left: rect.left,
+      top: pinned ? rect.top + window.scrollY : rect.top,
+      width: rect.width,
+      height: rect.height,
+    };
   }
   return null;
 }
@@ -240,7 +259,7 @@ export function ParticleBackground() {
     let lastTime = 0;
     let rafId = 0;
 
-    function build(anchor: DOMRect, scatter: boolean) {
+    function build(anchor: AnchorBox, scatter: boolean) {
       built = true;
       slot.width = anchor.width;
       slot.height = anchor.height;
@@ -508,7 +527,7 @@ export function ParticleBackground() {
     });
 
     if (reduceMotion) {
-      // No animation loop, but the mobile slot still moves with the page.
+      // No animation loop, but the scatter still has to follow the scroll position.
       window.addEventListener("scroll", renderStatic, { passive: true });
     } else {
       window.addEventListener("pointermove", onPointerMove, { passive: true });
