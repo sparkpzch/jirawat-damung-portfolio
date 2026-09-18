@@ -36,6 +36,12 @@ function ProjectCard({
   const title = locale === "en" ? project.title : t(`proj-${id}.title`);
   const description =
     locale === "en" ? project.description : t(`proj-${id}.description`);
+  // A project can name its own label ("Visit GitHub", "Explore in 3D");
+  // otherwise fall back to the generic wording.
+  const infoLabel = t(
+    project.infoLabel ??
+      (project.github ? "projects.moreInfo" : "projects.moreInformation"),
+  );
 
   const handleMouseMove = (e: MouseEvent) => {
     const el = cardRef.current;
@@ -130,7 +136,7 @@ function ProjectCard({
                     className="inline-flex items-center gap-1.5 rounded-lg bg-accent px-4 py-2 text-xs font-medium text-accent-foreground transition-colors hover:bg-accent/90"
                   >
                     <IconArrowUpRight size={14} className="text-accent-foreground" />
-                    {t("projects.moreInformation")}
+                    {infoLabel}
                   </Link>
                 ) : project.info ? (
                   <a
@@ -140,7 +146,7 @@ function ProjectCard({
                     className="inline-flex items-center gap-1.5 rounded-lg bg-accent px-4 py-2 text-xs font-medium text-accent-foreground transition-colors hover:bg-accent/90"
                   >
                     <IconArrowUpRight size={14} className="text-accent-foreground" />
-                    {t("projects.moreInformation")}
+                    {infoLabel}
                   </a>
                 ) : null}
               </div>
@@ -212,9 +218,7 @@ function ProjectCard({
                     className="inline-flex items-center gap-1.5 rounded-lg bg-accent px-3 py-1.5 text-xs font-medium text-accent-foreground transition-colors hover:bg-accent/90"
                   >
                     <IconArrowUpRight size={14} className="text-accent-foreground" />
-                    {project.github
-                      ? t("projects.moreInfo")
-                      : t("projects.moreInformation")}
+                    {infoLabel}
                   </Link>
                 ) : project.info ? (
                   <a
@@ -224,9 +228,7 @@ function ProjectCard({
                     className="inline-flex items-center gap-1.5 rounded-lg bg-accent px-3 py-1.5 text-xs font-medium text-accent-foreground transition-colors hover:bg-accent/90"
                   >
                     <IconArrowUpRight size={14} className="text-accent-foreground" />
-                    {project.github
-                      ? t("projects.moreInfo")
-                      : t("projects.moreInformation")}
+                    {infoLabel}
                   </a>
                 ) : null}
               </div>
@@ -332,7 +334,9 @@ export function ProjectsSection() {
           ...(selected?.info
             ? [
                 {
-                  label: t("projects.moreInformation"),
+                  label: t(
+                    selected.infoLabel ?? "projects.moreInformation",
+                  ),
                   href: selected.info,
                 },
               ]

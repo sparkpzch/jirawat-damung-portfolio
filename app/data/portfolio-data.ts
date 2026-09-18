@@ -7,6 +7,8 @@ export interface Project {
   tags: string[];
   github?: string;
   info?: string;
+  /** Translation key for the `info` button; defaults to a generic "More Information". */
+  infoLabel?: string;
   featured?: boolean;
   badge?: string;
   prizeLinks?: { label: string; href: string }[];
@@ -143,6 +145,7 @@ export const projects: Project[] = [
     image: "/images/AundaLOGO.png",
     tags: ["Python", "LLM Fine-Tuning", "Kali Linux", "Penetration Testing"],
     info: "https://github.com/sparkpzch/Aunda-Pentester",
+    infoLabel: "projects.visitGithub",
     featured: true,
     badge: "🔐 AI Security Research",
   },
@@ -154,6 +157,7 @@ export const projects: Project[] = [
     image: "/images/project-3d-isometric.png",
     tags: ["Blender", "Three.js"],
     info: "/3disometric",
+    infoLabel: "projects.view3d",
     featured: true,
     badge: "✨ Interactive 3D — Experimental",
   },
@@ -348,12 +352,8 @@ export const experiences: Experience[] = [
     image: "/images/NovartisLOGO.png",
     imageFit: "contain",
     award: "",
-    links: [
-      {
-        label: "Visit",
-        href: "https://novarquiz-website--novartis-decisionlab.us-east4.hosted.app/",
-      },
-    ],
+    // No public link: the deployment is internal to the client.
+    links: [],
   },
   {
     id: "exp-6",
@@ -366,6 +366,8 @@ export const experiences: Experience[] = [
     tags: ["Next.js", "Node.js", "AWS"],
     image: "/images/project-stin-counseling.png",
     award: "",
+    // Explicitly empty so no link is inferred from the matching project entry.
+    links: [],
   },
   {
     id: "exp-7",

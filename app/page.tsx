@@ -19,6 +19,7 @@ import { SkillsSection } from "./components/skills-section";
 import { ContactSection } from "./components/contact-section";
 import { AdminToolbar } from "./components/admin-panel";
 import { MobileNav } from "./components/navbar";
+import { ScrollProgress } from "./components/scroll-progress";
 
 export default function Home() {
   const { t } = useLanguage();
@@ -33,13 +34,15 @@ export default function Home() {
       <MouseSpotlight />
       <div className="grain-overlay" aria-hidden="true" />
 
+      <ScrollProgress />
+
       {/* Mobile nav */}
       <MobileNav />
 
       {/* `relative` lifts text above the fixed canvas without a stacking context that would trap modals */}
       <div className="relative mx-auto max-w-screen-xl px-6 md:px-12 lg:grid lg:grid-cols-[minmax(0,3fr)_minmax(0,7fr)] lg:items-start lg:gap-12 xl:px-24">
         {/* ─── Left Panel (sticky on desktop) ─── */}
-        <header className="hidden lg:sticky lg:top-0 lg:flex lg:max-h-screen lg:flex-col lg:justify-between lg:overflow-y-auto lg:py-16 lg:[scrollbar-width:thin]">
+        <header className="side-panel hidden lg:sticky lg:top-0 lg:flex lg:h-screen lg:flex-col lg:justify-between lg:overflow-hidden">
           <div>
             {/* Profile picture; the particle "Jirawat" is drawn into the empty slot beside it */}
             <div className="mb-6 flex items-center gap-6">
@@ -74,7 +77,7 @@ export default function Home() {
             </p>
 
             {/* Navigation */}
-            <nav className="mt-12" aria-label="In-page navigation">
+            <nav className="side-panel-nav mt-12" aria-label="In-page navigation">
               <ul className="flex flex-col">
                 {navLinks.map((link) => (
                   <li key={link.targetId}>
@@ -93,37 +96,6 @@ export default function Home() {
 
           {/* Bottom: socials + toggles */}
           <div className="flex flex-col gap-6">
-            {/* CTA buttons */}
-            <div className="flex flex-wrap items-center gap-3">
-              <SmoothScrollLink
-                targetId="projects"
-                className="rounded-lg bg-accent px-5 py-2 text-sm font-medium text-accent-foreground transition-colors hover:bg-accent/90"
-              >
-                {t("hero.viewWork")}
-              </SmoothScrollLink>
-              <a
-                href="https://drive.google.com/drive/folders/1fxZ4rbBJAY6krp_c5tmK2VL0VTwgiyVR?usp=sharing"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-lg border border-accent/50 px-5 py-2 text-sm font-medium text-accent transition-colors hover:bg-accent/10"
-              >
-                <svg
-                  className="h-4 w-4"
-                  fill="none"
-                  viewBox="0 0 24 24"
-                  stroke="currentColor"
-                  strokeWidth={2}
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"
-                  />
-                </svg>
-                {t("hero.resume")}
-              </a>
-            </div>
-
             {/* Social links + toggles */}
             <div className="flex flex-wrap items-center gap-5">
               {socialLinks.map((link) => (
@@ -180,38 +152,11 @@ export default function Home() {
 
           <div className="mt-6 flex flex-wrap items-center gap-3">
             <SmoothScrollLink
-              targetId="projects"
-              className="rounded-lg bg-accent px-5 py-2 text-sm font-medium text-accent-foreground transition-colors hover:bg-accent/90"
-            >
-              {t("hero.viewWork")}
-            </SmoothScrollLink>
-            <SmoothScrollLink
               targetId="contact"
               className="rounded-lg border border-border px-5 py-2 text-sm font-medium transition-colors hover:bg-foreground/5"
             >
               {t("hero.contact")}
             </SmoothScrollLink>
-            <a
-              href="https://drive.google.com/drive/folders/1fxZ4rbBJAY6krp_c5tmK2VL0VTwgiyVR?usp=sharing"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-lg border border-accent/50 px-5 py-2 text-sm font-medium text-accent transition-colors hover:bg-accent/10"
-            >
-              <svg
-                className="h-4 w-4"
-                fill="none"
-                viewBox="0 0 24 24"
-                stroke="currentColor"
-                strokeWidth={2}
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"
-                />
-              </svg>
-              {t("hero.resume")}
-            </a>
           </div>
 
           <div className="mt-6 flex items-center gap-5">

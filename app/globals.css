@@ -254,6 +254,44 @@ body {
   z-index: 2;
 }
 
+/* ─── Left side panel ───
+ * Pinned to the viewport height and never scrolls on its own, so on short
+ * screens the spacing tightens rather than letting the socials row fall off
+ * the bottom edge.
+ */
+@media (min-width: 1024px) {
+  .side-panel {
+    padding-block: 4rem;
+  }
+}
+
+@media (min-width: 1024px) and (max-height: 880px) {
+  .side-panel {
+    padding-block: 2.5rem;
+  }
+  .side-panel-nav {
+    margin-top: 2rem;
+  }
+  .side-panel .nav-link {
+    padding-block: 0.5rem;
+  }
+}
+
+@media (min-width: 1024px) and (max-height: 760px) {
+  .side-panel {
+    padding-block: 1.5rem;
+  }
+  .side-panel-nav {
+    margin-top: 1.25rem;
+  }
+  .side-panel .nav-link {
+    padding-block: 0.375rem;
+  }
+  .side-panel h1 {
+    font-size: 2.1rem;
+  }
+}
+
 /* ─── Nav indicator ─── */
 .nav-indicator {
   transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);

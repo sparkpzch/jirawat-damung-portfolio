@@ -40,38 +40,11 @@ export function HeroSection() {
 
       <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
         <SmoothScrollLink
-          targetId="projects"
-          className="rounded-lg bg-accent px-6 py-2.5 text-sm font-medium text-accent-foreground transition-colors hover:bg-accent/90"
-        >
-          {t("hero.viewWork")}
-        </SmoothScrollLink>
-        <SmoothScrollLink
           targetId="contact"
           className="rounded-lg border border-border px-6 py-2.5 text-sm font-medium transition-colors hover:bg-foreground/5"
         >
           {t("hero.contact")}
         </SmoothScrollLink>
-        <a
-          href="https://drive.google.com/drive/folders/1fxZ4rbBJAY6krp_c5tmK2VL0VTwgiyVR?usp=sharing"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-flex items-center gap-2 rounded-lg border border-accent px-6 py-2.5 text-sm font-medium text-accent transition-colors hover:bg-accent/10"
-        >
-          <svg
-            className="h-4 w-4"
-            fill="none"
-            viewBox="0 0 24 24"
-            stroke="currentColor"
-            strokeWidth={2}
-          >
-            <path
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"
-            />
-          </svg>
-          {t("hero.resume")}
-        </a>
       </div>
 
       <div className="mt-10 flex items-center gap-6">

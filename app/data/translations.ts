@@ -115,6 +115,8 @@ const en: TranslationMap = {
   "projects.moreInfo": "More Info",
   "projects.moreInformation": "More Information",
   "projects.visit": "Visit",
+  "projects.visitGithub": "Visit GitHub",
+  "projects.view3d": "Explore in 3D",
   "proj-9.title": "Aunda — AI Penetration Testing Agent",
   "proj-9.description":
     "An autonomous, privacy-first penetration testing agent built during a research internship at Kanagawa Institute of Technology. Fine-tuned Qwen3.5-9B (QLoRA) on 13,708 citation-traceable security records from ExploitDB, Nuclei, MITRE ATT&CK, and PayloadsAllTheThings, then paired it with a Kali Linux CLI harness that gates every command behind explicit human approval, blocks destructive commands, and cross-checks claimed findings against real output to catch hallucinations. Runs fully locally with no data sent to any cloud LLM, and is benchmarked against base and frontier models using a self-hosted 9-flag CTF range.",
@@ -280,6 +282,8 @@ const th: TranslationMap = {
   "projects.moreInfo": "ข้อมูลเพิ่มเติม",
   "projects.moreInformation": "ข้อมูลเพิ่มเติม",
   "projects.visit": "เข้าชม",
+  "projects.visitGithub": "เข้าชม GitHub",
+  "projects.view3d": "เข้าชมแบบ 3D",
   "proj-9.title": "Aunda — ตัวช่วยทดสอบเจาะระบบด้วย AI",
   "proj-9.description":
     "ตัวช่วยทดสอบเจาะระบบ (Penetration Testing) ที่ทำงานได้ด้วยตัวเองและเน้นความเป็นส่วนตัว พัฒนาขึ้นระหว่างฝึกงานวิจัยที่สถาบันเทคโนโลยีคานากาวะ โดย Fine-tune โมเดล Qwen3.5-9B ด้วยเทคนิค QLoRA บนข้อมูลความปลอดภัยที่ตรวจสอบแหล่งที่มาได้กว่า 13,708 รายการ จาก ExploitDB, Nuclei, MITRE ATT&CK และ PayloadsAllTheThings จับคู่กับ CLI harness บน Kali Linux ที่ต้องได้รับการอนุมัติจากมนุษย์ก่อนรันคำสั่งทุกครั้ง บล็อกคำสั่งอันตราย และตรวจสอบผลลัพธ์จริงก่อนยืนยันว่าเจอช่องโหว่จริงเพื่อลดการหลอน (hallucination) ทำงานแบบรันในเครื่องทั้งหมดโดยไม่ส่งข้อมูลออกไป cloud และมีสนามทดสอบ CTF ของตัวเอง 9 ข้อ ไว้เทียบผลกับโมเดล base และ frontier model",
