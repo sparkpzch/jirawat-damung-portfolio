@@ -17,6 +17,7 @@ import { ExperienceSection } from "./components/experience-section";
 import { ProjectsSection } from "./components/projects-section";
 import { SkillsSection } from "./components/skills-section";
 import { ContactSection } from "./components/contact-section";
+import { SiteFooter } from "./components/site-footer";
 import { AdminToolbar } from "./components/admin-panel";
 import { MobileNav } from "./components/navbar";
 import { ScrollProgress } from "./components/scroll-progress";
@@ -193,6 +194,7 @@ export default function Home() {
           <ProjectsSection />
           <SkillsSection />
           <ContactSection />
+          <SiteFooter />
         </main>
       </div>
 

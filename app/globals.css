@@ -1,44 +1,44 @@
 @import "tailwindcss";
 
 :root {
-  --background: #f4f8ff;
-  --foreground: #0a1a38;
-  --muted: #4b5d7a;
+  --background: #f5f8fc;
+  --foreground: #0f1b2d;
+  --muted: #536179;
   --accent: #1d4ed8;
   --accent-light: #3b82f6;
   --accent-2: #0ea5e9;
   --accent-foreground: #ffffff;
-  --border: rgba(29, 78, 216, 0.12);
-  --card-bg: rgba(255, 255, 255, 0.82);
-  --tag-bg: #e3edff;
+  --border: rgba(15, 27, 45, 0.09);
+  --card-bg: #ffffff;
+  --tag-bg: #e9eff8;
   --section-bg: transparent;
   --projects-bg: transparent;
-  --spotlight: rgba(29, 78, 216, 0.07);
-  --aurora-1: rgba(59, 130, 246, 0.2);
-  --aurora-2: rgba(14, 165, 233, 0.16);
-  --aurora-3: rgba(147, 197, 253, 0.28);
-  --grid-line: rgba(29, 78, 216, 0.05);
+  --spotlight: rgba(29, 78, 216, 0.05);
+  --aurora-1: rgba(59, 130, 246, 0.06);
+  --aurora-2: rgba(14, 165, 233, 0.04);
+  --aurora-3: rgba(147, 197, 253, 0.08);
+  --grid-line: transparent;
 }
 
 /* Mint is a light accent, so anything placed on it takes dark text. */
 .dark {
-  --background: #03060c;
-  --foreground: #e4efff;
-  --muted: #8a9fbd;
+  --background: #1e1f22;
+  --foreground: #ececee;
+  --muted: #9b9da4;
   --accent: #5eead4;
   --accent-light: #99f6e4;
   --accent-2: #3b82f6;
   --accent-foreground: #032420;
-  --border: rgba(94, 234, 212, 0.12);
-  --card-bg: rgba(7, 13, 25, 0.8);
-  --tag-bg: #0b1a2c;
+  --border: rgba(255, 255, 255, 0.08);
+  --card-bg: #26272b;
+  --tag-bg: #2f3035;
   --section-bg: transparent;
   --projects-bg: transparent;
-  --spotlight: rgba(94, 234, 212, 0.06);
-  --aurora-1: rgba(37, 99, 235, 0.26);
-  --aurora-2: rgba(45, 212, 191, 0.13);
-  --aurora-3: rgba(30, 58, 138, 0.35);
-  --grid-line: rgba(94, 234, 212, 0.035);
+  --spotlight: rgba(255, 255, 255, 0.04);
+  --aurora-1: rgba(255, 255, 255, 0.025);
+  --aurora-2: rgba(255, 255, 255, 0.015);
+  --aurora-3: rgba(0, 0, 0, 0.15);
+  --grid-line: transparent;
 }
 
 @theme inline {

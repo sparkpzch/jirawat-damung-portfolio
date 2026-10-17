@@ -56,11 +56,11 @@ const PALETTES: Record<"light" | "dark", Palette> = {
     blend: "lighter", // overlapping glows bloom against black
   },
   light: {
-    from: [29, 78, 216],
-    to: [14, 165, 233],
-    intensity: 0.65,
-    halo: 0.08,
-    coreBoost: 0,
+    from: [15, 32, 92],
+    to: [29, 78, 216],
+    intensity: 1,
+    halo: 0.05,
+    coreBoost: -25, // darken the core so dots read as ink on a pale page
     blend: "source-over", // additive blending washes out to white
   },
 };
@@ -113,7 +113,7 @@ function makeSprite([r, g, b]: RGB, boost: number) {
   if (!ctx) return sprite;
 
   const half = SPRITE_RES / 2;
-  const core = (c: number) => Math.min(255, c + boost);
+  const core = (c: number) => Math.max(0, Math.min(255, c + boost));
   const gradient = ctx.createRadialGradient(half, half, 0, half, half, half);
   gradient.addColorStop(0, `rgba(${core(r)},${core(g)},${core(b)},1)`);
   gradient.addColorStop(0.2, `rgba(${r},${g},${b},0.85)`);

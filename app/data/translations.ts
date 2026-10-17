@@ -154,6 +154,10 @@ const en: TranslationMap = {
   "contact.location": "Location",
   "contact.locationValue": "Bangkok, Thailand",
 
+  // ── Footer ──
+  "footer.inspired": "Design loosely inspired by",
+  "footer.builtWith": "Built with",
+
   // ── GitHub ──
   "github.heading": "GitHub Activity",
   "github.totalRepos": "Total Repos",
@@ -320,6 +324,10 @@ const th: TranslationMap = {
   "contact.linkedin": "LinkedIn",
   "contact.location": "ที่ตั้ง",
   "contact.locationValue": "กรุงเทพมหานคร, ประเทศไทย",
+
+  // ── Footer ──
+  "footer.inspired": "ดีไซน์ได้แรงบันดาลใจจาก",
+  "footer.builtWith": "สร้างด้วย",
 
   // ── GitHub ──
   "github.heading": "กิจกรรม GitHub",
