@@ -107,7 +107,6 @@ export function AboutSection() {
         <div className="prose-justify space-y-4 text-base leading-relaxed text-muted">
           <p dangerouslySetInnerHTML={{ __html: t("about.bio1") }} />
           <p dangerouslySetInnerHTML={{ __html: t("about.bio2") }} />
-          <p dangerouslySetInnerHTML={{ __html: t("about.bio3") }} />
         </div>
       </AnimateOnScroll>
 
@@ -174,9 +173,6 @@ export function AboutSection() {
                     </span>
                     <span className="inline-flex w-fit items-center rounded-full bg-tag-bg px-2.5 py-1 text-[11px] font-medium text-accent">
                       {t("about.thai")}
-                    </span>
-                    <span className="inline-flex w-fit items-center rounded-full bg-tag-bg px-2.5 py-1 text-[11px] font-medium text-accent">
-                      {t("about.japanese")}
                     </span>
                   </div>
                 </div>

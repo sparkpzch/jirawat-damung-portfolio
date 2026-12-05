@@ -28,7 +28,7 @@ export function EducationSection() {
               </p>
               <div className="mt-4 flex flex-wrap gap-4">
                 <span className="inline-flex items-center gap-1.5 rounded-lg bg-tag-bg px-3.5 py-1.5 text-sm font-medium text-accent">
-                  4th Year
+                  Fresh Graduate
                 </span>
                 <span className="inline-flex items-center gap-1.5 rounded-lg bg-tag-bg px-3.5 py-1.5 text-sm font-medium text-accent">
                   GPA 3.68

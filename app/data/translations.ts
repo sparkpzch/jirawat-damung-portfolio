@@ -15,7 +15,7 @@ const en: TranslationMap = {
   "hero.greeting": "Hi, I'm",
   "hero.name": "Jirawat Damung",
   "hero.subtitle": "Software Engineer and AI Researcher",
-  "hero.bio1": "4th-year student and Global AI Competition winner",
+  "hero.bio1": "Fresh Graduate and Global AI Competition winner",
   "hero.bio2":
     "I specialize in Full-Stack Development, AI Engineering, and Unity Development, with a touch of Cybersecurity.",
   "hero.viewWork": "View My Work",
@@ -25,19 +25,16 @@ const en: TranslationMap = {
   // ── About ──
   "about.heading": "About Me",
   "about.bio1":
-    'As a fresh graduate with research and internship experience at <strong class="text-foreground">Bangkok University\'s Center of Specialty Innovation (CoSI)</strong> and the <strong class="text-foreground">Kanagawa Institute of Technology (KAIT)</strong>, I have had the opportunity to work on a variety of projects across <strong class="text-foreground">Artificial Intelligence, Cybersecurity, VR, and Software Development</strong>.',
+    'I\'m a Fresh Graduate who builds software across <strong class="text-foreground">AI, cybersecurity, and full-stack web</strong>. Most of my work comes from research at <strong class="text-foreground">Bangkok University\'s CoSI</strong> and a research internship at <strong class="text-foreground">Kanagawa Institute of Technology (KAIT)</strong> in Japan.',
   "about.bio2":
-    'During my time at CoSI, I contributed to projects including a medical training platform for <strong class="text-foreground">Chulalongkorn Hospital Thai Red Cross Society</strong>, a VR flight simulator in collaboration with the <strong class="text-foreground">Defence Technology Institute (DTI)</strong>, and <strong class="text-foreground">Run Hide Fight</strong> safety education in collaboration with <strong class="text-foreground">Dentsu</strong>. During my internship at <strong class="text-foreground">KAIT</strong>, I developed <strong class="text-foreground">Aunda, an AI-powered security agent</strong> that uses large language models to translate natural-language security tasks into executable commands, with features such as command approval, scope enforcement, vulnerability assessment, and security reporting.',
-  "about.bio3":
-    'I am particularly interested in <strong class="text-foreground">Artificial Intelligence, Cybersecurity, Network Security, and Software Engineering</strong>. I enjoy exploring emerging technologies, solving challenging problems, and turning ideas into practical solutions. As I begin my professional career, I am eager to learn from experienced teams, take on new challenges, and continue growing as a software engineer.',
+    'At CoSI, I built a medical training platform for <strong class="text-foreground">Chulalongkorn Hospital</strong>, a VR drone simulator for the <strong class="text-foreground">Defence Technology Institute (DTI)</strong>, and a safety game with <strong class="text-foreground">Dentsu</strong> that reached 256,000+ players. At KAIT, I built <strong class="text-foreground">Aunda</strong>, a local AI security agent that turns plain-English tasks into gated, verifiable commands. Now I\'m looking for a software engineering role where I can ship practical systems and learn from strong engineers.',
   "about.university": "Bangkok University",
   "about.degree": "Bachelor of Science in Game and Interactive Media",
   "about.school": "School of Information Technology and Innovation",
-  "about.year": "4th Year",
+  "about.year": "Fresh Graduate",
   "about.languages": "Languages",
-  "about.english": "🇺🇸 English",
-  "about.thai": "🇹🇭 Thai",
-  "about.japanese": "🇯🇵 Japanese (a little)",
+  "about.english": "English",
+  "about.thai": "Thai",
 
   // ── Experience ──
   "experience.heading": "Experience",
@@ -184,7 +181,7 @@ const th: TranslationMap = {
   "hero.greeting": "สวัสดี, ผม",
   "hero.name": "จิรวัฒน์ ดามัง",
   "hero.subtitle": "วิศวกรซอฟต์แวร์และนักวิจัยด้าน AI",
-  "hero.bio1": "นักศึกษาชั้นปีที่ 4 และผู้ชนะการแข่งขัน AI ระดับโลก",
+  "hero.bio1": "Fresh Graduate และผู้ชนะการแข่งขัน AI ระดับโลก",
   "hero.bio2":
     "ผมเชี่ยวชาญด้าน Full-Stack Development, AI Engineering และ Unity Development พร้อมความรู้ด้าน Cybersecurity อยู่บ้าง",
   "hero.viewWork": "ดูผลงาน",
@@ -194,19 +191,16 @@ const th: TranslationMap = {
   // ── About ──
   "about.heading": "เกี่ยวกับผม",
   "about.bio1":
-    'ในฐานะบัณฑิตจบใหม่ที่มีประสบการณ์ด้านการวิจัยและการฝึกงานจาก <strong class="text-foreground">Bangkok University\'s Center of Specialty Innovation (CoSI)</strong> และ <strong class="text-foreground">Kanagawa Institute of Technology (KAIT)</strong> ผมมีโอกาสได้ทำงานในโครงการที่หลากหลาย ครอบคลุมทั้งด้าน <strong class="text-foreground">Artificial Intelligence, Cybersecurity, VR และ Software Development</strong>',
+    'ผมเป็น Fresh Graduate ที่พัฒนาซอฟต์แวร์ด้าน <strong class="text-foreground">AI, Cybersecurity และ Full-Stack Web</strong> ผลงานส่วนใหญ่มาจากการเป็นผู้ช่วยวิจัยที่ <strong class="text-foreground">CoSI มหาวิทยาลัยกรุงเทพ</strong> และฝึกงานวิจัยที่ <strong class="text-foreground">Kanagawa Institute of Technology (KAIT)</strong> ประเทศญี่ปุ่น',
   "about.bio2":
-    'ระหว่างที่ทำงานที่ CoSI ผมมีส่วนร่วมในโครงการต่าง ๆ เช่น แพลตฟอร์มสำหรับฝึกอบรมทางการแพทย์สำหรับ <strong class="text-foreground">Chulalongkorn Hospital Thai Red Cross Society</strong>, เครื่องจำลองการบินแบบ VR ที่พัฒนาร่วมกับ <strong class="text-foreground">Defence Technology Institute (DTI)</strong> และโครงการ <strong class="text-foreground">Run Hide Fight</strong> ด้านการให้ความรู้เกี่ยวกับความปลอดภัย ซึ่งพัฒนาร่วมกับ <strong class="text-foreground">Dentsu</strong> นอกจากนี้ ในระหว่างการฝึกงานที่ <strong class="text-foreground">KAIT</strong> ผมได้พัฒนา <strong class="text-foreground">Aunda ซึ่งเป็น AI-powered Security Agent</strong> ที่ใช้ Large Language Models (LLMs) เพื่อแปลงคำสั่งด้านความปลอดภัยที่ผู้ใช้ระบุด้วยภาษาธรรมชาติให้เป็นคำสั่งที่สามารถนำไปใช้งานได้จริง พร้อมฟีเจอร์ต่าง ๆ เช่น การขออนุมัติก่อนรันคำสั่ง การกำหนดขอบเขตการทดสอบ การประเมินช่องโหว่ และการจัดทำรายงานด้านความปลอดภัย',
-  "about.bio3":
-    "ผมมีความสนใจเป็นพิเศษในด้าน <strong class=\"text-foreground\">Artificial Intelligence, Cybersecurity, Network Security และ Software Engineering</strong> ผมชอบเรียนรู้เทคโนโลยีใหม่ ๆ ทดลองสิ่งใหม่ แก้ไขปัญหาที่ท้าทาย และนำแนวคิดต่าง ๆ มาพัฒนาให้กลายเป็นซอฟต์แวร์ที่สามารถใช้งานได้จริง ในการเริ่มต้นเส้นทางอาชีพ ผมพร้อมที่จะเรียนรู้จากทีมที่มีประสบการณ์ รับความท้าทายใหม่ ๆ และพัฒนาตัวเองอย่างต่อเนื่องในฐานะ Software Engineer",
+    'ที่ CoSI ผมพัฒนาแพลตฟอร์มฝึกอบรมทางการแพทย์ให้ <strong class="text-foreground">โรงพยาบาลจุฬาลงกรณ์</strong>, เครื่องจำลองการบินโดรน VR ให้ <strong class="text-foreground">สถาบันเทคโนโลยีป้องกันประเทศ (DTI)</strong> และเกมฝึกความปลอดภัยร่วมกับ <strong class="text-foreground">Dentsu</strong> ที่มีผู้เล่นกว่า 256,000 คน ส่วนตอนฝึกงานที่ KAIT ผมสร้าง <strong class="text-foreground">Aunda</strong> ตัวช่วย AI ด้านความปลอดภัยที่แปลงคำสั่งภาษาคนให้รันได้จริงพร้อมระบบอนุมัติและตรวจสอบผล ตอนนี้กำลังมองหางาน Software Engineer เพื่อสร้างระบบที่ใช้งานได้จริงและเรียนรู้จากทีมที่มีประสบการณ์',
   "about.university": "มหาวิทยาลัยกรุงเทพ",
   "about.degree": "วิทยาศาสตรบัณฑิต สาขาเกมและสื่อเชิงโต้ตอบ",
   "about.school": "คณะเทคโนโลยีสารสนเทศและนวัตกรรม",
-  "about.year": "ชั้นปีที่ 4",
+  "about.year": "Fresh Graduate",
   "about.languages": "ภาษา",
-  "about.english": "🇺🇸 อังกฤษ",
-  "about.thai": "🇹🇭 ไทย",
-  "about.japanese": "🇯🇵 ญี่ปุ่น (นิดหน่อย)",
+  "about.english": "อังกฤษ",
+  "about.thai": "ไทย",
 
   // ── Experience ──
   "experience.heading": "ประสบการณ์",
