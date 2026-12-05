@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useCallback, useEffect, type FormEvent } from "react";
+import { useState, useCallback, type FormEvent } from "react";
 import { getTranslation } from "../data/translations";
 import { experienceGroups, type ExperienceGroupId } from "../data/portfolio-data";
 
@@ -177,13 +177,10 @@ export function AdminFormModal({
 
   // ── EN/TH toggle for experience editing ──
   const [editLocale, setEditLocale] = useState<"en" | "th">("en");
-  const [thForm, setThForm] = useState<ExperienceForm>(emptyExperience);
-
-  // Load Thai translations from translations.ts (single source of truth)
-  useEffect(() => {
-    if (type !== "experience" || !initial?.id) return;
+  const [thForm, setThForm] = useState<ExperienceForm>(() => {
+    if (type !== "experience" || !initial?.id) return emptyExperience;
     const id = initial.id.replace("exp-", "");
-    setThForm({
+    return {
       id: initial.id,
       groupId: (initial as ExperienceForm).groupId ?? experienceGroups[0].id,
       title: getTranslation("th", `exp-${id}.title`),
@@ -193,8 +190,8 @@ export function AdminFormModal({
       tags: (initial as ExperienceForm).tags ?? "",
       image: (initial as ExperienceForm).image ?? "",
       award: getTranslation("th", `exp-${id}.award`),
-    });
-  }, [type, initial]);
+    };
+  });
 
   const handleSubmit = useCallback(
     async (e: FormEvent) => {
