@@ -70,7 +70,7 @@ export const socialLinks = [
   },
   {
     label: "Email",
-    href: "mailto:jirawatdamung@gmail.com",
+    href: "mailto:jirawatdamang@gmail.com",
     icon: "email",
   },
 ];
@@ -411,8 +411,8 @@ export const contactInfo = [
   {
     icon: "email",
     label: "Email",
-    value: "jirawatdamung@gmail.com",
-    href: "mailto:jirawatdamung@gmail.com",
+    value: "jirawatdamang@gmail.com",
+    href: "mailto:jirawatdamang@gmail.com",
   },
   {
     icon: "phone",
