@@ -71,7 +71,7 @@ export default function Home() {
             </h2>
 
             {/* Bio */}
-            <p className="mt-4 max-w-xs text-base leading-relaxed text-muted">
+            <p className="prose-justify mt-4 max-w-sm text-base leading-relaxed text-muted">
               {t("hero.bio1")}
               <br />
               {t("hero.bio2")}
@@ -145,7 +145,7 @@ export default function Home() {
             {t("hero.subtitle")}
           </h2>
 
-          <p className="mt-4 text-base leading-relaxed text-muted">
+          <p className="prose-justify mt-4 text-base leading-relaxed text-muted">
             {t("hero.bio1")}
             <br />
             {t("hero.bio2")}

@@ -105,6 +105,7 @@ export const skillCategories = [
       "Next.js",
       "React",
       "Node.js",
+      ".NET",
       "PostgreSQL",
       "MySQL",
     ],
@@ -153,7 +154,7 @@ export const projects: Project[] = [
     id: "proj-8",
     title: "3D Isometric Room",
     description:
-      "Designed and modeled a detailed 3D isometric room scene using Blender and using MCP to help me design and model the room. Exported as GLB and built an interactive web viewer with Three.js featuring orbit controls",
+      "Designed and modeled a detailed 3D isometric room scene in Blender with MCP, exported it as GLB, and built an interactive web viewer with Three.js featuring orbit controls.",
     image: "/images/project-3d-isometric.png",
     tags: ["Blender", "Three.js"],
     info: "/3disometric",
@@ -192,7 +193,7 @@ export const projects: Project[] = [
     github: "",
     prizeLinks: [
       {
-        label: "AdPeople2024",
+        label: "adPeople 2024",
         href: "https://bu.ac.th/en/featured-stories/1645",
       },
       {
@@ -226,7 +227,7 @@ export const projects: Project[] = [
     description:
       "A web-based training platform designed for psychiatric medical students to practice counseling skills. I architected the Full-Stack solution using Next.js and Node.js, managed data with AWS (RDS/S3) and established CI/CD pipelines for automated deployment.",
     image: "/images/project-stin-counseling.png",
-    tags: ["React", "Node.js", "MySQL", "NextJS", "AWS", "RESTful APIs"],
+    tags: ["React", "Node.js", "MySQL", "Next.js", "AWS", "RESTful APIs"],
     info: "https://www.stin-counseling.site/",
   },
   {
@@ -307,7 +308,7 @@ export const experiences: Experience[] = [
     award: "🏆 Most Played Project — 256K+ Participants",
     prizeLinks: [
       {
-        label: "AdPeople2024",
+        label: "adPeople 2024",
         href: "https://bu.ac.th/en/featured-stories/1645",
       },
       {

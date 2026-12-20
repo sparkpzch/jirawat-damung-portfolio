@@ -405,8 +405,8 @@ section[id] {
 .prose-justify {
   text-align: justify;
   text-justify: inter-word;
-  -webkit-hyphens: auto;
-  hyphens: auto;
+  -webkit-hyphens: none;
+  hyphens: none;
 }
 
 /* Thai has no spaces between words, so stretching only at spaces opens huge gaps; spread across characters instead. */
