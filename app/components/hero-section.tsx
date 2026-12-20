@@ -17,7 +17,7 @@ export function HeroSection() {
       <div className="relative mb-8 h-32 w-32 overflow-hidden rounded-full animate-float">
         <Image
           src="/images/profile-icon.png"
-          alt="Jirawat Damung"
+          alt="Jirawat Damang"
           fill
           className="object-cover"
           priority

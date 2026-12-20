@@ -50,7 +50,7 @@ export default function Home() {
               <div className="relative h-20 w-20 shrink-0 overflow-hidden rounded-full animate-float">
                 <Image
                   src="/images/profile-icon.png"
-                  alt="Jirawat Damung"
+                  alt="Jirawat Damang"
                   fill
                   className="object-cover"
                   priority
@@ -127,7 +127,7 @@ export default function Home() {
             <div className="relative h-20 w-20 shrink-0 overflow-hidden rounded-full animate-float">
               <Image
                 src="/images/profile-icon.png"
-                alt="Jirawat Damung"
+                alt="Jirawat Damang"
                 fill
                 className="object-cover"
                 priority

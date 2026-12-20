@@ -65,7 +65,7 @@ export const socialLinks = [
   },
   {
     label: "LinkedIn",
-    href: "https://www.linkedin.com/in/jirawat-damung-023791343/",
+    href: "https://www.linkedin.com/in/jirawat-damang",
     icon: "linkedin",
   },
   {
@@ -423,8 +423,8 @@ export const contactInfo = [
   {
     icon: "linkedin",
     label: "LinkedIn",
-    value: "Jirawat Damung",
-    href: "https://www.linkedin.com/in/jirawat-damung-023791343/",
+    value: "Jirawat Damang",
+    href: "https://www.linkedin.com/in/jirawat-damang",
   },
   {
     icon: "location",

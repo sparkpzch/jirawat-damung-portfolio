@@ -1,6 +1,6 @@
-## Jirawat Damung – Portfolio Website
+## Jirawat Damang – Portfolio Website
 
-**Jirawat Damung’s personal portfolio website** showcasing experience as a **Full-Stack Developer**, **Unity Developer**, and **former Research Assistant** at Bangkok University’s **Center of Specialty Innovation (CoSI)**.
+**Jirawat Damang’s personal portfolio website** showcasing experience as a **Full-Stack Developer**, **Unity Developer**, and **former Research Assistant** at Bangkok University’s **Center of Specialty Innovation (CoSI)**.
 
 Built with **Next.js 16 (App Router)**, **React 19**, and **Tailwind CSS 4**, featuring smooth animations and a modern, responsive UI.
 
@@ -51,7 +51,7 @@ Built with **Next.js 16 (App Router)**, **React 19**, and **Tailwind CSS 4**, fe
 ### Contact
 
 - **Email**: `jirawatdamung@gmail.com`
-- **LinkedIn**: Jirawat Damung
+- **LinkedIn**: Jirawat Damang
 - **Location**: Bangkok, Thailand
 
 For questions or collaboration opportunities, feel free to reach out.

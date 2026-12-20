@@ -4,7 +4,7 @@ type TranslationMap = Record<string, string>;
 
 const en: TranslationMap = {
   // ── Nav ──
-  "nav.title": "Jirawat Damung",
+  "nav.title": "Jirawat Damang",
   "nav.about": "About",
   "nav.experience": "Experience",
   "nav.skills": "Skills",
@@ -13,7 +13,7 @@ const en: TranslationMap = {
 
   // ── Hero ──
   "hero.greeting": "Hi, I'm",
-  "hero.name": "Jirawat Damung",
+  "hero.name": "Jirawat Damang",
   "hero.subtitle": "Software Engineer and AI Researcher",
   "hero.bio1": "Fresh Graduate and Global AI Competition winner",
   "hero.bio2":

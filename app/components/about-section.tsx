@@ -27,7 +27,7 @@ function ProfileGallery() {
       <div className="relative aspect-[4/5] w-full overflow-hidden rounded-[calc(1rem-1px)] bg-card-bg">
         <Image
           src={profilePhotos[index]}
-          alt="Jirawat Damung"
+          alt="Jirawat Damang"
           fill
           sizes="(min-width: 640px) 280px, 320px"
           className="object-cover transition-transform duration-700 group-hover:scale-105"
