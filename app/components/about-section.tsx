@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import Image from "next/image";
 import { Icon, IconArrowUpRight } from "./icons";
 import { AnimateOnScroll } from "./animate-on-scroll";
@@ -17,22 +17,54 @@ const profilePhotos = [
 
 function ProfileGallery() {
   const [index, setIndex] = useState(0);
+  const trackRef = useRef<HTMLDivElement>(null);
+
+  const scrollToIndex = (target: number) => {
+    const track = trackRef.current;
+    if (track) {
+      track.scrollTo({ left: target * track.clientWidth, behavior: "smooth" });
+    }
+    setIndex(target);
+  };
 
   const goPrev = () =>
-    setIndex((i) => (i > 0 ? i - 1 : profilePhotos.length - 1));
+    scrollToIndex(index > 0 ? index - 1 : profilePhotos.length - 1);
   const goNext = () =>
-    setIndex((i) => (i < profilePhotos.length - 1 ? i + 1 : 0));
+    scrollToIndex(index < profilePhotos.length - 1 ? index + 1 : 0);
+
+  const handleScroll = () => {
+    const track = trackRef.current;
+    if (!track || track.clientWidth === 0) return;
+    const nextIdx = Math.round(track.scrollLeft / track.clientWidth);
+    if (nextIdx !== index && nextIdx >= 0 && nextIdx < profilePhotos.length) {
+      setIndex(nextIdx);
+    }
+  };
 
   return (
     <div className="group relative rounded-2xl bg-linear-to-br from-accent/70 via-accent-2/40 to-transparent p-px shadow-xl shadow-accent/10">
       <div className="relative aspect-[4/5] w-full overflow-hidden rounded-[calc(1rem-1px)] bg-card-bg">
-        <Image
-          src={profilePhotos[index]}
-          alt="Jirawat Damang"
-          fill
-          sizes="(min-width: 640px) 280px, 320px"
-          className="object-cover transition-transform duration-700 group-hover:scale-105"
-        />
+        <div
+          ref={trackRef}
+          onScroll={handleScroll}
+          className="flex h-full w-full overflow-x-auto snap-x snap-mandatory scroll-smooth overscroll-x-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        >
+          {profilePhotos.map((src, i) => (
+            <div
+              key={src}
+              className="relative h-full w-full shrink-0 snap-center snap-always overflow-hidden"
+            >
+              <Image
+                src={src}
+                alt={`Jirawat Damang ${i + 1}`}
+                fill
+                sizes="(min-width: 640px) 280px, 320px"
+                className="object-cover select-none pointer-events-none transition-transform duration-700 group-hover:scale-105"
+                draggable={false}
+              />
+            </div>
+          ))}
+        </div>
 
         {/* Keeps the white indicator dots legible over bright photos */}
         <div className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-linear-to-t from-black/45 to-transparent" />
@@ -40,7 +72,7 @@ function ProfileGallery() {
         <button
           onClick={goPrev}
           aria-label="Previous photo"
-          className="absolute left-2 top-1/2 -translate-y-1/2 z-10 flex h-8 w-8 items-center justify-center rounded-full bg-black/50 text-white backdrop-blur-sm transition-all hover:bg-black/70 opacity-0 group-hover:opacity-100 max-sm:opacity-100"
+          className="absolute left-2 top-1/2 -translate-y-1/2 z-10 flex h-8 w-8 items-center justify-center rounded-full bg-black/50 text-white backdrop-blur-sm transition-all hover:bg-black/70 opacity-0 group-hover:opacity-100 [@media(hover:none)]:opacity-100"
         >
           <svg
             width="16"
@@ -58,7 +90,7 @@ function ProfileGallery() {
         <button
           onClick={goNext}
           aria-label="Next photo"
-          className="absolute right-2 top-1/2 -translate-y-1/2 z-10 flex h-8 w-8 items-center justify-center rounded-full bg-black/50 text-white backdrop-blur-sm transition-all hover:bg-black/70 opacity-0 group-hover:opacity-100 max-sm:opacity-100"
+          className="absolute right-2 top-1/2 -translate-y-1/2 z-10 flex h-8 w-8 items-center justify-center rounded-full bg-black/50 text-white backdrop-blur-sm transition-all hover:bg-black/70 opacity-0 group-hover:opacity-100 [@media(hover:none)]:opacity-100"
         >
           <svg
             width="16"
@@ -78,7 +110,7 @@ function ProfileGallery() {
           {profilePhotos.map((_, i) => (
             <button
               key={i}
-              onClick={() => setIndex(i)}
+              onClick={() => scrollToIndex(i)}
               aria-label={`Go to photo ${i + 1}`}
               className={`h-2 w-2 rounded-full transition-all ${
                 i === index ? "bg-white w-4" : "bg-white/50 hover:bg-white/80"

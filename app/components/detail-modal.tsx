@@ -131,85 +131,39 @@ function DetailModalContent({
   extraLinks,
 }: DetailModalProps) {
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
-
-  // ── Drag gesture state ──
-  const [dragDeltaX, setDragDeltaX] = useState(0);
-  const [isDragging, setIsDragging] = useState(false);
-  const touchStartX = useRef<number | null>(null);
-  const touchStartY = useRef<number | null>(null);
-  const isHorizontalDrag = useRef<boolean | null>(null); // lock direction
+  const trackRef = useRef<HTMLDivElement>(null);
 
   // Determine the image list: prefer `images` array, fallback to single `image`
   const imageList = images && images.length > 0 ? images : image ? [image] : [];
   const hasMultipleImages = imageList.length > 1;
 
-  const goNextImage = () => {
-    setCurrentImageIndex((prev) =>
-      prev < imageList.length - 1 ? prev + 1 : 0,
-    );
-  };
-
-  const goPrevImage = () => {
-    setCurrentImageIndex((prev) =>
-      prev > 0 ? prev - 1 : imageList.length - 1,
-    );
+  const scrollToIndex = (idx: number) => {
+    const track = trackRef.current;
+    if (track) {
+      track.scrollTo({ left: idx * track.clientWidth, behavior: "smooth" });
+    }
+    setCurrentImageIndex(idx);
   };
 
   const goNext = (e: React.MouseEvent) => {
     e.stopPropagation();
-    goNextImage();
+    const next = currentImageIndex < imageList.length - 1 ? currentImageIndex + 1 : 0;
+    scrollToIndex(next);
   };
 
   const goPrev = (e: React.MouseEvent) => {
     e.stopPropagation();
-    goPrevImage();
+    const prev = currentImageIndex > 0 ? currentImageIndex - 1 : imageList.length - 1;
+    scrollToIndex(prev);
   };
 
-  // ── Hold-to-drag touch handlers ──
-  const handleTouchStart = (e: React.TouchEvent) => {
-    touchStartX.current = e.touches[0].clientX;
-    touchStartY.current = e.touches[0].clientY;
-    isHorizontalDrag.current = null; // reset direction lock
-    setIsDragging(true);
-    setDragDeltaX(0);
-  };
-
-  const handleTouchMove = (e: React.TouchEvent) => {
-    if (touchStartX.current === null || touchStartY.current === null) return;
-
-    const currentX = e.touches[0].clientX;
-    const currentY = e.touches[0].clientY;
-    const diffX = currentX - touchStartX.current;
-    const diffY = currentY - touchStartY.current;
-
-    // Lock direction on first significant movement
-    if (isHorizontalDrag.current === null) {
-      if (Math.abs(diffX) > 5 || Math.abs(diffY) > 5) {
-        isHorizontalDrag.current = Math.abs(diffX) > Math.abs(diffY);
-      }
+  const handleScroll = () => {
+    const track = trackRef.current;
+    if (!track || track.clientWidth === 0) return;
+    const idx = Math.round(track.scrollLeft / track.clientWidth);
+    if (idx !== currentImageIndex && idx >= 0 && idx < imageList.length) {
+      setCurrentImageIndex(idx);
     }
-
-    // Only drag horizontally; let vertical scroll through
-    if (isHorizontalDrag.current) {
-      e.preventDefault(); // prevent vertical scroll while dragging image
-      setDragDeltaX(diffX);
-    }
-  };
-
-  const handleTouchEnd = () => {
-    const minSwipeDistance = 50;
-    if (Math.abs(dragDeltaX) >= minSwipeDistance && isHorizontalDrag.current) {
-      if (dragDeltaX < 0) {
-        goNextImage(); // dragged left → next
-      } else {
-        goPrevImage(); // dragged right → prev
-      }
-    }
-    setIsDragging(false);
-    setDragDeltaX(0);
-    touchStartX.current = null;
-    touchStartY.current = null;
-    isHorizontalDrag.current = null;
   };
 
   // Merge links and extraLinks
@@ -246,30 +200,31 @@ function DetailModalContent({
 
         {/* Image / Image Carousel */}
         {imageList.length > 0 && (
-          <div
-            className={`relative h-48 sm:h-72 w-full overflow-hidden group shrink-0 ${
-              imageFit === "contain" ? "bg-white p-8" : ""
-            }`}
-            onTouchStart={hasMultipleImages ? handleTouchStart : undefined}
-            onTouchMove={hasMultipleImages ? handleTouchMove : undefined}
-            onTouchEnd={hasMultipleImages ? handleTouchEnd : undefined}
-          >
+          <div className="relative h-48 sm:h-72 w-full overflow-hidden group shrink-0">
             <div
-              className={`relative h-full w-full ${
-                isDragging ? "" : "transition-transform duration-300 ease-out"
-              }`}
-              style={{ transform: `translateX(${dragDeltaX}px)` }}
+              ref={trackRef}
+              onScroll={hasMultipleImages ? handleScroll : undefined}
+              className="flex h-full w-full overflow-x-auto snap-x snap-mandatory scroll-smooth overscroll-x-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
             >
-              <Image
-                src={imageList[currentImageIndex]}
-                alt={`${title} - image ${currentImageIndex + 1}`}
-                fill
-                sizes="(max-width: 640px) 100vw, 512px"
-                className={`select-none pointer-events-none ${
-                  imageFit === "contain" ? "object-contain" : "object-cover"
-                }`}
-                draggable={false}
-              />
+              {imageList.map((src, idx) => (
+                <div
+                  key={`${src}-${idx}`}
+                  className={`relative h-full w-full shrink-0 snap-center snap-always ${
+                    imageFit === "contain" ? "bg-white p-8" : ""
+                  }`}
+                >
+                  <Image
+                    src={src}
+                    alt={`${title} - image ${idx + 1}`}
+                    fill
+                    sizes="(max-width: 640px) 100vw, 512px"
+                    className={`select-none pointer-events-none ${
+                      imageFit === "contain" ? "object-contain" : "object-cover"
+                    }`}
+                    draggable={false}
+                  />
+                </div>
+              ))}
             </div>
 
             {/* Navigation arrows (only when multiple images) */}
@@ -278,7 +233,7 @@ function DetailModalContent({
                 {/* Previous arrow */}
                 <button
                   onClick={goPrev}
-                  className="absolute left-2 top-1/2 -translate-y-1/2 z-20 flex h-9 w-9 items-center justify-center rounded-full bg-black/50 text-white backdrop-blur-sm transition-all hover:bg-black/70 opacity-0 group-hover:opacity-100 max-sm:opacity-100"
+                  className="absolute left-2 top-1/2 -translate-y-1/2 z-20 flex h-9 w-9 items-center justify-center rounded-full bg-black/50 text-white backdrop-blur-sm transition-all hover:bg-black/70 opacity-0 group-hover:opacity-100 [@media(hover:none)]:opacity-100"
                   aria-label="Previous image"
                 >
                   <svg
@@ -298,7 +253,7 @@ function DetailModalContent({
                 {/* Next arrow */}
                 <button
                   onClick={goNext}
-                  className="absolute right-2 top-1/2 -translate-y-1/2 z-20 flex h-9 w-9 items-center justify-center rounded-full bg-black/50 text-white backdrop-blur-sm transition-all hover:bg-black/70 opacity-0 group-hover:opacity-100 max-sm:opacity-100"
+                  className="absolute right-2 top-1/2 -translate-y-1/2 z-20 flex h-9 w-9 items-center justify-center rounded-full bg-black/50 text-white backdrop-blur-sm transition-all hover:bg-black/70 opacity-0 group-hover:opacity-100 [@media(hover:none)]:opacity-100"
                   aria-label="Next image"
                 >
                   <svg
@@ -322,7 +277,7 @@ function DetailModalContent({
                       key={idx}
                       onClick={(e) => {
                         e.stopPropagation();
-                        setCurrentImageIndex(idx);
+                        scrollToIndex(idx);
                       }}
                       className={`h-2 w-2 rounded-full transition-all ${
                         idx === currentImageIndex
