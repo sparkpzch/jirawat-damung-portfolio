@@ -179,8 +179,10 @@ export function AboutSection() {
             </div>
           </div>
         </div>
+      </AnimateOnScroll>
 
-        {/* Certificates */}
+      {/* Certificates */}
+      <AnimateOnScroll animation="fade-up" delay={150}>
         <div className="mt-4 spotlight-card rounded-xl p-6">
           <div className="flex items-center gap-3 mb-4">
             <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-accent/10">
