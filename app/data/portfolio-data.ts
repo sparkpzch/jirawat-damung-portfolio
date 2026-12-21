@@ -147,13 +147,6 @@ export const skillCategories = [
   },
 ];
 
-export const relevantCourses = [
-  "Data Structure and Algorithms",
-  "Object-Oriented Programming",
-  "Database",
-  "Artificial Intelligence",
-];
-
 export const certificates: Certificate[] = [
   {
     id: "cert-1",
@@ -176,35 +169,34 @@ export const certificates: Certificate[] = [
 export const projects: Project[] = [
   {
     id: "proj-10",
-    title: "NovarQuiz — Interactive Branching Quiz Platform",
+    title: "NovarQuiz: Branching Quiz Web App",
     period: "Apr 2026 - Dec 2026",
     description:
-      "Senior thesis project built with Novartis for healthcare-professional engagement. Architected on Next.js 16 (App Router) and React 19 with PostgreSQL for persistent content and Firebase Realtime Database for live host-led sessions. Features a node-based branching quiz editor, live lobbies with QR/invite join flows, real-time leaderboards, adaptive MP4/HLS video questions, Gemini AI post-quiz summaries with admin review, an analytics dashboard, and Zod-validated, rate-limited APIs secured with Firebase Auth and signed session cookies.",
-    image: "/images/project-novarquiz.jpg",
+      "My senior thesis project built with Novartis for doctors and healthcare staff. I made a web app with Next.js, React, PostgreSQL, and Firebase where hosts can run live quiz rooms and players join by QR code or link. Questions can branch based on each answer, and the app also supports video questions, live scoreboards, and short AI summaries with Gemini. Admins can create quizzes visually, check user stats on a dashboard, and keep accounts safe with Firebase Auth.",
+    image: "/images/project-novarquiz-analytics.jpg",
     images: [
+      "/images/project-novarquiz-analytics.jpg",
       "/images/project-novarquiz.jpg",
       "/images/project-novarquiz-admin.jpg",
-      "/images/NovartisLOGO.png",
     ],
     tags: ["Next.js", "React", "TypeScript", "PostgreSQL", "Firebase", "Gemini AI"],
     github: "https://github.com/sparkpzch/novarquiz-website",
     info: "https://novarquiz-website-sg--novartis-decisionlab.asia-southeast1.hosted.app",
     infoLabel: "projects.visit",
     featured: true,
-    badge: "🎓 Thesis Project — Novartis",
   },
   {
     id: "proj-9",
-    title: "Aunda — AI Penetration Testing Agent",
+    title: "Aunda: AI Penetration Testing Agent",
     period: "Jun 2026 - Jul 2026",
     description:
-      "An autonomous, privacy-first penetration testing agent built during a research internship at Kanagawa Institute of Technology. Fine-tuned Qwen3.5-9B (QLoRA) on 13,708 citation-traceable security records from ExploitDB, Nuclei, MITRE ATT&CK, and PayloadsAllTheThings, then paired it with a Kali Linux CLI harness that gates every command behind explicit human approval, blocks destructive commands, and cross-checks claimed findings against real output to catch hallucinations. Runs fully locally with no data sent to any cloud LLM, and is benchmarked against base and frontier models using a self-hosted 9-flag CTF range.",
+      "A local penetration testing AI agent built during a research internship at Kanagawa Institute of Technology. Fine-tuned Qwen3.5-9B (QLoRA) on 13,708 security records from ExploitDB, Nuclei, MITRE ATT&CK, and PayloadsAllTheThings, paired with a Kali Linux CLI tool that asks for human approval before running commands, blocks dangerous commands, and checks real output to catch false findings. Runs completely offline with no cloud LLM and is tested on a local 9-flag CTF range.",
     image: "/images/AundaLOGO.png",
     tags: ["Python", "LLM Fine-Tuning", "Kali Linux", "Penetration Testing"],
     info: "https://github.com/sparkpzch/Aunda-Pentester",
     infoLabel: "projects.visitGithub",
     featured: true,
-    badge: "🔐 AI Security Research",
+    badge: "AI Security Research",
   },
   {
     id: "proj-8",
@@ -217,7 +209,7 @@ export const projects: Project[] = [
     info: "/3disometric",
     infoLabel: "projects.view3d",
     featured: true,
-    badge: "✨ Interactive 3D — Experimental",
+    badge: "Interactive 3D (Experimental)",
   },
   {
     id: "proj-3",
@@ -307,8 +299,7 @@ export const projects: Project[] = [
 ];
 
 /** Duration badges are curated by hand rather than derived from `period`
- *  strings — periods overlap across an academic term, so a parsed sum
- *  would misstate the real time invested. Update alongside the entries below. */
+ *  strings because periods overlap across an academic term. Update alongside the entries below. */
 export const experienceGroups: ExperienceGroup[] = [
   {
     id: "thesis",
@@ -346,16 +337,15 @@ export const experiences: Experience[] = [
   {
     id: "exp-9",
     groupId: "thesis",
-    title: "Full-Stack Developer — NovarQuiz",
+    title: "Full Stack Developer, NovarQuiz",
     org: "Novartis (Thesis Project, Bangkok University)",
     period: "Apr 2026 - Dec 2026",
     description:
-      "Built NovarQuiz as a senior thesis project with Novartis, a branching-logic quiz platform for healthcare-professional engagement on Next.js 16 and React 19 with PostgreSQL for persistent content and Firebase Realtime Database for live host-led sessions. Implemented a node-based quiz editor, real-time leaderboards, Gemini AI summaries, an admin analytics dashboard, and rate-limited API routes secured with Firebase Auth and signed session cookies.",
+      "Built NovarQuiz as my senior thesis project with Novartis using Next.js, React, PostgreSQL, and Firebase. Created a visual quiz editor, live quiz rooms with QR codes, live scoreboards, Gemini AI summaries, and an admin dashboard for stats and user login with Firebase Auth.",
     tags: ["Next.js", "React", "PostgreSQL", "Firebase", "Gemini AI"],
-    image: "/images/NovartisLOGO.png",
-    imageFit: "contain",
+    image: "/images/project-novarquiz-analytics.jpg",
     images: [
-      "/images/NovartisLOGO.png",
+      "/images/project-novarquiz-analytics.jpg",
       "/images/project-novarquiz.jpg",
       "/images/project-novarquiz-admin.jpg",
     ],
@@ -371,11 +361,11 @@ export const experiences: Experience[] = [
   {
     id: "exp-8",
     groupId: "internship",
-    title: "Research Intern — Aunda AI Penetration Testing Agent",
+    title: "Research Intern, Aunda (AI Penetration Testing Agent)",
     org: "Kanagawa Institute of Technology",
     period: "Jun 2026 - Jul 2026",
     description:
-      "Completed a research internship at Kanagawa Institute of Technology building Aunda, a local AI agent for automated penetration testing. Fine-tuned Qwen3.5-9B via QLoRA on 13,708 citation-traceable security records and built a Kali Linux CLI harness with human approval gates and anti-hallucination checks.",
+      "Completed a research internship at Kanagawa Institute of Technology building Aunda, a local AI agent for penetration testing. Fine-tuned Qwen3.5-9B with QLoRA on 13,708 security records and built a Kali Linux CLI tool with human approval gates and output checks to catch false findings.",
     tags: ["Python", "LLM Fine-Tuning", "Kali Linux", "Penetration Testing"],
     image: "/images/Intern.jpg",
     images: [
@@ -392,7 +382,7 @@ export const experiences: Experience[] = [
   {
     id: "exp-2",
     groupId: "cosi",
-    title: "Research Assistant — School of Survival (Dentsu)",
+    title: "Research Assistant, School of Survival (Dentsu)",
     org: "CoSI, Bangkok University",
     period: "Nov 2023 - Apr 2025",
     description:
@@ -400,7 +390,7 @@ export const experiences: Experience[] = [
     tags: ["Lua", "Roblox"],
     image: "/images/project-school-of-survival.png",
     images: ["/images/project-school-of-survival.png", "/images/Prize.png"],
-    award: "🏆 Most Played Project — 256K+ Participants",
+    award: "Most Played Project (256K+ Participants)",
     prizeLinks: [
       {
         label: "adPeople 2024",
@@ -415,7 +405,7 @@ export const experiences: Experience[] = [
   {
     id: "exp-4",
     groupId: "cosi",
-    title: "Research Assistant — CoSI Drone Pilot (DTI)",
+    title: "Research Assistant, CoSI Drone Pilot (DTI)",
     org: "CoSI, Bangkok University",
     period: "Mar 2024 - Jan 2025",
     description:
@@ -427,7 +417,7 @@ export const experiences: Experience[] = [
   {
     id: "exp-3",
     groupId: "cosi",
-    title: "Research Assistant — Center of Specialty Innovation (CoSI)",
+    title: "Research Assistant, Center of Specialty Innovation (CoSI)",
     org: "CoSI, Bangkok University",
     period: "Nov 2023 - Apr 2025",
     description:
@@ -439,7 +429,7 @@ export const experiences: Experience[] = [
   {
     id: "exp-6",
     groupId: "outsource",
-    title: "Full-Stack Developer — Stin-Counseling",
+    title: "Full-Stack Developer, Stin-Counseling",
     org: "Chulalongkorn Hospital Thai Red Cross Society",
     period: "Jun 2024 - Nov 2024",
     description:
@@ -453,7 +443,7 @@ export const experiences: Experience[] = [
   {
     id: "exp-7",
     groupId: "outsource",
-    title: "Game Developer — Good Nurse",
+    title: "Game Developer, Good Nurse",
     org: "Chulalongkorn Hospital Thai Red Cross Society",
     period: "Apr 2024 - Oct 2024",
     description:
@@ -464,7 +454,7 @@ export const experiences: Experience[] = [
   {
     id: "exp-5",
     groupId: "competitions",
-    title: "GRCC Racer GP Autonomous AI Car Race — Best Safety Award",
+    title: "GRCC Racer GP Autonomous AI Car Race (Best Safety Award)",
     org: "Bangkok University x Kanagawa Institute of Technology",
     period: "Jun 2024 - Aug 2024",
     description:
@@ -476,7 +466,7 @@ export const experiences: Experience[] = [
   {
     id: "exp-1",
     groupId: "competitions",
-    title: "IEEE ChatGPT4PCG Competition — Global 3rd Place",
+    title: "IEEE ChatGPT4PCG Competition (Global 3rd Place)",
     org: "IEEE Conference on Games (CoG)",
     period: "Apr 2024 - Aug 2024",
     description:
@@ -484,7 +474,7 @@ export const experiences: Experience[] = [
     tags: ["Python", "Large Language Models"],
     image: "/images/project-chatgpt4pcg.png",
     images: ["/images/project-chatgpt4pcg.png", "/images/IEEE2.png"],
-    award: "🥉 Global 3rd Place — Among International Researchers",
+    award: "Global 3rd Place (Among International Researchers)",
   },
 ];
 

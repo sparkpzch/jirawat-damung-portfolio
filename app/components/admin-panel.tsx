@@ -256,7 +256,7 @@ export function AdminFormModal({
         onClose();
       } catch {
         alert(
-          "Failed to save — make sure you are on localhost with admin mode enabled.",
+          "Failed to save. Make sure you are on localhost with admin mode enabled.",
         );
       } finally {
         setSaving(false);
@@ -373,7 +373,7 @@ export function AdminFormModal({
                     onChange={(v) =>
                       setExperienceForm((f) => ({ ...f, period: v }))
                     }
-                    placeholder="Jan 2024 – Dec 2024"
+                    placeholder="Jan 2024 - Dec 2024"
                   />
                   <FormTextarea
                     label="Description"
@@ -407,7 +407,7 @@ export function AdminFormModal({
                     label="Period (ภาษาไทย)"
                     value={thForm.period}
                     onChange={(v) => setThForm((f) => ({ ...f, period: v }))}
-                    placeholder="ม.ค. 2567 – ธ.ค. 2567"
+                    placeholder="ม.ค. 2567 - ธ.ค. 2567"
                   />
                   <FormTextarea
                     label="Description (ภาษาไทย)"
@@ -486,7 +486,7 @@ export function AdminToolbar() {
       <div className="flex items-center gap-2">
         <div className="h-2 w-2 rounded-full bg-amber-400 animate-pulse" />
         <span className="text-xs font-medium text-amber-200">
-          Admin Mode — Local Dev Only
+          Admin Mode (Local Dev Only)
         </span>
       </div>
     </div>

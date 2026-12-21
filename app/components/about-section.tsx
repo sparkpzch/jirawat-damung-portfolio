@@ -5,7 +5,7 @@ import Image from "next/image";
 import { Icon, IconArrowUpRight } from "./icons";
 import { AnimateOnScroll } from "./animate-on-scroll";
 import { useLanguage } from "./language-context";
-import { relevantCourses, certificates } from "../data/portfolio-data";
+import { certificates } from "../data/portfolio-data";
 
 const profilePhotos = [
   "/images/Me.JPG",
@@ -138,21 +138,6 @@ export function AboutSection() {
                     <span className="inline-flex items-center rounded-full bg-tag-bg px-2.5 py-1 text-[11px] font-medium text-accent">
                       GPA 3.6
                     </span>
-                  </div>
-                  <div className="mt-3 pt-3 border-t border-border/60">
-                    <p className="text-[11px] font-semibold uppercase tracking-wider text-muted">
-                      {t("about.relevantCoursework")}
-                    </p>
-                    <div className="mt-2 flex flex-wrap gap-1.5">
-                      {relevantCourses.map((course) => (
-                        <span
-                          key={course}
-                          className="inline-flex items-center rounded-full bg-accent/10 px-2.5 py-0.5 text-[11px] font-medium text-foreground/85"
-                        >
-                          {course}
-                        </span>
-                      ))}
-                    </div>
                   </div>
                 </div>
               </div>

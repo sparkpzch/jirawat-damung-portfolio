@@ -294,7 +294,7 @@ export default function IsometricPage() {
           Back to Portfolio
         </Link>
         <h1 className="text-lg font-semibold">
-          3D Isometric — <span className="text-accent">Blender</span>
+          3D Isometric, <span className="text-accent">Blender</span>
         </h1>
         <div className="w-24" /> {/* spacer for center alignment */}
       </header>
