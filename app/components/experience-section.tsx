@@ -101,8 +101,8 @@ function ExperienceCard({
       >
         <div className="flex gap-5">
           {/* Date column */}
-          <div className="w-28 shrink-0 pt-0.5">
-            <span className="text-xs font-medium uppercase tracking-wide text-muted">
+          <div className="w-32 shrink-0 pt-0.5 sm:w-36">
+            <span className="text-xs font-medium tracking-wide text-muted">
               {period}
             </span>
           </div>

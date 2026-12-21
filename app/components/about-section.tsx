@@ -2,9 +2,10 @@
 
 import { useState } from "react";
 import Image from "next/image";
-import { Icon } from "./icons";
+import { Icon, IconArrowUpRight } from "./icons";
 import { AnimateOnScroll } from "./animate-on-scroll";
 import { useLanguage } from "./language-context";
+import { relevantCourses, certificates } from "../data/portfolio-data";
 
 const profilePhotos = [
   "/images/Me.JPG",
@@ -91,7 +92,7 @@ function ProfileGallery() {
 }
 
 export function AboutSection() {
-  const { t } = useLanguage();
+  const { t, locale } = useLanguage();
 
   return (
     <section id="about" className="mb-24">
@@ -133,19 +134,32 @@ export function AboutSection() {
                   </p>
                   <p className="text-xs text-muted">{t("about.school")}</p>
                   <div className="mt-3 flex flex-wrap gap-2">
+                    {/* TODO: update GPA once final grades are released */}
                     <span className="inline-flex items-center rounded-full bg-tag-bg px-2.5 py-1 text-[11px] font-medium text-accent">
-                      {t("about.year")}
+                      GPA 3.6
                     </span>
-                    <span className="inline-flex items-center rounded-full bg-tag-bg px-2.5 py-1 text-[11px] font-medium text-accent">
-                      GPA 3.68
-                    </span>
+                  </div>
+                  <div className="mt-3 pt-3 border-t border-border/60">
+                    <p className="text-[11px] font-semibold uppercase tracking-wider text-muted">
+                      {t("about.relevantCoursework")}
+                    </p>
+                    <div className="mt-2 flex flex-wrap gap-1.5">
+                      {relevantCourses.map((course) => (
+                        <span
+                          key={course}
+                          className="inline-flex items-center rounded-full bg-accent/10 px-2.5 py-0.5 text-[11px] font-medium text-foreground/85"
+                        >
+                          {course}
+                        </span>
+                      ))}
+                    </div>
                   </div>
                 </div>
               </div>
             </div>
 
             {/* Languages */}
-            <div className="spotlight-card group flex-1 rounded-xl p-6">
+            <div className="spotlight-card group rounded-xl p-6">
               <div className="flex items-start gap-4">
                 <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-accent/10">
                   <svg
@@ -169,15 +183,65 @@ export function AboutSection() {
                   </h3>
                   <div className="mt-3 flex flex-wrap gap-2">
                     <span className="inline-flex w-fit items-center rounded-full bg-tag-bg px-2.5 py-1 text-[11px] font-medium text-accent">
-                      {t("about.english")}
+                      {t("about.thai")}
                     </span>
                     <span className="inline-flex w-fit items-center rounded-full bg-tag-bg px-2.5 py-1 text-[11px] font-medium text-accent">
-                      {t("about.thai")}
+                      {t("about.english")}
                     </span>
                   </div>
                 </div>
               </div>
             </div>
+          </div>
+        </div>
+
+        {/* Certificates */}
+        <div className="mt-4 spotlight-card rounded-xl p-6">
+          <div className="flex items-center gap-3 mb-4">
+            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-accent/10">
+              <svg
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.6"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                className="text-accent"
+              >
+                <circle cx="12" cy="8" r="6" />
+                <path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11" />
+              </svg>
+            </div>
+            <h3 className="text-sm font-semibold tracking-tight text-foreground">
+              {t("about.certificates")}
+            </h3>
+          </div>
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+            {certificates.map((cert) => (
+              <a
+                key={cert.id}
+                href={cert.credentialUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group/cert flex flex-col justify-between rounded-lg border border-border/70 bg-background/40 p-4 transition-colors hover:border-accent/50 hover:bg-accent/5"
+              >
+                <div>
+                  <p className="text-xs font-semibold leading-snug text-foreground group-hover/cert:text-accent transition-colors">
+                    {cert.title}
+                  </p>
+                  <p className="mt-1 text-[11px] text-muted">
+                    {cert.issuer} ·{" "}
+                    {locale === "en" ? cert.issued : t(`${cert.id}.issued`)}
+                  </p>
+                </div>
+                <span className="mt-3 inline-flex items-center gap-1 text-[11px] font-medium text-accent">
+                  {t("about.verifyCredential")}
+                  <IconArrowUpRight size={12} />
+                </span>
+              </a>
+            ))}
           </div>
         </div>
       </AnimateOnScroll>

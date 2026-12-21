@@ -27,11 +27,9 @@ export function EducationSection() {
                 School of Information Technology and Innovation
               </p>
               <div className="mt-4 flex flex-wrap gap-4">
+                {/* TODO: update GPA once final grades are released */}
                 <span className="inline-flex items-center gap-1.5 rounded-lg bg-tag-bg px-3.5 py-1.5 text-sm font-medium text-accent">
-                  Fresh Graduate
-                </span>
-                <span className="inline-flex items-center gap-1.5 rounded-lg bg-tag-bg px-3.5 py-1.5 text-sm font-medium text-accent">
-                  GPA 3.68
+                  GPA 3.6
                 </span>
               </div>
             </div>

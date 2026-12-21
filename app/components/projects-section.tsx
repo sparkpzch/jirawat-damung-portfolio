@@ -34,6 +34,11 @@ function ProjectCard({
   const cardRef = useRef<HTMLDivElement>(null);
   const id = project.id.replace("proj-", "");
   const title = locale === "en" ? project.title : t(`proj-${id}.title`);
+  const period = project.period
+    ? locale === "en"
+      ? project.period
+      : t(`proj-${id}.period`)
+    : undefined;
   const description =
     locale === "en" ? project.description : t(`proj-${id}.description`);
   // A project can name its own label ("Visit GitHub", "Explore in 3D");
@@ -85,12 +90,19 @@ function ProjectCard({
             {/* Content — right side */}
             <div className="flex flex-1 flex-col justify-between p-6">
               <div>
-                {/* Badge */}
-                {project.badge && (
-                  <span className="inline-flex items-center gap-1 rounded-full bg-accent px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-accent-foreground shadow-md shadow-accent/40">
-                    {project.badge}
-                  </span>
-                )}
+                {/* Badge & Period */}
+                <div className="flex flex-wrap items-center gap-2">
+                  {project.badge && (
+                    <span className="inline-flex items-center gap-1 rounded-full bg-accent px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-accent-foreground shadow-md shadow-accent/40">
+                      {project.badge}
+                    </span>
+                  )}
+                  {period && (
+                    <span className="text-xs font-medium text-muted">
+                      {period}
+                    </span>
+                  )}
+                </div>
 
                 <button
                   onClick={onSelect}
@@ -180,6 +192,11 @@ function ProjectCard({
                 <h3 className="text-sm font-semibold tracking-tight text-foreground group-hover:text-accent transition-colors">
                   {title}
                 </h3>
+                {period && (
+                  <p className="mt-1 text-xs font-medium text-accent/80">
+                    {period}
+                  </p>
+                )}
                 <p className="mt-2 text-sm leading-relaxed text-muted line-clamp-3">
                   {description}
                 </p>
@@ -327,6 +344,13 @@ export function ProjectsSection() {
             : ""
         }
         tags={selected?.tags ?? []}
+        period={
+          selected?.period
+            ? locale === "en"
+              ? selected.period
+              : t(`proj-${selected.id.replace("proj-", "")}.period`)
+            : undefined
+        }
         links={[
           ...(selected?.github
             ? [{ label: t("projects.github"), href: selected.github }]
