@@ -1,11 +1,16 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useEffect, useCallback, useState, useRef } from "react";
+import {
+  projects,
+  type Experience,
+  type Project,
+} from "../data/portfolio-data";
+import { type Locale } from "../data/translations";
 
-interface DetailModalProps {
-  isOpen: boolean;
-  onClose: () => void;
+export interface DetailModalItem {
   title: string;
   subtitle?: string;
   image?: string;
@@ -16,6 +21,73 @@ interface DetailModalProps {
   imageFit?: "cover" | "contain";
   links?: { label: string; href: string }[];
   extraLinks?: { label: string; href: string }[];
+}
+
+export function projectToModalItem(
+  project: Project,
+  locale: Locale,
+  t: (key: string) => string,
+): DetailModalItem {
+  const id = project.id.replace("proj-", "");
+  return {
+    title: locale === "en" ? project.title : t(`proj-${id}.title`),
+    image: project.image,
+    images: project.images,
+    description:
+      locale === "en" ? project.description : t(`proj-${id}.description`),
+    tags: project.tags,
+    period: project.period
+      ? locale === "en"
+        ? project.period
+        : t(`proj-${id}.period`)
+      : undefined,
+    links: [
+      ...(project.github
+        ? [{ label: t("projects.github"), href: project.github }]
+        : []),
+      ...(project.info
+        ? [
+            {
+              label: t(project.infoLabel ?? "projects.moreInformation"),
+              href: project.info,
+            },
+          ]
+        : []),
+    ],
+    extraLinks: project.prizeLinks,
+  };
+}
+
+export function experienceToModalItem(
+  exp: Experience,
+  locale: Locale,
+  t: (key: string) => string,
+): DetailModalItem {
+  if (exp.projectId) {
+    const linked = projects.find((p) => p.id === exp.projectId);
+    if (linked) {
+      return projectToModalItem(linked, locale, t);
+    }
+  }
+
+  const id = exp.id.replace("exp-", "");
+  return {
+    title: locale === "en" ? exp.title : t(`exp-${id}.title`),
+    subtitle: locale === "en" ? exp.org : t(`exp-${id}.org`),
+    image: exp.image,
+    images: exp.images,
+    imageFit: exp.imageFit,
+    description: locale === "en" ? exp.description : t(`exp-${id}.description`),
+    tags: exp.tags,
+    period: locale === "en" ? exp.period : t(`exp-${id}.period`),
+    links: exp.links ?? [],
+    extraLinks: exp.prizeLinks,
+  };
+}
+
+interface DetailModalProps extends DetailModalItem {
+  isOpen: boolean;
+  onClose: () => void;
 }
 
 export function DetailModal(props: DetailModalProps) {
@@ -49,6 +121,7 @@ export function DetailModal(props: DetailModalProps) {
 function DetailModalContent({
   onClose,
   title,
+  period,
   image,
   images,
   description,
@@ -272,10 +345,13 @@ function DetailModalContent({
 
         {/* Content: Title → Tags → Description → Visit */}
         <div className="px-4 pb-4 pt-4 sm:px-8 sm:pb-6 sm:pt-6 overflow-y-auto">
-          {/* Title */}
+          {/* Title & Period */}
           <h3 className="pr-8 text-2xl font-semibold tracking-tight">
             {title}
           </h3>
+          {period && (
+            <p className="mt-1 text-xs font-medium text-accent/80">{period}</p>
+          )}
 
           {/* Tech stack tags */}
           {tags.length > 0 && (
@@ -283,7 +359,7 @@ function DetailModalContent({
               {tags.map((tag) => (
                 <span
                   key={tag}
-                  className="rounded-full bg-accent/10 px-3 py-1 text-xs font-semibold text-accent"
+                  className="max-w-full rounded-full bg-accent/10 px-3 py-1 text-xs font-semibold leading-snug text-accent break-words"
                 >
                   {tag}
                 </span>
@@ -300,18 +376,13 @@ function DetailModalContent({
               {allLinks.map((link) => {
                 // Prize links get a different style (gold/amber)
                 const isPrize = extraLinks?.some((el) => el.href === link.href);
-                return (
-                  <a
-                    key={link.href}
-                    href={link.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className={`inline-flex items-center gap-2 rounded-lg px-5 py-2.5 text-sm font-medium transition-colors ${
-                      isPrize
-                        ? "bg-linear-to-r from-amber-500 via-yellow-400 to-amber-500 text-amber-950 hover:from-amber-600 hover:via-yellow-500 hover:to-amber-600 shadow-md shadow-amber-500/20"
-                        : "bg-accent text-accent-foreground hover:bg-accent/90"
-                    }`}
-                  >
+                const linkClass = `inline-flex items-center gap-2 rounded-lg px-5 py-2.5 text-sm font-medium transition-colors ${
+                  isPrize
+                    ? "bg-linear-to-r from-amber-500 via-yellow-400 to-amber-500 text-amber-950 hover:from-amber-600 hover:via-yellow-500 hover:to-amber-600 shadow-md shadow-amber-500/20"
+                    : "bg-accent text-accent-foreground hover:bg-accent/90"
+                }`;
+                const linkBody = (
+                  <>
                     {isPrize && <span className="text-base">🏆</span>}
                     {link.label}
                     <svg
@@ -326,6 +397,29 @@ function DetailModalContent({
                     >
                       <path d="M7 17L17 7M7 7h10v10" />
                     </svg>
+                  </>
+                );
+                if (link.href.startsWith("/")) {
+                  return (
+                    <Link
+                      key={link.href}
+                      href={link.href}
+                      onClick={onClose}
+                      className={linkClass}
+                    >
+                      {linkBody}
+                    </Link>
+                  );
+                }
+                return (
+                  <a
+                    key={link.href}
+                    href={link.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={linkClass}
+                  >
+                    {linkBody}
                   </a>
                 );
               })}

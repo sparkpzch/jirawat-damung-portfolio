@@ -1,9 +1,15 @@
 "use client";
 
+import { useState } from "react";
 import Image from "next/image";
 import { Icon, IconArrowDown } from "./components/icons";
 import { SmoothScrollLink } from "./components/smooth-scroll-link";
-import { socialLinks, navLinks } from "./data/portfolio-data";
+import {
+  socialLinks,
+  navLinks,
+  type Experience,
+  type Project,
+} from "./data/portfolio-data";
 import { navLabelKeyMap } from "./data/translations";
 import { useLanguage } from "./components/language-context";
 import { useActiveSection } from "./components/active-section";
@@ -21,10 +27,29 @@ import { SiteFooter } from "./components/site-footer";
 import { AdminToolbar } from "./components/admin-panel";
 import { MobileNav } from "./components/navbar";
 import { ScrollProgress } from "./components/scroll-progress";
+import { ResumeButton } from "./components/resume-button";
+import {
+  DetailModal,
+  experienceToModalItem,
+  projectToModalItem,
+} from "./components/detail-modal";
+
+type SelectedDetail =
+  | { kind: "project"; item: Project }
+  | { kind: "experience"; item: Experience };
 
 export default function Home() {
-  const { t } = useLanguage();
+  const { t, locale } = useLanguage();
   const activeSection = useActiveSection();
+  const [selectedDetail, setSelectedDetail] = useState<SelectedDetail | null>(
+    null,
+  );
+
+  const modalItem = selectedDetail
+    ? selectedDetail.kind === "project"
+      ? projectToModalItem(selectedDetail.item, locale, t)
+      : experienceToModalItem(selectedDetail.item, locale, t)
+    : null;
 
   return (
     <div className="relative min-h-screen bg-background font-sans">
@@ -39,6 +64,9 @@ export default function Home() {
 
       {/* Mobile nav */}
       <MobileNav />
+
+      {/* Desktop top-right floating Resume button */}
+      <ResumeButton variant="floating" />
 
       {/* `relative` lifts text above the fixed canvas without a stacking context that would trap modals */}
       <div className="relative mx-auto max-w-screen-xl px-6 md:px-12 lg:grid lg:grid-cols-[minmax(0,3fr)_minmax(0,7fr)] lg:items-start lg:gap-12 xl:px-24">
@@ -152,6 +180,7 @@ export default function Home() {
           </p>
 
           <div className="mt-6 flex flex-wrap items-center gap-3">
+            <ResumeButton variant="hero" />
             <SmoothScrollLink
               targetId="contact"
               className="rounded-lg border border-border px-5 py-2 text-sm font-medium transition-colors hover:bg-foreground/5"
@@ -190,13 +219,33 @@ export default function Home() {
         {/* ─── Right Panel (scrollable content) ─── */}
         <main className="lg:py-24">
           <AboutSection />
-          <ExperienceSection />
-          <ProjectsSection />
+          <ExperienceSection
+            onSelect={(item) => setSelectedDetail({ kind: "experience", item })}
+          />
+          <ProjectsSection
+            onSelect={(item) => setSelectedDetail({ kind: "project", item })}
+          />
           <SkillsSection />
           <ContactSection />
           <SiteFooter />
         </main>
       </div>
+
+      {/* Single shared detail modal for both Experience and Projects */}
+      <DetailModal
+        isOpen={!!modalItem}
+        onClose={() => setSelectedDetail(null)}
+        title={modalItem?.title ?? ""}
+        subtitle={modalItem?.subtitle}
+        image={modalItem?.image}
+        images={modalItem?.images}
+        imageFit={modalItem?.imageFit}
+        description={modalItem?.description ?? ""}
+        tags={modalItem?.tags ?? []}
+        period={modalItem?.period}
+        links={modalItem?.links}
+        extraLinks={modalItem?.extraLinks}
+      />
 
       <AdminToolbar />
     </div>

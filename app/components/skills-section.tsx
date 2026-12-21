@@ -38,7 +38,7 @@ function SkillCategory({
         {skills.map((s) => (
           <span
             key={s}
-            className="inline-flex items-center rounded-full bg-tag-bg px-3 py-1 text-xs font-medium text-foreground/80 transition-colors group-hover:text-foreground"
+            className="inline-flex max-w-full items-center rounded-full bg-tag-bg px-3 py-1 text-xs font-medium leading-snug text-foreground/80 break-words transition-colors group-hover:text-foreground"
           >
             {s}
           </span>

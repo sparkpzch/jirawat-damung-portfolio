@@ -8,6 +8,7 @@ import { DarkModeToggle } from "./dark-mode-toggle";
 import { LanguageToggle } from "./language-toggle";
 import { ParticleToggle } from "./particle-toggle";
 import { useLanguage } from "./language-context";
+import { ResumeButton } from "./resume-button";
 
 export function MobileNav() {
   const [isOpen, setIsOpen] = useState(false);
@@ -114,6 +115,7 @@ export function MobileNav() {
               {t(navLabelKeyMap[link.label] ?? link.label)}
             </SmoothScrollLink>
           ))}
+          <ResumeButton variant="menu" onClick={() => setIsOpen(false)} />
         </div>
       </div>
     </nav>

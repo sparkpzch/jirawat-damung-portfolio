@@ -5,7 +5,6 @@ import Image from "next/image";
 import Link from "next/link";
 import { IconGitHub, IconArrowUpRight } from "./icons";
 import { AnimateOnScroll } from "./animate-on-scroll";
-import { DetailModal } from "./detail-modal";
 import { projects, type Project } from "../data/portfolio-data";
 import {
   AdminCardActions,
@@ -93,7 +92,7 @@ function ProjectCard({
                 {/* Badge & Period */}
                 <div className="flex flex-wrap items-center gap-2">
                   {project.badge && (
-                    <span className="inline-flex items-center gap-1 rounded-full bg-accent px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-accent-foreground shadow-md shadow-accent/40">
+                    <span className="inline-flex max-w-full items-center gap-1 rounded-xl bg-accent px-2.5 py-0.5 text-[10px] font-bold uppercase leading-snug tracking-wider text-accent-foreground shadow-md shadow-accent/40 break-words sm:rounded-full">
                       {project.badge}
                     </span>
                   )}
@@ -121,7 +120,7 @@ function ProjectCard({
                     {project.tags.map((tag) => (
                       <span
                         key={tag}
-                        className="rounded-full bg-accent/10 px-2.5 py-0.5 text-[11px] font-medium text-accent"
+                        className="max-w-full rounded-full bg-accent/10 px-2.5 py-0.5 text-[11px] font-medium leading-snug text-accent break-words"
                       >
                         {tag}
                       </span>
@@ -208,7 +207,7 @@ function ProjectCard({
                   {project.tags.map((tag) => (
                     <span
                       key={tag}
-                      className="rounded-full bg-accent/10 px-2.5 py-0.5 text-[11px] font-medium text-accent"
+                      className="max-w-full rounded-full bg-accent/10 px-2.5 py-0.5 text-[11px] font-medium leading-snug text-accent break-words"
                     >
                       {tag}
                     </span>
@@ -257,8 +256,11 @@ function ProjectCard({
   );
 }
 
-export function ProjectsSection() {
-  const [selected, setSelected] = useState<Project | null>(null);
+export function ProjectsSection({
+  onSelect,
+}: {
+  onSelect: (project: Project) => void;
+}) {
   const [adminForm, setAdminForm] = useState<{
     open: boolean;
     initial?: Record<string, string | boolean>;
@@ -303,7 +305,7 @@ export function ProjectsSection() {
             >
               <ProjectCard
                 project={project}
-                onSelect={() => setSelected(project)}
+                onSelect={() => onSelect(project)}
                 onEdit={() => handleEdit(project)}
                 onDelete={() => handleDelete(project.id)}
                 t={t}
@@ -322,52 +324,6 @@ export function ProjectsSection() {
           </div>
         )}
       </section>
-
-      {/* Detail modal */}
-      <DetailModal
-        isOpen={!!selected}
-        onClose={() => setSelected(null)}
-        title={
-          selected
-            ? locale === "en"
-              ? selected.title
-              : t(`proj-${selected.id.replace("proj-", "")}.title`)
-            : ""
-        }
-        image={selected?.image ?? ""}
-        images={selected?.images}
-        description={
-          selected
-            ? locale === "en"
-              ? selected.description
-              : t(`proj-${selected.id.replace("proj-", "")}.description`)
-            : ""
-        }
-        tags={selected?.tags ?? []}
-        period={
-          selected?.period
-            ? locale === "en"
-              ? selected.period
-              : t(`proj-${selected.id.replace("proj-", "")}.period`)
-            : undefined
-        }
-        links={[
-          ...(selected?.github
-            ? [{ label: t("projects.github"), href: selected.github }]
-            : []),
-          ...(selected?.info
-            ? [
-                {
-                  label: t(
-                    selected.infoLabel ?? "projects.moreInformation",
-                  ),
-                  href: selected.info,
-                },
-              ]
-            : []),
-        ]}
-        extraLinks={selected?.prizeLinks}
-      />
 
       {/* Admin form modal */}
       {adminForm.open && (

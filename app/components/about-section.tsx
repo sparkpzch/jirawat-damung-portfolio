@@ -162,15 +162,15 @@ export function AboutSection() {
                     <path d="M22 22l-5-10-5 10M14.5 19h7" />
                   </svg>
                 </div>
-                <div>
+                <div className="min-w-0">
                   <h3 className="text-sm font-semibold tracking-tight text-foreground">
                     {t("about.languages")}
                   </h3>
                   <div className="mt-3 flex flex-wrap gap-2">
-                    <span className="inline-flex w-fit items-center rounded-full bg-tag-bg px-2.5 py-1 text-[11px] font-medium text-accent">
+                    <span className="inline-flex max-w-full items-center rounded-full bg-tag-bg px-2.5 py-1 text-[11px] font-medium leading-snug text-accent break-words">
                       {t("about.thai")}
                     </span>
-                    <span className="inline-flex w-fit items-center rounded-full bg-tag-bg px-2.5 py-1 text-[11px] font-medium text-accent">
+                    <span className="inline-flex max-w-full items-center rounded-full bg-tag-bg px-2.5 py-1 text-[11px] font-medium leading-snug text-accent break-words">
                       {t("about.english")}
                     </span>
                   </div>

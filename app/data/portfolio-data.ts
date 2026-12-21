@@ -42,6 +42,9 @@ export interface ExperienceGroup {
 export interface Experience {
   id: string;
   groupId: ExperienceGroupId;
+  /** Links this experience to its canonical Project entry so clicking either
+   *  section opens the exact same unified DetailModal. */
+  projectId?: string;
   title: string;
   org: string;
   period: string;
@@ -55,7 +58,6 @@ export interface Experience {
   images?: string[];
   award?: string;
   prizeLinks?: { label: string; href: string }[];
-  /** Takes precedence over links inferred from a matching project entry. */
   links?: { label: string; href: string }[];
 }
 
@@ -192,6 +194,13 @@ export const projects: Project[] = [
     description:
       "A local penetration testing AI agent built during a research internship at Kanagawa Institute of Technology. Fine-tuned Qwen3.5-9B (QLoRA) on 13,708 security records from ExploitDB, Nuclei, MITRE ATT&CK, and PayloadsAllTheThings, paired with a Kali Linux CLI tool that asks for human approval before running commands, blocks dangerous commands, and checks real output to catch false findings. Runs completely offline with no cloud LLM and is tested on a local 9-flag CTF range.",
     image: "/images/AundaLOGO.png",
+    images: [
+      "/images/AundaLOGO.png",
+      "/images/Intern.jpg",
+      "/images/Vut2.jpg",
+      "/images/Presentation.JPG",
+      "/images/Vut1.JPG",
+    ],
     tags: ["Python", "LLM Fine-Tuning", "Kali Linux", "Penetration Testing"],
     info: "https://github.com/sparkpzch/Aunda-Pentester",
     infoLabel: "projects.visitGithub",
@@ -251,7 +260,6 @@ export const projects: Project[] = [
       "A web-based training platform designed for psychiatric medical students to practice counseling skills. I architected the Full-Stack solution using Next.js and Node.js, managed data with AWS (RDS/S3) and established CI/CD pipelines for automated deployment.",
     image: "/images/project-stin-counseling.png",
     tags: ["React", "Node.js", "MySQL", "Next.js", "AWS", "RESTful APIs"],
-    info: "https://www.stin-counseling.site/",
   },
   {
     id: "proj-7",
@@ -337,6 +345,7 @@ export const experiences: Experience[] = [
   {
     id: "exp-9",
     groupId: "thesis",
+    projectId: "proj-10",
     title: "Full Stack Developer, NovarQuiz",
     org: "Novartis (Thesis Project, Bangkok University)",
     period: "Apr 2026 - Dec 2026",
@@ -361,6 +370,7 @@ export const experiences: Experience[] = [
   {
     id: "exp-8",
     groupId: "internship",
+    projectId: "proj-9",
     title: "Research Intern, Aunda (AI Penetration Testing Agent)",
     org: "Kanagawa Institute of Technology",
     period: "Jun 2026 - Jul 2026",
@@ -382,6 +392,7 @@ export const experiences: Experience[] = [
   {
     id: "exp-2",
     groupId: "cosi",
+    projectId: "proj-3",
     title: "Research Assistant, School of Survival (Dentsu)",
     org: "CoSI, Bangkok University",
     period: "Nov 2023 - Apr 2025",
@@ -405,6 +416,7 @@ export const experiences: Experience[] = [
   {
     id: "exp-4",
     groupId: "cosi",
+    projectId: "proj-2",
     title: "Research Assistant, CoSI Drone Pilot (DTI)",
     org: "CoSI, Bangkok University",
     period: "Mar 2024 - Jan 2025",
@@ -417,6 +429,7 @@ export const experiences: Experience[] = [
   {
     id: "exp-3",
     groupId: "cosi",
+    projectId: "proj-1",
     title: "Research Assistant, Center of Specialty Innovation (CoSI)",
     org: "CoSI, Bangkok University",
     period: "Nov 2023 - Apr 2025",
@@ -429,6 +442,7 @@ export const experiences: Experience[] = [
   {
     id: "exp-6",
     groupId: "outsource",
+    projectId: "proj-6",
     title: "Full-Stack Developer, Stin-Counseling",
     org: "Chulalongkorn Hospital Thai Red Cross Society",
     period: "Jun 2024 - Nov 2024",
@@ -443,6 +457,7 @@ export const experiences: Experience[] = [
   {
     id: "exp-7",
     groupId: "outsource",
+    projectId: "proj-7",
     title: "Game Developer, Good Nurse",
     org: "Chulalongkorn Hospital Thai Red Cross Society",
     period: "Apr 2024 - Oct 2024",
@@ -454,6 +469,7 @@ export const experiences: Experience[] = [
   {
     id: "exp-5",
     groupId: "competitions",
+    projectId: "proj-5",
     title: "GRCC Racer GP Autonomous AI Car Race (Best Safety Award)",
     org: "Bangkok University x Kanagawa Institute of Technology",
     period: "Jun 2024 - Aug 2024",
@@ -466,6 +482,7 @@ export const experiences: Experience[] = [
   {
     id: "exp-1",
     groupId: "competitions",
+    projectId: "proj-4",
     title: "IEEE ChatGPT4PCG Competition (Global 3rd Place)",
     org: "IEEE Conference on Games (CoG)",
     period: "Apr 2024 - Aug 2024",

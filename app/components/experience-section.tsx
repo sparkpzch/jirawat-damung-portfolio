@@ -3,11 +3,9 @@
 import { useMemo, useState, useRef, type MouseEvent } from "react";
 import Image from "next/image";
 import { AnimateOnScroll } from "./animate-on-scroll";
-import { DetailModal } from "./detail-modal";
 import {
   experiences,
   experienceGroups,
-  projects,
   type Experience,
   type ExperienceGroup,
 } from "../data/portfolio-data";
@@ -28,20 +26,6 @@ function groupExperiences(items: Experience[], groups: ExperienceGroup[]) {
       items: items.filter((exp) => exp.groupId === group.id),
     }))
     .filter((bucket) => bucket.items.length > 0);
-}
-
-/* ─── Find a matching project for an experience entry ─── */
-function findProjectLinks(exp: Experience) {
-  const match = projects.find(
-    (p) =>
-      p.image === exp.image ||
-      exp.title.toLowerCase().includes(p.title.toLowerCase().split(" ")[0]),
-  );
-  if (!match) return [];
-  const links: { label: string; href: string }[] = [];
-  if (match.github) links.push({ label: "GitHub", href: match.github });
-  if (match.info) links.push({ label: "Visit", href: match.info });
-  return links;
 }
 
 /* ─── Single Experience Card (spotlight hover) ─── */
@@ -86,7 +70,7 @@ function ExperienceCard({
       {/* Timeline dot */}
       <div
         aria-hidden="true"
-        className="absolute -left-[23px] top-5 z-10 h-2.5 w-2.5 rounded-full border-2 border-accent/60 bg-background"
+        className="absolute -left-[19px] top-5 z-10 h-2.5 w-2.5 rounded-full border-2 border-accent/60 bg-background sm:-left-[23px]"
       />
       <AdminCardActions onEdit={onEdit} onDelete={onDelete} />
       <div
@@ -99,9 +83,9 @@ function ExperienceCard({
             : ""
         }`}
       >
-        <div className="flex gap-5">
-          {/* Date column */}
-          <div className="w-32 shrink-0 pt-0.5 sm:w-36">
+        <div className="flex flex-col gap-3 sm:flex-row sm:gap-5">
+          {/* Date column (desktop/tablet) */}
+          <div className="hidden w-32 shrink-0 pt-0.5 sm:block sm:w-36">
             <span className="text-xs font-medium tracking-wide text-muted">
               {period}
             </span>
@@ -109,18 +93,40 @@ function ExperienceCard({
 
           {/* Content */}
           <div className="flex-1 min-w-0">
+            {/* Timeline date on mobile (above title, distinct from Projects cards) */}
+            <p className="mb-1 text-[11px] font-medium tracking-wide text-muted sm:hidden">
+              {period}
+            </p>
             <h3 className="text-sm font-semibold leading-snug text-foreground group-hover:text-accent transition-colors">
               {title}
             </h3>
             <p className="mt-0.5 text-xs font-medium text-accent/80">{org}</p>
-            <p className="mt-2 text-sm leading-relaxed text-muted line-clamp-3">
+
+            {/* Inset preview image on mobile (inside card padding to stay distinct from full-bleed Project cards) */}
+            <div
+              className={`relative mt-3 h-40 w-full overflow-hidden rounded-lg border border-border/60 sm:hidden ${
+                exp.imageFit === "contain" ? "bg-white p-3" : ""
+              }`}
+            >
+              <Image
+                src={exp.image}
+                alt={exp.title}
+                fill
+                sizes="(max-width: 640px) 100vw, 96px"
+                className={`transition-transform duration-300 group-hover:scale-105 ${
+                  exp.imageFit === "contain" ? "object-contain" : "object-cover"
+                }`}
+              />
+            </div>
+
+            <p className="mt-2.5 text-sm leading-relaxed text-muted line-clamp-3 sm:mt-2">
               {description}
             </p>
 
             {/* Award */}
             {award && (
               <div className="mt-3">
-                <span className="award-badge inline-flex items-center gap-1.5 rounded-full bg-linear-to-r from-amber-500 via-yellow-400 to-amber-500 px-3 py-1 text-[11px] font-bold text-amber-950 shadow-sm">
+                <span className="award-badge inline-flex max-w-full items-center gap-1.5 rounded-xl bg-linear-to-r from-amber-500 via-yellow-400 to-amber-500 px-3 py-1 text-[11px] font-bold leading-snug text-amber-950 shadow-sm break-words sm:rounded-full">
                   {award}
                 </span>
               </div>
@@ -132,7 +138,7 @@ function ExperienceCard({
                 {exp.tags.map((tag) => (
                   <span
                     key={tag}
-                    className="rounded-full bg-accent/10 px-2.5 py-0.5 text-[11px] font-medium text-accent"
+                    className="max-w-full rounded-full bg-accent/10 px-2.5 py-0.5 text-[11px] font-medium leading-snug text-accent break-words"
                   >
                     {tag}
                   </span>
@@ -141,7 +147,7 @@ function ExperienceCard({
             )}
           </div>
 
-          {/* Thumbnail */}
+          {/* Thumbnail (desktop/tablet) */}
           <div
             className={`relative hidden h-16 w-24 shrink-0 overflow-hidden rounded-lg sm:block ${
               exp.imageFit === "contain" ? "bg-white p-2" : ""
@@ -187,7 +193,7 @@ function ExperienceGroupHeader({
         </h3>
         <p className="mt-0.5 text-[11px] text-muted">{org}</p>
       </div>
-      <span className="shrink-0 rounded-full bg-accent/10 px-2.5 py-1 text-[11px] font-semibold text-accent">
+      <span className="max-w-full shrink-0 rounded-full bg-accent/10 px-2.5 py-1 text-[11px] font-semibold leading-snug text-accent break-words">
         {duration}
       </span>
     </div>
@@ -195,8 +201,11 @@ function ExperienceGroupHeader({
 }
 
 /* ─── Experience Section ─── */
-export function ExperienceSection() {
-  const [selected, setSelected] = useState<Experience | null>(null);
+export function ExperienceSection({
+  onSelect,
+}: {
+  onSelect: (exp: Experience) => void;
+}) {
   const [adminForm, setAdminForm] = useState<{
     open: boolean;
     initial?: Record<string, string>;
@@ -215,7 +224,7 @@ export function ExperienceSection() {
 
   const handleEdit = (exp: Experience) => {
     // eslint-disable-next-line @typescript-eslint/no-unused-vars
-    const { images: _images, prizeLinks: _prizeLinks, links: _links, ...rest } = exp;
+    const { images: _images, prizeLinks: _prizeLinks, links: _links, projectId: _projectId, ...rest } = exp;
     setAdminForm({
       open: true,
       initial: {
@@ -241,13 +250,14 @@ export function ExperienceSection() {
               key={group.id}
               animation="fade-up"
               delay={groupIndex * 60}
+              className={groupIndex > 0 ? "border-t border-border/50 pt-6 sm:border-t-0 sm:pt-0" : ""}
             >
               <ExperienceGroupHeader group={group} t={t} locale={locale} />
-              <div className="relative flex flex-col gap-3 pl-8">
+              <div className="relative flex flex-col gap-3 pl-6 sm:pl-8">
                 {/* Timeline vertical line, scoped to this group */}
                 <div
                   aria-hidden="true"
-                  className="absolute left-[14px] top-4 bottom-4 w-px bg-gradient-to-b from-transparent via-accent/30 to-transparent"
+                  className="absolute left-[10px] top-4 bottom-4 w-px bg-gradient-to-b from-transparent via-accent/30 to-transparent sm:left-[14px]"
                 />
                 {items.map((exp, i) => (
                   <AnimateOnScroll
@@ -257,7 +267,7 @@ export function ExperienceSection() {
                   >
                     <ExperienceCard
                       exp={exp}
-                      onSelect={() => setSelected(exp)}
+                      onSelect={() => onSelect(exp)}
                       onEdit={() => handleEdit(exp)}
                       onDelete={() => handleDelete(exp.id)}
                       t={t}
@@ -279,46 +289,6 @@ export function ExperienceSection() {
           </div>
         )}
       </section>
-
-      {/* Detail modal */}
-      <DetailModal
-        isOpen={!!selected}
-        onClose={() => setSelected(null)}
-        title={
-          selected
-            ? locale === "en"
-              ? selected.title
-              : t(`exp-${selected.id.replace("exp-", "")}.title`)
-            : ""
-        }
-        subtitle={
-          selected
-            ? locale === "en"
-              ? selected.org
-              : t(`exp-${selected.id.replace("exp-", "")}.org`)
-            : undefined
-        }
-        image={selected?.image ?? ""}
-        images={selected?.images}
-        imageFit={selected?.imageFit}
-        description={
-          selected
-            ? locale === "en"
-              ? selected.description
-              : t(`exp-${selected.id.replace("exp-", "")}.description`)
-            : ""
-        }
-        tags={selected?.tags ?? []}
-        period={
-          selected
-            ? locale === "en"
-              ? selected.period
-              : t(`exp-${selected.id.replace("exp-", "")}.period`)
-            : undefined
-        }
-        links={selected ? (selected.links ?? findProjectLinks(selected)) : []}
-        extraLinks={selected?.prizeLinks}
-      />
 
       {/* Admin form modal */}
       {adminForm.open && (
