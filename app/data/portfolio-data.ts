@@ -139,7 +139,7 @@ export const skillCategories = [
   },
   {
     title: "AI & Machine Learning",
-    skills: ["Python", "PyTorch", "TensorFlow", "Ollama", "LMStudio"],
+    skills: ["Python", "PyTorch", "TensorFlow", "Ollama", "LMStudio", "llama.cpp"],
   },
   {
     title: "Cybersecurity & Networking",
