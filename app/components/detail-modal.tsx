@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useCallback, useState, useRef } from "react";
+import { IconGitHub } from "./icons";
 import {
   projects,
   type Experience,
@@ -329,14 +330,22 @@ function DetailModalContent({
           {allLinks.length > 0 && (
             <div className="mt-6 flex flex-wrap gap-3">
               {allLinks.map((link) => {
-                // Prize links get a different style (gold/amber)
+                // Prize links get gold/amber, GitHub links get the outlined GitHub icon button
                 const isPrize = extraLinks?.some((el) => el.href === link.href);
+                const isGitHub = link.href.includes("github.com");
                 const linkClass = `inline-flex items-center gap-2 rounded-lg px-5 py-2.5 text-sm font-medium transition-colors ${
                   isPrize
                     ? "bg-linear-to-r from-amber-500 via-yellow-400 to-amber-500 text-amber-950 hover:from-amber-600 hover:via-yellow-500 hover:to-amber-600 shadow-md shadow-amber-500/20"
-                    : "bg-accent text-accent-foreground hover:bg-accent/90"
+                    : isGitHub
+                      ? "border border-border text-muted hover:text-foreground hover:bg-foreground/5"
+                      : "bg-accent text-accent-foreground hover:bg-accent/90"
                 }`;
-                const linkBody = (
+                const linkBody = isGitHub ? (
+                  <>
+                    <IconGitHub size={16} />
+                    {link.label}
+                  </>
+                ) : (
                   <>
                     {isPrize && <span className="text-base">🏆</span>}
                     {link.label}
