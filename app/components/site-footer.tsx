@@ -9,7 +9,6 @@ const builtWith = [
   { label: "Next.js", href: "https://nextjs.org" },
   { label: "Tailwind CSS", href: "https://tailwindcss.com" },
   { label: "Motion", href: "https://motion.dev" },
-  { label: "Three.js", href: "https://threejs.org" },
 ];
 
 export function SiteFooter() {

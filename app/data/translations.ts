@@ -119,7 +119,6 @@ const en: TranslationMap = {
   "projects.moreInformation": "More Information",
   "projects.visit": "Visit",
   "projects.visitGithub": "Visit GitHub",
-  "projects.view3d": "Explore in 3D",
   "proj-10.title": "NovarQuiz: Branching Quiz Web App",
   "proj-10.period": "Apr 2026 - Dec 2026",
   "proj-10.description":
@@ -156,10 +155,6 @@ const en: TranslationMap = {
   "proj-7.period": "Apr 2024 - Oct 2024",
   "proj-7.description":
     "Developed a simulation game designed to train nurses in critical medication selection and decision-making processes. I implemented core gameplay mechanics and UX/UI using Unity (C#) to ensure an interactive and effective learning experience.",
-  "proj-8.title": "3D Isometric Room",
-  "proj-8.period": "Mar 2026",
-  "proj-8.description":
-    "Designed and modeled a detailed 3D isometric room scene in Blender with MCP, exported it as GLB, and built an interactive web viewer with Three.js featuring orbit controls.",
 
   // ── Contact ──
   "contact.heading": "Contact",
@@ -306,7 +301,6 @@ const th: TranslationMap = {
   "projects.moreInformation": "ข้อมูลเพิ่มเติม",
   "projects.visit": "เข้าชม",
   "projects.visitGithub": "เข้าชม GitHub",
-  "projects.view3d": "เข้าชมแบบ 3D",
   "proj-10.title": "NovarQuiz: เว็บแอปควิซแบบแตกกิ่ง",
   "proj-10.period": "เม.ย. 2569 - ธ.ค. 2569",
   "proj-10.description":
@@ -343,10 +337,6 @@ const th: TranslationMap = {
   "proj-7.period": "เม.ย. 2567 - ต.ค. 2567",
   "proj-7.description":
     "พัฒนาเกมจำลองสำหรับฝึกอบรมพยาบาลในการเลือกยาและการตัดสินใจ ผมพัฒนาระบบเกมเพลย์และ UX/UI ด้วย Unity เพื่อประสบการณ์การเรียนรู้ที่มีประสิทธิภาพ",
-  "proj-8.title": "3D Isometric Room",
-  "proj-8.period": "มี.ค. 2569",
-  "proj-8.description":
-    "ออกแบบและสร้าง 3D Isometric Room ด้วย Blender โดยใช้ MCP ช่วยในการออกแบบและสร้างโมเดล และ Export เป็น GLB เพื่อใช้ร่วมกับ Web Viewer สร้างโดย Three.js พร้อมระบบ Orbit Controls",
 
   // ── Contact ──
   "contact.heading": "ติดต่อ",

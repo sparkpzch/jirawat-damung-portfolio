@@ -170,16 +170,21 @@ export const certificates: Certificate[] = [
 
 export const projects: Project[] = [
   {
-    id: "proj-8",
-    title: "3D Isometric Room",
-    period: "Mar 2026",
+    id: "proj-10",
+    title: "NovarQuiz: Branching Quiz Web App",
+    period: "Apr 2026 - Dec 2026",
     description:
-      "Designed and modeled a detailed 3D isometric room scene in Blender with MCP, exported it as GLB, and built an interactive web viewer with Three.js featuring orbit controls.",
-    image: "/images/project-3d-isometric.png",
-    tags: ["Blender", "Three.js"],
-    info: "/3disometric",
-    infoLabel: "projects.view3d",
-    badge: "Interactive 3D (Experimental)",
+      "My senior thesis project built with Novartis for doctors and healthcare staff. I made a web app with Next.js, React, PostgreSQL, and Firebase where hosts can run live quiz rooms and players join by QR code or link. Questions can branch based on each answer, and the app also supports video questions, live scoreboards, and short AI summaries with Gemini. Admins can create quizzes visually, check user stats on a dashboard, and keep accounts safe with Firebase Auth.",
+    image: "/images/project-novarquiz-analytics.jpg",
+    images: [
+      "/images/project-novarquiz-analytics.jpg",
+      "/images/project-novarquiz.jpg",
+      "/images/project-novarquiz-admin.jpg",
+    ],
+    tags: ["Next.js", "React", "TypeScript", "PostgreSQL", "Firebase", "Gemini AI"],
+    github: "https://github.com/sparkpzch/novarquiz-website",
+    info: "https://novarquiz-website-sg--novartis-decisionlab.asia-southeast1.hosted.app",
+    infoLabel: "projects.visit",
   },
   {
     id: "proj-9",
@@ -199,6 +204,38 @@ export const projects: Project[] = [
     github: "https://github.com/sparkpzch/Aunda-Pentester",
   },
   {
+    id: "proj-3",
+    title: "School of Survival",
+    period: "Nov 2023 - Apr 2025",
+    description:
+      'Programmed a Roblox simulation to educate users on the "Run Hide Fight" active shooter response strategy. Won 9 awards, 8 awards from adPeople 2024 and 1 from AdFest 2025 and engaged 256,000+ participants. Utilized Lua scripting to gamify complex safety protocols making them accessible and engaging for a wide audience.',
+    image: "/images/project-school-of-survival.png",
+    images: ["/images/project-school-of-survival.png", "/images/Prize.png"],
+    tags: ["Lua", "Roblox"],
+    info: "https://yoorodwittaya.com/",
+    github: "",
+    prizeLinks: [
+      {
+        label: "adPeople 2024",
+        href: "https://bu.ac.th/en/featured-stories/1645",
+      },
+      {
+        label: "AdFest2025",
+        href: "https://www.facebook.com/share/p/1CMkdwJfr7/",
+      },
+    ],
+  },
+  {
+    id: "proj-2",
+    title: "CoSI Drone Pilot",
+    period: "Mar 2024 - Jan 2025",
+    description:
+      "Developed a Virtual Reality (VR) drone flight simulator to train pilots in a risk-free environment. Implemented realistic flight physics and controller input systems to ensure an immersive training experience.",
+    image: "/images/project-cosi-drone.png",
+    tags: ["Unity", "C#", "MySQL"],
+    info: "https://cosi.bu.ac.th/projects/cosi-pilot",
+  },
+  {
     id: "proj-1",
     title: "Center of Specialty Innovation",
     period: "Nov 2023 - Apr 2025",
@@ -210,14 +247,14 @@ export const projects: Project[] = [
     github: "",
   },
   {
-    id: "proj-2",
-    title: "CoSI Drone Pilot",
-    period: "Mar 2024 - Jan 2025",
+    id: "proj-6",
+    title: "Stin-Counseling",
+    period: "Jun 2024 - Nov 2024",
     description:
-      "Developed a Virtual Reality (VR) drone flight simulator to train pilots in a risk-free environment. Implemented realistic flight physics and controller input systems to ensure an immersive training experience.",
-    image: "/images/project-cosi-drone.png",
-    tags: ["Unity", "C#", "MySQL"],
-    info: "https://cosi.bu.ac.th/projects/cosi-pilot",
+      "A web-based training platform designed for psychiatric medical students to practice counseling skills. I architected the Full-Stack solution using Next.js and Node.js, managed data with AWS (RDS/S3) and established CI/CD pipelines for automated deployment.",
+    image: "/images/project-stin-counseling.png",
+    tags: ["React", "Node.js", "MySQL", "Next.js", "AWS", "RESTful APIs"],
+    github: "https://github.com/sparkpzch/Chula-Website",
   },
   {
     id: "proj-7",
@@ -250,54 +287,6 @@ export const projects: Project[] = [
     tags: ["Python", "Large Language Models"],
     info: "https://chatgpt4pcg.github.io/",
     github: "",
-  },
-  {
-    id: "proj-10",
-    title: "NovarQuiz: Branching Quiz Web App",
-    period: "Apr 2026 - Dec 2026",
-    description:
-      "My senior thesis project built with Novartis for doctors and healthcare staff. I made a web app with Next.js, React, PostgreSQL, and Firebase where hosts can run live quiz rooms and players join by QR code or link. Questions can branch based on each answer, and the app also supports video questions, live scoreboards, and short AI summaries with Gemini. Admins can create quizzes visually, check user stats on a dashboard, and keep accounts safe with Firebase Auth.",
-    image: "/images/project-novarquiz-analytics.jpg",
-    images: [
-      "/images/project-novarquiz-analytics.jpg",
-      "/images/project-novarquiz.jpg",
-      "/images/project-novarquiz-admin.jpg",
-    ],
-    tags: ["Next.js", "React", "TypeScript", "PostgreSQL", "Firebase", "Gemini AI"],
-    github: "https://github.com/sparkpzch/novarquiz-website",
-    info: "https://novarquiz-website-sg--novartis-decisionlab.asia-southeast1.hosted.app",
-    infoLabel: "projects.visit",
-  },
-  {
-    id: "proj-3",
-    title: "School of Survival",
-    period: "Nov 2023 - Apr 2025",
-    description:
-      'Programmed a Roblox simulation to educate users on the "Run Hide Fight" active shooter response strategy. Won 9 awards, 8 awards from adPeople 2024 and 1 from AdFest 2025 and engaged 256,000+ participants. Utilized Lua scripting to gamify complex safety protocols making them accessible and engaging for a wide audience.',
-    image: "/images/project-school-of-survival.png",
-    images: ["/images/project-school-of-survival.png", "/images/Prize.png"],
-    tags: ["Lua", "Roblox"],
-    info: "https://yoorodwittaya.com/",
-    github: "",
-    prizeLinks: [
-      {
-        label: "adPeople 2024",
-        href: "https://bu.ac.th/en/featured-stories/1645",
-      },
-      {
-        label: "AdFest2025",
-        href: "https://www.facebook.com/share/p/1CMkdwJfr7/",
-      },
-    ],
-  },
-  {
-    id: "proj-6",
-    title: "Stin-Counseling",
-    period: "Jun 2024 - Nov 2024",
-    description:
-      "A web-based training platform designed for psychiatric medical students to practice counseling skills. I architected the Full-Stack solution using Next.js and Node.js, managed data with AWS (RDS/S3) and established CI/CD pipelines for automated deployment.",
-    image: "/images/project-stin-counseling.png",
-    tags: ["React", "Node.js", "MySQL", "Next.js", "AWS", "RESTful APIs"],
   },
 ];
 
@@ -446,8 +435,9 @@ export const experiences: Experience[] = [
     tags: ["Next.js", "Node.js", "AWS"],
     image: "/images/project-stin-counseling.png",
     award: "",
-    // Explicitly empty so no link is inferred from the matching project entry.
-    links: [],
+    links: [
+      { label: "GitHub", href: "https://github.com/sparkpzch/Chula-Website" },
+    ],
   },
   {
     id: "exp-7",

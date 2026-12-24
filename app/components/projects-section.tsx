@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState, useRef, type MouseEvent } from "react";
+import { useState, useRef, type MouseEvent } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { IconGitHub, IconArrowUpRight } from "./icons";
@@ -171,18 +171,6 @@ export function ProjectsSection({
   }>({ open: false });
   const { t, locale } = useLanguage();
 
-  // Always sort Num, A-Z so future projects added later stay in order automatically
-  const sortedProjects = useMemo(
-    () =>
-      [...projects].sort((a, b) =>
-        a.title.localeCompare(b.title, "en", {
-          numeric: true,
-          sensitivity: "base",
-        }),
-      ),
-    [],
-  );
-
   const handleDelete = async (id: string) => {
     await fetch(`/api/admin/projects?id=${id}`, { method: "DELETE" });
     window.location.reload();
@@ -212,7 +200,7 @@ export function ProjectsSection({
         </AnimateOnScroll>
 
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-          {sortedProjects.map((project, i) => (
+          {projects.map((project, i) => (
             <AnimateOnScroll
               key={project.id}
               className="flex"
