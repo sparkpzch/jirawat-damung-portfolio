@@ -166,9 +166,11 @@ export function AboutSection() {
                   </p>
                   <p className="text-xs text-muted">{t("about.school")}</p>
                   <div className="mt-3 flex flex-wrap gap-2">
-                    {/* TODO: update GPA once final grades are released */}
                     <span className="inline-flex items-center rounded-full bg-tag-bg px-2.5 py-1 text-[11px] font-medium text-accent">
-                      GPA 3.6
+                      GPA 3.69
+                    </span>
+                    <span className="inline-flex items-center rounded-full bg-tag-bg px-2.5 py-1 text-[11px] font-medium text-accent">
+                      {t("about.graduated")}
                     </span>
                   </div>
                 </div>
