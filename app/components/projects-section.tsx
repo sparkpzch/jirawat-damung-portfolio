@@ -81,7 +81,7 @@ function ProjectCard({
           <div className="absolute inset-0 bg-linear-to-t from-card-bg/40 to-transparent" />
           {project.badge && (
             <span className="absolute left-3 top-3 z-10 inline-flex max-w-[calc(100%-1.5rem)] items-center rounded-full bg-background/85 px-2.5 py-0.5 text-[10px] font-semibold tracking-wide text-foreground backdrop-blur-sm border border-border/70 break-words">
-              {project.badge}
+              {t(project.badge)}
             </span>
           )}
         </button>

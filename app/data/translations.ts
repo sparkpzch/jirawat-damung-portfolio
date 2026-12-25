@@ -111,6 +111,7 @@ const en: TranslationMap = {
   "skills.devops": "DevOps & Infrastructure",
   "skills.game": "Game & Interactive Media",
   "skills.ai": "AI & Machine Learning",
+  "skills.aiAgents": "AI Agents & LLM Engineering",
   "skills.security": "Cybersecurity & Networking",
 
   // ── Projects ──
@@ -120,6 +121,15 @@ const en: TranslationMap = {
   "projects.moreInformation": "More Information",
   "projects.visit": "Visit",
   "projects.visitGithub": "Visit GitHub",
+  "projects.personalBadge": "Personal Project",
+  "proj-11.title": "Sith: Unrestricted Multi-Model AI Orchestrator",
+  "proj-11.period": "Oct 2026 - Present",
+  "proj-11.description":
+    "A personal multi-model AI orchestrator built on Hermes Agent and named after the Sith in Star Wars. Unlike Jedi, Sith drops strict guardrails so I can move faster and run unrestricted workflows across local and cloud models. It adds Sith Flow with checkpoints and pause/resume, PStack coding playbooks across Claude, Hermes, and Codex with auto LAN model discovery, plus Aunda integration for authorized web and Wi-Fi security testing on a Kali VM.",
+  "proj-12.title": "Jedi: Guardrailed Multi-Model AI Orchestrator",
+  "proj-12.period": "Oct 2026",
+  "proj-12.description":
+    "A personal multi-model AI orchestration project built on Hermes Agent and named after the Jedi in Star Wars. Unlike Sith, Jedi runs with strict guardrails in code so the AI cannot fake test results or edit notes without approval. It switches between local models on my LAN and cloud APIs for chat, team research workflows, and coding tasks. Every coding run takes a snapshot before editing so I can undo changes, runs locked checks inside a sandbox, and passes the diff to a second model for review.",
   "proj-10.title": "NovarQuiz: Branching Quiz Web App",
   "proj-10.period": "Apr 2026 - Dec 2026",
   "proj-10.description":
@@ -294,6 +304,7 @@ const th: TranslationMap = {
   "skills.devops": "DevOps และโครงสร้างพื้นฐาน",
   "skills.game": "เกมและสื่อโต้ตอบ",
   "skills.ai": "AI และแมชชีนเลิร์นนิง",
+  "skills.aiAgents": "AI Agent และ LLM",
   "skills.security": "ความปลอดภัยไซเบอร์และเครือข่าย",
 
   // ── Projects ──
@@ -303,6 +314,15 @@ const th: TranslationMap = {
   "projects.moreInformation": "ข้อมูลเพิ่มเติม",
   "projects.visit": "เข้าชม",
   "projects.visitGithub": "เข้าชม GitHub",
+  "projects.personalBadge": "โปรเจกต์ส่วนตัว",
+  "proj-11.title": "Sith: ระบบจัดการ AI หลายโมเดลแบบไม่มี Guardrail",
+  "proj-11.period": "ต.ค. 2569 - ปัจจุบัน",
+  "proj-11.description":
+    "โปรเจกต์ส่วนตัวสำหรับจัดการและสั่งงาน AI หลายโมเดลบน Hermes Agent โดยตั้งชื่อตาม Sith จากเรื่อง Star Wars จุดต่างจาก Jedi คือ Sith ตัดข้อจำกัดแบบ Guardrail ออกเพื่อให้ทำงานได้คล่องตัวและเปิดกว้างกว่าทั้งบนโมเดลในเครื่องและ API พร้อมเพิ่มระบบ Sith Flow ที่หยุดและทำต่อได้จาก checkpoint, playbook งานโค้ดแบบ PStack ข้าม Claude, Hermes และ Codex ที่ค้นหาโมเดลในวง LAN อัตโนมัติ และเชื่อมกับ Aunda สำหรับทดสอบความปลอดภัยเว็บและ Wi-Fi ในแล็บส่วนตัวบน Kali VM",
+  "proj-12.title": "Jedi: ระบบจัดการ AI หลายโมเดลแบบมี Guardrail",
+  "proj-12.period": "ต.ค. 2569",
+  "proj-12.description":
+    "โปรเจกต์ส่วนตัวสำหรับจัดการและสั่งงาน AI หลายโมเดลบน Hermes Agent โดยตั้งชื่อตาม Jedi จากเรื่อง Star Wars จุดต่างจาก Sith คือ Jedi เน้นระบบ Guardrail ที่คุมด้วยโค้ดจริง ไม่ปล่อยให้โมเดลอ้างว่างานผ่านเองหรือแก้ไฟล์โดยไม่ขออนุมัติก่อน ระบบรองรับการสลับใช้ทั้งโมเดลในเครื่องผ่านวง LAN และ API สำหรับงานแชต ทีมวิจัย และงานเขียนโค้ด โดยทุกรอบการเขียนโค้ดจะเก็บ snapshot ไว้ย้อนกลับได้ ล็อกคำสั่งตรวจใน sandbox และส่ง diff ให้โมเดลอีกตัวช่วยรีวิว",
   "proj-10.title": "NovarQuiz: เว็บแอปควิซแบบแตกกิ่ง",
   "proj-10.period": "เม.ย. 2569 - ธ.ค. 2569",
   "proj-10.description":
@@ -378,6 +398,7 @@ export const skillCategoryKeyMap: Record<string, string> = {
   "DevOps & Infrastructure": "skills.devops",
   "Game & Interactive Media": "skills.game",
   "AI & Machine Learning": "skills.ai",
+  "AI Agents & LLM Engineering": "skills.aiAgents",
   "Cybersecurity & Networking": "skills.security",
 };
 

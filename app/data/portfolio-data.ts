@@ -141,7 +141,27 @@ export const skillCategories = [
   },
   {
     title: "AI & Machine Learning",
-    skills: ["Python", "PyTorch", "TensorFlow", "Ollama", "LMStudio", "llama.cpp"],
+    skills: [
+      "Python",
+      "PyTorch",
+      "TensorFlow",
+      "LLM Fine-Tuning",
+      "Ollama",
+      "LMStudio",
+      "llama.cpp",
+    ],
+  },
+  {
+    title: "AI Agents & LLM Engineering",
+    skills: [
+      "AI Agents",
+      "RAG",
+      "Multi-Model Orchestration",
+      "Prompt Engineering",
+      "MCP",
+      "Hermes",
+      "OpenCode",
+    ],
   },
   {
     title: "Cybersecurity & Networking",
@@ -202,6 +222,28 @@ export const projects: Project[] = [
     ],
     tags: ["Python", "LLM Fine-Tuning", "Kali Linux", "Penetration Testing"],
     github: "https://github.com/sparkpzch/Aunda-Pentester",
+  },
+  {
+    id: "proj-11",
+    title: "Sith: Unrestricted Multi-Model AI Orchestrator",
+    period: "Oct 2026 - Present",
+    badge: "projects.personalBadge",
+    description:
+      "A personal multi-model AI orchestrator built on Hermes Agent and named after the Sith in Star Wars. Unlike Jedi, Sith drops strict guardrails so I can move faster and run unrestricted workflows across local and cloud models. It adds Sith Flow with checkpoints and pause/resume, PStack coding playbooks across Claude, Hermes, and Codex with auto LAN model discovery, plus Aunda integration for authorized web and Wi-Fi security testing on a Kali VM.",
+    image: "/images/project-sith.png",
+    tags: ["Python", "Hermes", "Multi-Model Orchestration", "AI Agents", "Kali Linux"],
+    github: "https://github.com/sparkpzch/Sith",
+  },
+  {
+    id: "proj-12",
+    title: "Jedi: Guardrailed Multi-Model AI Orchestrator",
+    period: "Oct 2026",
+    badge: "projects.personalBadge",
+    description:
+      "A personal multi-model AI orchestration project built on Hermes Agent and named after the Jedi in Star Wars. Unlike Sith, Jedi runs with strict guardrails in code so the AI cannot fake test results or edit notes without approval. It switches between local models on my LAN and cloud APIs for chat, team research workflows, and coding tasks. Every coding run takes a snapshot before editing so I can undo changes, runs locked checks inside a sandbox, and passes the diff to a second model for review.",
+    image: "/images/project-jedi.png",
+    tags: ["Python", "Hermes", "Multi-Model Orchestration", "AI Agents", "Guardrails"],
+    github: "https://github.com/sparkpzch/Jedi",
   },
   {
     id: "proj-3",
